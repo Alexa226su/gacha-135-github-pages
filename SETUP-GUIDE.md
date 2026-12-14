@@ -7,7 +7,16 @@
 4. Go to **Settings › Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, Branch to **main** and folder **/ (root)**, then **Save**.
 5. Wait 1 to 2 minutes and refresh. Your link appears at the top: `https://YOUR-USERNAME.github.io/gacha135/`
 
-To update later: open the repo, press **Add file › Upload files**, drop the new `index.html`, and commit.
+### Updating the app later (every time I send you a new version)
+1. Download the new zip from the chat and unzip it.
+2. Open your repo on github.com (`github.com/YOUR-USERNAME/gacha135`).
+3. Press **Add file › Upload files**.
+4. Drag in **index.html** and **sw.js** (dragging all the files is fine too). GitHub replaces the old files with the same names.
+5. Scroll down and press **Commit changes**.
+6. Wait 1 to 2 minutes. Open your app link and refresh. On iPhone/iPad, close the app fully and reopen it (sometimes twice) to get the new version.
+7. To check it went live: in the repo, the **Actions** tab shows a green tick when the site has updated.
+
+Your tasks, coins, pets and Trello connection are kept: they live in each device's browser, not in the files.
 
 ## 2. Install it on each device
 - **iPhone / iPad:** open your link in **Safari** › Share button › **Add to Home Screen**.

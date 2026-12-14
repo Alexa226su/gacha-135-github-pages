@@ -322,6 +322,51 @@ dialog::backdrop{background:#1a0a1a8c;backdrop-filter:blur(3px)}
 .sbar.t .prog span{background:var(--line)}
 .space{font-weight:800;font-size:14px;margin:4px 0 10px}.space.ok{color:var(--mintd)}.space.bad{color:var(--accd)}
 .splus{width:100%;min-height:72px;font-size:26px}
+.bc{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.bc[hidden]{display:none}
+.bchd{display:flex;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-left));border-bottom:2px solid var(--line);background:var(--card);flex-wrap:wrap}
+.bchd h2{margin:0;font-size:20px;flex:1}
+.bcpill{font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--mint) 35%,var(--card));border:2px solid var(--line);font-variant-numeric:tabular-nums}
+.bcpill.over{background:color-mix(in srgb,var(--gold) 50%,var(--card))}
+.bctabs{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-bottom:2px solid var(--line);background:var(--card);scrollbar-width:none}
+.bctabs button{flex:none;min-height:40px;font-size:14px;padding:0 14px}
+.bctabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--accd)}
+.bcb{flex:1;overflow:auto;padding:16px;max-width:1100px;width:100%;margin:0 auto}
+.bcb.full{max-width:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 18px}
+.bidea{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.bidea .e{font-size:28px}.bidea b{font-size:15px}.bidea p{margin:0;font-size:13.5px;color:var(--soft)}
+.bidea .row{gap:6px}.bidea.hl{border-color:var(--accd);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.bcspin{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:2px solid var(--line);border-radius:18px;padding:14px}
+.dtools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:2px solid var(--line)}
+.dtools .sw{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.dtools .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.dtools button{min-height:38px}
+.dwrap{flex:1;position:relative;background:#fff;touch-action:none}
+.dwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.bcen{display:grid;justify-items:center;text-align:center;gap:10px;padding:10px 0}
+.bbig{font-size:84px;line-height:1}.btxt{font-size:20px;font-weight:800;max-width:560px}.bsub{color:var(--soft);max-width:560px;margin:0}
+.bcount{font-family:var(--nfont);font-size:46px;font-weight:600;color:var(--accd);font-variant-numeric:tabular-nums}
+.breath{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--mint) 70%,#fff),var(--mint));display:grid;place-items:center;font-weight:800;font-size:22px;color:#123;transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 10px 40px color-mix(in srgb,var(--mint) 60%,transparent)}
+.nsdr{background:linear-gradient(160deg,#1d2340,#2c3563);color:#e9ecff;border-radius:22px;padding:28px 18px;width:min(640px,100%)}
+.nsdr .bsub{color:#b9c0ee}.nsdr .btxt{color:#fff}
+.gwrap{position:relative;width:100%;height:min(62vh,560px);border-radius:18px;overflow:hidden;border:2px solid var(--line);touch-action:none}
+.gwrap canvas{width:100%;height:100%;display:block;touch-action:none}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(440px,100%)}
+.mem button{aspect-ratio:1;font-size:clamp(28px,8vw,44px);min-height:0;padding:0;border-radius:14px}
+.mem button.up{background:var(--card)}.mem button.dn{background:var(--acc);color:transparent}.mem button.ok{opacity:.45}
+.pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pet{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;justify-items:center;text-align:center}
+.pet .av{font-size:110px;line-height:1.1;cursor:pointer;user-select:none;-webkit-user-select:none;background:none;border:0;min-height:0;padding:0}
+.pet .av.wig{animation:wig .6s ease}.pet .av.sad{filter:grayscale(.6)}
+@keyframes wig{0%,100%{transform:none}25%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(8deg) scale(1.05)}}
+.meter{display:grid;grid-template-columns:70px minmax(0,1fr) 36px;gap:8px;align-items:center;width:100%;font-size:13px;font-weight:700}
+.meter .prog{margin:0;height:10px}
+.blist{display:grid;gap:8px;max-width:640px}
+.blist .it{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.blist .it input[type=checkbox]{width:22px;height:22px;flex:none}.blist .it span{flex:1}.blist .it.done span{text-decoration:line-through;color:var(--soft)}
+.heart{position:fixed;z-index:70;pointer-events:none;font-size:26px;animation:floatUp 1.2s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.breath{transition:none}.pet .av.wig,.qcap.pop .qi{animation:none}}
 .stips{margin-top:12px}.stips summary{cursor:pointer;font-weight:800;font-size:14px}.stips ul{padding-left:18px;margin:8px 0 0;font-size:13.5px}.stips li{margin:5px 0}
 .calprev a{font-weight:700;color:var(--accd)}
 .trl{display:grid;gap:6px;max-height:46vh;overflow:auto;margin-top:6px}
@@ -519,6 +564,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <p class="err" id="tErr"></p>
           <div class="btns" id="tBtns"></div>
         </div>
+        <button class="ghost" id="btnBreak" style="width:100%"><i class="ti ti-coffee" aria-hidden="true"></i>Break Corner: doodle, stretch, rest, play</button>
         <div class="card" id="sprintCard" aria-live="polite"></div>
       </div>
     </div>
@@ -572,6 +618,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
       <div class="card">
         <h2>Timer &amp; alerts</h2>
         <div class="setrow"><div class="lbl">Chime sounds<small>Play a little melody when a session or break ends.</small></div><input type="checkbox" id="setSound"></div>
+        <div class="setrow"><div class="lbl">Open Break Corner on breaks<small>Show break ideas, doodling, stretches and games when a Pomodoro break starts.</small></div><input type="checkbox" id="setBrk"></div>
         <div class="setrow"><div class="lbl">Desktop notifications<small>Get notified when a session ends while this tab is in the background.</small></div><input type="checkbox" id="setNotify"></div>
         <div class="setrow"><div class="lbl">Auto-start break<small>Start the break timer automatically after a focus session (otherwise it still starts, you can skip it).</small></div><span class="muted tiny">Always on</span></div>
       </div>
@@ -597,6 +644,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
     </div>
   </section>
 </main>
+<div class="bc" id="bc" role="dialog" aria-modal="true" aria-label="Break Corner" hidden></div>
 
 <!-- Media hub -->
 <button class="chip fab" id="fab" hidden><i class="ti ti-headphones" aria-hidden="true"></i><span id="fabTxt">Focus audio</span></button>
@@ -1128,11 +1176,11 @@ function renderTrelloSettings(){
     el.innerHTML='<h2><i class="ti ti-brand-trello" aria-hidden="true"></i> Trello</h2><p class="muted tiny" style="margin:6px 0 8px">Pull Trello cards into your Spare Tasks, send tasks to Trello, and tick cards off in Trello when you finish them here. One-time setup:</p>'
       +'<ol class="steps"><li>Open <a href="https://trello.com/apps/admin" target="_blank" rel="noopener">trello.com/apps/admin</a> and press <b>New</b>. Name it “Gacha 1-3-5”, pick your workspace, add your email, and for the iframe connector URL type this app\'s web address. Press <b>Create</b>.</li>'
       +'<li>Open the new Power-Up, go to the <b>Trello Auth</b> (API key) tab, press <b>Generate a new API key</b>, and copy the key.</li>'
-      +(https?'<li>In the same place, under <b>Allowed origins</b>, add <code>'+esc(location.origin)+'</code> and save.</li>':'')
+      +(https?'<li>In the same place, under <b>Allowed origins</b>, add exactly <code>'+esc(location.origin)+'</code> (no slash or folder name at the end) and save.</li>':'')
       +'<li>Paste the key below and press <b>Connect Trello</b>.</li></ol>'
       +'<form class="trf" id="trKeyF" autocomplete="off"><label>API key<input name="key" value="'+esc(a.key)+'" placeholder="32 letters and numbers" spellcheck="false"></label>'
       +'<div class="row"><button class="main" type="submit"><i class="ti ti-plug-connected"></i>Connect Trello</button></div>'
-      +'<details><summary class="muted tiny">Connect button not working? Paste a token instead</summary><p class="muted tiny">Save your key above, then <a id="trManual" href="#" target="_blank" rel="noopener">open Trello\'s token page</a>, press Allow, and paste the token it shows.</p><label>Token<input name="token" spellcheck="false" placeholder="Paste token"></label><div class="row"><button type="button" id="trTokSave">Save token</button></div></details></form>';
+      +'<details><summary class="muted tiny">Trello says “Invalid return_url” or Connect isn\'t working? Paste a token instead</summary><p class="muted tiny">Save your key above, then <a id="trManual" href="#" target="_blank" rel="noopener">open Trello\'s token page</a>, press Allow, and paste the token it shows.</p><label>Token<input name="token" spellcheck="false" placeholder="Paste token"></label><div class="row"><button type="button" id="trTokSave">Save token</button></div></details></form>';
     const f=$('#trKeyF');
     const keyOk=()=>{const k=f.key.value.trim();if(!/^[0-9a-f]{32}$/i.test(k)){toast('That doesn\'t look like a Trello API key. It\'s 32 letters and numbers.','warn');return false;}trSetAuth({key:k,token:trAuth().token});return true;};
     f.addEventListener('submit',e=>{e.preventDefault();if(!keyOk())return;
@@ -1214,6 +1262,277 @@ async function openTrello(){
   showIn();
 }
 $('#btnTrello').onclick=()=>openTrello();
+/* ================= Break Corner ================= */
+const BC_TABS=[['ideas','✨ Ideas'],['list','📝 My breaks'],['doodle','🎨 Doodle'],['stretch','🙆 Stretch'],['breathe','🫧 Breathe'],['nsdr','🌙 NSDR rest'],['games','🎮 Games'],['pets','🐱 Pets']];
+const BC_SHORT=[
+ ['doodle','🎨','Doodle something','Draw anything on the doodle pad. On iPad, Apple Pencil pressure works.','tab'],
+ ['stretch','🙆','3-minute stretch','Six easy desk stretches with a timer.','tab'],
+ ['eyes','👀','20-20-20 eye rest','Look at something about 20 feet away for 20 seconds. Blink slowly.','eyes'],
+ ['breathe','🫧','Box breathing','In 4, hold 4, out 4, hold 4. Calms you down in two minutes.','tab'],
+ ['water','💧','Drink a glass of water','Refill your bottle while you\'re up.',''],
+ ['song','🎵','Dance to one song','One favourite song, full volume, move however you like.',''],
+ ['tidy','🧹','Tidy your desk','Clear three things off your desk. A clear desk feels lighter.',''],
+ ['window','🪟','Get some daylight','Open a window or step outside for a minute of fresh air.','']
+];
+const BC_LONG=[
+ ['walk','🚶','Walk outside','10 minutes outdoors, ideally near some trees or sky. No phone scrolling.',''],
+ ['nsdr','🌙','NSDR rest','A guided 5 or 10 minute deep rest. Great after lunch.','tab'],
+ ['snack','🍎','Healthy snack','Fruit, nuts or yogurt, eaten away from your desk.',''],
+ ['nap','😴','Power nap','Set an alarm for 15 to 20 minutes, no longer, so you wake up fresh.',''],
+ ['friend','📞','Call or text a friend','A quick chat with someone who makes you smile.',''],
+ ['read','📖','Read a few pages','Something just for fun, not for study.','list'],
+ ['games','🎮','A quick mini-game','Bubble pop, memory match or zen garden, all 3 minutes or less.','tab'],
+ ['pets','🐱','Visit your pets','Pet your cat and water your plant.','tab']
+];
+const BC_LIST_DEF=['Read 10 pages of my book','Doodle on my iPad','Make a cup of tea','Listen to one favourite song','Water my real plants','Step outside for fresh air'];
+const STRETCHES=[
+ ['🙆','Neck rolls','Slowly roll your head in a circle, five times each way. Keep your shoulders loose.'],
+ ['🤷','Shoulder shrugs','Lift both shoulders to your ears, hold 2 seconds, drop them. Repeat.'],
+ ['🫸','Chest opener','Clasp your hands behind your back, straighten your arms and lift your chest.'],
+ ['🔄','Seated twist','Sit tall, turn to the right holding the chair back for 15 seconds, then to the left.'],
+ ['✋','Wrists and fingers','Stretch one arm out, gently pull the fingers back, then the other side. Shake out your hands.'],
+ ['🙌','Reach for the sky','Stand up, reach both arms high, rise onto your toes, then fold forward and hang loose.']
+];
+const NSDR_STEPS=[
+ [20,'Get comfortable','Lie down or sit back. Let your eyes close, or rest them on one spot.'],
+ [40,'Long exhales','Breathe in through your nose. Breathe out slowly through your mouth, twice as long as the in-breath.'],
+ [25,'Feet','Bring your attention to your feet. Notice their weight. Let them go heavy.'],
+ [25,'Legs','Move up through your calves and thighs. Let them sink and soften.'],
+ [25,'Hips and belly','Let your belly be soft. Let each breath rise and fall on its own.'],
+ [25,'Chest and back','Notice your chest gently moving. Let your back melt into the surface below you.'],
+ [25,'Arms and hands','Feel your arms grow heavy, all the way to your fingertips.'],
+ [25,'Shoulders and neck','Let your shoulders drop away from your ears. Release your neck.'],
+ [25,'Face','Soften your jaw, your tongue, the skin around your eyes and your forehead.'],
+ [40,'Rest','Your whole body is heavy and still. Just rest here. Nothing to do.'],
+ [20,'Come back','Take a deeper breath. Wiggle your fingers and toes. Open your eyes when you\'re ready.']
+];
+function bcS(){const z=S.brk=Object.assign({list:null,rew:{d:'',n:0},tab:'ideas'},S.brk||{});
+  if(!Array.isArray(z.list))z.list=BC_LIST_DEF.map(t=>({id:uid(),t,d:''}));
+  if(!z.rew||typeof z.rew!=='object')z.rew={d:'',n:0};return z;}
+function bcReward(el,n=3){const z=bcS();if(z.rew.d!==dk())z.rew={d:dk(),n:0};
+  if(z.rew.n>=8){toast('Nice break! (Break coins are capped at 8 a day.)');return;}
+  z.rew.n++;award(n,n,0,el);save();renderHUD();chime([784,1047]);}
+let bcTab='ideas',bcStop=null,bcPillT=null;
+function bcCleanup(){if(bcStop){try{bcStop();}catch(_){}bcStop=null;}try{speechSynthesis.cancel();}catch(_){}}
+function openBreak(tab){
+  const el=$('#bc');bcS();
+  el.innerHTML='<div class="bchd"><h2>☕ Break Corner</h2><span class="bcpill" id="bcPill"></span><button class="sm" id="bcBack"><i class="ti ti-arrow-back-up"></i>Back to work</button></div>'
+   +'<nav class="bctabs" id="bcTabs">'+BC_TABS.map(([k,l])=>'<button data-bt="'+k+'">'+l+'</button>').join('')+'</nav><div class="bcb" id="bcb"></div>';
+  el.hidden=false;document.body.style.overflow='hidden';
+  $('#bcBack').onclick=closeBreak;
+  $('#bcTabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)bcShow(b.dataset.bt);};
+  bcPill();clearInterval(bcPillT);bcPillT=setInterval(bcPill,1000);
+  bcShow(tab||'ideas');
+}
+function closeBreak(){bcCleanup();clearInterval(bcPillT);const el=$('#bc');el.hidden=true;el.innerHTML='';document.body.style.overflow='';}
+function bcPill(){const p=$('#bcPill');if(!p)return;const a=S.active;
+  if(a&&a.phase==='break'){const left=a.end-Date.now();p.className='bcpill';p.textContent='Break: '+fmt(left)+' left';}
+  else if(a&&a.phase==='work'){p.className='bcpill over';p.textContent='Focus session running';}
+  else{p.className='bcpill over';p.textContent=S.sessions.length&&Date.now()-S.sessions[S.sessions.length-1].t<3600000?'Break\'s over · ready for the next capsule?':'Free time';}}
+function bcShow(t){
+  bcCleanup();bcTab=t;bcS().tab=t;
+  $$('#bcTabs [data-bt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bt===t));
+  const b=$('#bcb');b.onclick=null;b.className='bcb'+(t==='doodle'?' full':'');b.scrollTop=0;
+  ({ideas:bcIdeas,list:bcList,doodle:bcDoodle,stretch:bcStretch,breathe:bcBreathe,nsdr:bcNsdr,games:bcGames,pets:bcPets})[t](b);
+}
+/* ---- ideas ---- */
+function bcIdeas(b){
+  const a=S.active,long=a&&a.phase==='break'&&a.brk>=12;
+  const card=x=>'<div class="bidea" data-id="'+x[0]+'"><span class="e">'+x[1]+'</span><b>'+esc(x[2])+'</b><p>'+esc(x[3])+'</p><div class="row">'
+    +(x[4]==='tab'?'<button class="sm main" data-go="'+x[0]+'">Open</button>':x[4]==='eyes'?'<button class="sm main" data-eyes>Start 20 s</button>':x[4]==='list'?'<button class="sm" data-go="list">My list</button>':'')
+    +'<button class="sm" data-done="'+x[0]+'">Done ✓</button></div></div>';
+  const grp=(h,arr)=>'<h3>'+h+'</h3><div class="bgrid">'+arr.map(card).join('')+'</div>';
+  b.innerHTML='<div class="bcspin"><span style="font-size:40px" id="bcCap">💊</span><span class="grow"><b>Not sure what to do?</b><br><span class="muted tiny">Spin the capsule for a break idea'+(long?' (long break picks)':'')+'.</span></span><button class="main" id="bcSpin">Spin a break</button></div>'
+    +(long?grp('🌳 Longer break (15 to 30 min)',BC_LONG)+grp('⚡ Quick ones (5 min)',BC_SHORT):grp('⚡ Quick break (5 min)',BC_SHORT)+grp('🌳 Longer break (15 to 30 min)',BC_LONG))
+    +'<p class="tiny muted">Ideas based on study-break advice from university learning centres: move your body, rest your eyes, get daylight, and keep your phone away.</p>';
+  b.onclick=e=>{
+    const g=e.target.closest('[data-go]');if(g){bcShow(g.dataset.go);return;}
+    const d=e.target.closest('[data-done]');if(d){bcReward(d);d.disabled=true;d.textContent='Done 🎉';return;}
+    const ey=e.target.closest('[data-eyes]');if(ey){let n=20;ey.disabled=true;const iv=setInterval(()=>{n--;ey.textContent=n>0?n+' s… look far away':'Done! 👀';if(n<=0){clearInterval(iv);chime([880,1047]);}},1000);bcStop=()=>clearInterval(iv);return;}
+  };
+  $('#bcSpin').onclick=()=>{
+    const pool=long?[...BC_LONG,...BC_SHORT.slice(0,2)]:[...BC_SHORT,BC_SHORT[0],BC_SHORT[1]];
+    const x=pick(pool);const cap=$('#bcCap');cap.classList.remove('wig');void cap.offsetWidth;cap.textContent='✨';
+    $$('#bcb .bidea').forEach(c=>c.classList.toggle('hl',c.dataset.id===x[0]));
+    const c=$('#bcb .bidea[data-id="'+x[0]+'"]');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});
+    toast(x[1]+' '+x[2]+'!','good');chime([659,880]);};
+}
+/* ---- my break list ---- */
+function bcList(b){
+  const z=bcS();
+  b.innerHTML='<h3 style="margin-top:0">📝 My break list</h3><p class="muted tiny">Your own break treats, like reading some pages of a book. Tick one off when you do it (it resets every day).</p>'
+    +'<form id="blF" class="row" autocomplete="off" style="margin:10px 0;max-width:640px"><input name="t" maxlength="80" placeholder="e.g. Read 10 pages of my novel" style="flex:1;min-height:44px;font-size:16px" required><button class="main" type="submit">Add</button><button type="button" id="blPick">🎲 Pick one</button></form>'
+    +'<div class="blist" id="blL"></div>';
+  const draw=()=>{$('#blL').innerHTML=z.list.length?z.list.map(x=>'<div class="it'+(x.d===dk()?' done':'')+'" data-id="'+x.id+'"><input type="checkbox" aria-label="Done today"'+(x.d===dk()?' checked':'')+'><span>'+esc(x.t)+'</span><button class="icon" data-del aria-label="Remove"><i class="ti ti-trash"></i></button></div>').join(''):'<p class="muted">Add a few things you enjoy doing on breaks.</p>';};
+  draw();
+  $('#blF').onsubmit=e=>{e.preventDefault();const v=e.target.t.value.trim();if(!v)return;z.list.push({id:uid(),t:v,d:''});e.target.t.value='';save();draw();};
+  $('#blPick').onclick=()=>{const open=z.list.filter(x=>x.d!==dk());if(!open.length){toast('Everything on your list is done today 🎉');return;}const x=pick(open);toast('🎲 '+x.t,'good');const r=$('#blL [data-id="'+x.id+'"]');if(r){r.classList.add('wig');r.scrollIntoView({block:'center'});}};
+  $('#blL').onclick=e=>{const r=e.target.closest('.it');if(!r)return;const x=z.list.find(i=>i.id===r.dataset.id);if(!x)return;
+    if(e.target.closest('[data-del]')){z.list.splice(z.list.indexOf(x),1);save();draw();return;}
+    if(e.target.type==='checkbox'){if(e.target.checked){x.d=dk();bcReward(e.target);}else x.d='';save();draw();}};
+}
+/* ---- doodle ---- */
+let dSaved=null;
+function bcDoodle(b){
+  const cols=['#222222','#ff4f8b','#ff9f1c','#ffd60a','#2ec4b6','#3a86ff','#8338ec','#8d6e63','#ffffff'];
+  let col=cols[1],size=6,er=false;const undo=[];
+  b.innerHTML='<div class="dtools">'+cols.map((c,i)=>'<button class="sw" data-c="'+c+'" style="background:'+c+'" aria-label="Colour '+(i+1)+'" aria-pressed="'+(c===col)+'"></button>').join('')
+   +'<select id="dSz" aria-label="Brush size" style="min-height:38px;font-size:16px;width:auto"><option value="3">Thin</option><option value="6" selected>Medium</option><option value="14">Thick</option><option value="30">Huge</option></select>'
+   +'<button class="sm" id="dEr" aria-pressed="false"><i class="ti ti-eraser"></i>Eraser</button><button class="sm" id="dUn"><i class="ti ti-arrow-back-up"></i>Undo</button><button class="sm" id="dCl">Clear</button><button class="sm main" id="dSv"><i class="ti ti-download"></i>Save</button></div>'
+   +'<div class="dwrap" id="dW"><canvas id="dC"></canvas></div>';
+  const cv=$('#dC'),W=$('#dW'),ctx=cv.getContext('2d');let dpr=1;
+  const fit=()=>{const r=W.getBoundingClientRect();if(!r.width)return;const keep=cv.width?cv.toDataURL():dSaved;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+    if(keep){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=keep;}};
+  const ro=new ResizeObserver(fit);ro.observe(W);
+  let last=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr,p:e.pointerType==='pen'?Math.max(.15,e.pressure||.5)*2:1};};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);undo.push(ctx.getImageData(0,0,cv.width,cv.height));if(undo.length>15)undo.shift();last=pos(e);dot(last);};
+  cv.onpointermove=e=>{if(!last)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const q=pos(ev);line(last,q);last=q;}};
+  cv.onpointerup=cv.onpointercancel=()=>{last=null;dSaved=cv.toDataURL();};
+  function stroke(){ctx.strokeStyle=er?'#fff':col;ctx.fillStyle=er?'#fff':col;ctx.lineCap='round';ctx.lineJoin='round';}
+  function dot(q){stroke();ctx.beginPath();ctx.arc(q.x,q.y,size*dpr*q.p/2,0,7);ctx.fill();}
+  function line(a,q){stroke();ctx.lineWidth=size*dpr*(er?2.5:q.p);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+  $$('#bcb .sw').forEach(s=>s.onclick=()=>{col=s.dataset.c;er=false;$('#dEr').setAttribute('aria-pressed','false');$$('#bcb .sw').forEach(x=>x.setAttribute('aria-pressed',x===s));});
+  $('#dSz').onchange=e=>size=+e.target.value;
+  $('#dEr').onclick=e=>{er=!er;e.currentTarget.setAttribute('aria-pressed',er);};
+  $('#dUn').onclick=()=>{const u=undo.pop();if(u)ctx.putImageData(u,0,0);dSaved=cv.toDataURL();};
+  $('#dCl').onclick=()=>{undo.push(ctx.getImageData(0,0,cv.width,cv.height));ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);dSaved=null;};
+  $('#dSv').onclick=()=>cv.toBlob(async bl=>{const ok=await saveFile('doodle-'+dk()+'.png',bl,'image/png');if(ok){toast('Doodle saved 🎨','good');bcReward($('#dSv'));}});
+  bcStop=()=>{ro.disconnect();if(cv.width)dSaved=cv.toDataURL();};
+}
+/* ---- guided timers ---- */
+function runSteps(steps,paint,done){let i=0,left=steps[0][0],paused=false;
+  paint(i,left);const iv=setInterval(()=>{if(paused)return;left--;if(left<=0){i++;if(i>=steps.length){clearInterval(iv);done();return;}left=steps[i][0];chime([660]);}paint(i,left);},1000);
+  return {stop:()=>clearInterval(iv),toggle:()=>paused=!paused,skip:()=>{left=1;}};}
+function bcStretch(b){
+  b.innerHTML='<div class="bcen"><div class="bbig" id="stE">🙆</div><div class="btxt" id="stT">3-minute stretch</div><p class="bsub" id="stD">Six easy stretches, 30 seconds each. You can do them at your desk.</p><div class="bcount" id="stN"></div><div class="row" id="stB"><button class="main" id="stGo">Start</button></div></div>';
+  $('#stGo').onclick=()=>{
+    const r=runSteps(STRETCHES.map(x=>[30,...x]),(i,l)=>{const x=STRETCHES[i];$('#stE').textContent=x[0];$('#stT').textContent=(i+1)+' of 6 · '+x[1];$('#stD').textContent=x[2];$('#stN').textContent=l+' s';},
+      ()=>{$('#stE').textContent='🌟';$('#stT').textContent='All stretched out!';$('#stD').textContent='Shake it out and take a sip of water.';$('#stN').textContent='';$('#stB').innerHTML='';bcReward($('#stE'),5);confetti($('#stE'),16);});
+    $('#stB').innerHTML='<button id="stP">Pause</button><button id="stS">Next stretch</button>';
+    $('#stP').onclick=e=>{r.toggle();e.currentTarget.textContent=e.currentTarget.textContent==='Pause'?'Resume':'Pause';};$('#stS').onclick=r.skip;bcStop=r.stop;};
+}
+function bcBreathe(b){
+  b.innerHTML='<div class="bcen"><p class="bsub">Box breathing: breathe in for 4, hold for 4, out for 4, hold for 4. Eight rounds take about two minutes.</p><div class="breath" id="brC">Ready</div><div class="bcount" id="brN"></div><div class="row" id="brB"><button class="main" id="brGo">Start</button></div></div>';
+  $('#brGo').onclick=()=>{
+    const ph=[['Breathe in',1],['Hold',1],['Breathe out',.55],['Hold',.55]];let k=0,round=1,sec=4;const c=$('#brC');
+    const show=()=>{c.textContent=ph[k][0]+' · '+sec;c.style.transform='scale('+ph[k][1]+')';$('#brN').textContent='Round '+round+' of 8';};
+    show();const iv=setInterval(()=>{sec--;if(sec<=0){k=(k+1)%4;sec=4;if(k===0)round++;if(round>8){clearInterval(iv);c.textContent='Well done 🫧';c.style.transform='scale(.8)';$('#brN').textContent='';bcReward(c,4);return;}}show();},1000);
+    $('#brB').innerHTML='<button id="brX">Stop</button>';$('#brX').onclick=()=>{clearInterval(iv);bcShow('breathe');};bcStop=()=>clearInterval(iv);};
+}
+function bcNsdr(b){
+  const canSpeak='speechSynthesis' in window;
+  b.innerHTML='<div class="bcen"><div class="nsdr bcen"><div class="bbig" id="nsE">🌙</div><div class="btxt" id="nsT">Non-sleep deep rest</div><p class="bsub" id="nsD">A guided body scan to rest deeply without falling asleep. Lie down or lean back, and use headphones if you like.</p><div class="bcount" id="nsN" style="color:#cfd6ff"></div>'
+   +'<div class="row" id="nsB" style="justify-content:center"><button class="main" data-len="1">5 minutes</button><button class="main" data-len="2">10 minutes</button></div>'
+   +(canSpeak?'<label class="tiny" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="nsV" checked> Read the steps aloud</label>':'')+'</div>'
+   +'<p class="tiny muted">NSDR is a relaxation practice, not medical treatment. If anything feels uncomfortable, just open your eyes and stop.</p></div>';
+  $('#nsB').onclick=e=>{const btn=e.target.closest('[data-len]');if(!btn)return;const m=+btn.dataset.len;const voice=canSpeak&&$('#nsV')&&$('#nsV').checked;
+    const say=t=>{if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.82;u.pitch=.9;speechSynthesis.speak(u);}catch(_){}};
+    let lastI=-1;
+    const r=runSteps(NSDR_STEPS.map(x=>[x[0]*m,x[1],x[2]]),(i,l)=>{const x=NSDR_STEPS[i];$('#nsT').textContent=x[1];$('#nsD').textContent=x[2];$('#nsN').textContent=fmt(l*1000);if(i!==lastI){lastI=i;say(x[2]);}},
+      ()=>{$('#nsE').textContent='☀️';$('#nsT').textContent='Welcome back';$('#nsD').textContent='Take your time getting up. Have some water.';$('#nsN').textContent='';$('#nsB').innerHTML='';say('Welcome back.');bcReward($('#nsE'),5);});
+    $('#nsB').innerHTML='<button id="nsP">Pause</button><button id="nsX">Stop</button>';
+    $('#nsP').onclick=e2=>{r.toggle();try{speechSynthesis.cancel();}catch(_){}e2.currentTarget.textContent=e2.currentTarget.textContent==='Pause'?'Resume':'Pause';};
+    $('#nsX').onclick=()=>bcShow('nsdr');bcStop=r.stop;};
+}
+/* ---- games (3 minutes or less) ---- */
+function bcGames(b){
+  b.innerHTML='<h3 style="margin-top:0">🎮 Mini-games</h3><p class="muted tiny">Each one stops by itself after 3 minutes or less, so your break stays a break.</p>'
+   +'<div class="bgrid"><div class="bidea"><span class="e">🫧</span><b>Bubble pop</b><p>Pop floating bubbles for 60 seconds. Calm and satisfying.</p><div class="row"><button class="sm main" data-g="pop">Play</button></div></div>'
+   +'<div class="bidea"><span class="e">🃏</span><b>Memory match</b><p>Find the pairs of your gacha friends. Up to 3 minutes.</p><div class="row"><button class="sm main" data-g="mem">Play</button></div></div>'
+   +'<div class="bidea"><span class="e">🪨</span><b>Zen garden</b><p>Rake patterns in the sand and place stones. 3 minutes of calm.</p><div class="row"><button class="sm main" data-g="zen">Play</button></div></div></div><div id="gA"></div>';
+  b.onclick=e=>{const g=e.target.closest('[data-g]');if(!g)return;bcCleanup();({pop:gPop,mem:gMem,zen:gZen})[g.dataset.g]($('#gA'));$('#gA').scrollIntoView({behavior:'smooth'});};
+}
+function gHead(a,title,secs,onEnd){a.innerHTML='<div class="row" style="justify-content:space-between;margin:6px 0"><b>'+title+'</b><span class="bcpill" id="gT"></span></div><div id="gB"></div>';
+  let left=secs;$('#gT').textContent=fmt(left*1000);const iv=setInterval(()=>{left--;const t=$('#gT');if(t)t.textContent=fmt(left*1000);if(left<=0){clearInterval(iv);onEnd();}},1000);return ()=>clearInterval(iv);}
+function gCanvas(box,bg){box.innerHTML='<div class="gwrap" style="background:'+bg+'"><canvas></canvas></div>';const cv=box.querySelector('canvas'),ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);
+  const fit=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;};fit();return {cv,ctx,dpr,fit};}
+function gPop(a){
+  let score=0,run=true,raf=0;const B=[];
+  const stopT=gHead(a,'🫧 Bubble pop · <span id="gS">0</span> popped',60,()=>{run=false;cancelAnimationFrame(raf);$('#gB').innerHTML='<div class="bcen"><div class="bbig">🫧</div><div class="btxt">'+score+' bubbles popped!</div><button class="main" id="gR">Play again</button></div>';$('#gR').onclick=()=>gPop(a);if(score>=10)bcReward($('#gB'));});
+  const {cv,ctx,dpr}=gCanvas($('#gB'),'linear-gradient(#bde0fe,#ffd6e8)');
+  const hues=[330,200,160,45,270];
+  const spawn=()=>B.push({x:Math.random()*cv.width,y:cv.height+40*dpr,r:(18+Math.random()*26)*dpr,v:(.6+Math.random()*1.2)*dpr,h:pick(hues),w:Math.random()*6,pop:0});
+  const loop=()=>{if(!run)return;if(B.length<14&&Math.random()<.06)spawn();ctx.clearRect(0,0,cv.width,cv.height);
+    for(let i=B.length-1;i>=0;i--){const o=B[i];if(o.pop){o.pop++;ctx.strokeStyle='hsla('+o.h+',80%,60%,'+(1-o.pop/12)+')';ctx.lineWidth=3*dpr;ctx.beginPath();ctx.arc(o.x,o.y,o.r*(1+o.pop/8),0,7);ctx.stroke();if(o.pop>12)B.splice(i,1);continue;}
+      o.y-=o.v;o.w+=.03;const x=o.x+Math.sin(o.w)*8*dpr;o.cx=x;if(o.y<-o.r){B.splice(i,1);continue;}
+      const g=ctx.createRadialGradient(x-o.r*.35,o.y-o.r*.35,o.r*.1,x,o.y,o.r);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'hsla('+o.h+',85%,65%,.55)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,o.y,o.r,0,7);ctx.fill();}
+    raf=requestAnimationFrame(loop);};
+  cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;
+    for(const o of B){if(!o.pop&&Math.hypot((o.cx||o.x)-x,o.y-y)<o.r*1.15){o.pop=1;o.x=o.cx||o.x;score++;$('#gS').textContent=score;chime([500+Math.random()*500]);break;}}};
+  for(let i=0;i<6;i++){spawn();B[i].y=Math.random()*cv.height;}loop();
+  bcStop=()=>{run=false;cancelAnimationFrame(raf);stopT();};
+}
+function gMem(a){
+  const owned=Object.keys(S.col).map(k=>ITEM[k].e);const all=ITEMS.map(x=>x[1]);
+  const set=[...new Set([...owned,...all])].slice(0,Math.max(6,owned.length)).sort(()=>Math.random()-.5).slice(0,6);
+  const deck=[...set,...set].sort(()=>Math.random()-.5).map((e,i)=>({e,i,up:false,ok:false}));
+  let open=[],moves=0,found=0,lock=false;
+  const end=win=>{stopT();if(!$('#gB'))return;$('#gB').innerHTML='<div class="bcen"><div class="bbig">'+(win?'🏆':'⏰')+'</div><div class="btxt">'+(win?'All pairs in '+moves+' moves!':'Time\'s up! '+found+' of 6 pairs.')+'</div><button class="main" id="gR">Play again</button></div>';$('#gR').onclick=()=>gMem(a);if(win)bcReward($('#gB'));};
+  const stopT=gHead(a,'🃏 Memory match · <span id="gS">0</span> moves',180,()=>end(false));
+  const gb=$('#gB');const draw=()=>{if(!gb.isConnected)return;gb.innerHTML='<div class="bcen"><div class="mem">'+deck.map(c=>'<button class="'+(c.ok?'up ok':c.up?'up':'dn')+'" data-i="'+c.i+'" aria-label="Card">'+(c.up||c.ok?c.e:'?')+'</button>').join('')+'</div></div>';};
+  draw();
+  gb.onclick=e=>{const btn=e.target.closest('[data-i]');if(!btn||lock)return;const c=deck[+btn.dataset.i];if(c.up||c.ok)return;c.up=true;open.push(c);draw();
+    if(open.length===2){moves++;$('#gS').textContent=moves;lock=true;const [x,y]=open;
+      setTimeout(()=>{if(!gb.isConnected)return;if(x.e===y.e){x.ok=y.ok=true;found++;chime([880,1175]);}x.up=y.up=false;open=[];lock=false;draw();if(found===6)end(true);},x.e===y.e?300:750);}};
+  bcStop=stopT;
+}
+function gZen(a){
+  let stones=[];
+  const stopT=gHead(a,'🪨 Zen garden',180,()=>{cv.onpointerdown=cv.onpointermove=null;toast('Time\'s up. Hope that felt calm 🪨','good');bcReward(cv);});
+  $('#gB').insertAdjacentHTML('beforebegin','<div class="row" style="margin-bottom:8px"><button class="sm" id="zRake" aria-pressed="true">Rake</button><button class="sm" id="zStone" aria-pressed="false">Place stone</button><button class="sm" id="zSm">Smooth sand</button></div>');
+  const {cv,ctx,dpr}=gCanvas($('#gB'),'#e9dcc0');let mode='rake',last=null;
+  const sand=()=>{ctx.fillStyle='#e9dcc0';ctx.fillRect(0,0,cv.width,cv.height);for(let i=0;i<1600;i++){ctx.fillStyle=Math.random()<.5?'#dccca9':'#f3e8d1';ctx.fillRect(Math.random()*cv.width,Math.random()*cv.height,dpr,dpr);}stones=[];};
+  sand();
+  const P=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr};};
+  const rake=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+    for(let k=-2;k<=2;k++){const o=k*7*dpr;ctx.strokeStyle='#c9b78f';ctx.lineWidth=3*dpr;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x+nx*o,p.y+ny*o);ctx.lineTo(q.x+nx*o,q.y+ny*o);ctx.stroke();
+      ctx.strokeStyle='#f6eedb';ctx.lineWidth=1.5*dpr;ctx.beginPath();ctx.moveTo(p.x+nx*(o+2.5*dpr),p.y+ny*(o+2.5*dpr));ctx.lineTo(q.x+nx*(o+2.5*dpr),q.y+ny*(o+2.5*dpr));ctx.stroke();}};
+  const stone=p=>{const r=(14+Math.random()*16)*dpr;ctx.fillStyle='#00000022';ctx.beginPath();ctx.ellipse(p.x+4*dpr,p.y+5*dpr,r,r*.8,0,0,7);ctx.fill();
+    const g=ctx.createRadialGradient(p.x-r*.3,p.y-r*.3,r*.1,p.x,p.y,r);g.addColorStop(0,'#9a9a9a');g.addColorStop(1,'#555');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*.8,0,0,7);ctx.fill();chime([392]);};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=P(e);if(mode==='stone')stone(p);else last=p;};
+  cv.onpointermove=e=>{if(!last||mode!=='rake')return;const q=P(e);if(Math.hypot(q.x-last.x,q.y-last.y)<3*dpr)return;rake(last,q);last=q;};
+  cv.onpointerup=cv.onpointercancel=()=>last=null;
+  const setM=m=>{mode=m;$('#zRake').setAttribute('aria-pressed',m==='rake');$('#zStone').setAttribute('aria-pressed',m==='stone');};
+  $('#zRake').onclick=()=>setM('rake');$('#zStone').onclick=()=>setM('stone');$('#zSm').onclick=sand;
+  bcStop=stopT;
+}
+/* ---- pets ---- */
+const PLANT=[[0,'🌱','Sprout'],[4,'🌿','Seedling'],[10,'🪴','Little plant'],[20,'🌷','Blooming'],[35,'🌳','Mighty tree']];
+function petS(){const now=Date.now();const z=S.pets=Object.assign({cat:{name:'Mochi',full:80,happy:80,t:now},plant:{name:'Sprout',water:80,growth:0,t:now,lastGrow:0}},S.pets||{});
+  const c=z.cat,p=z.plant,hc=(now-(c.t||now))/3600000,hp=(now-(p.t||now))/3600000;
+  c.full=clamp(c.full-hc*4,0,100);c.happy=clamp(c.happy-hc*3,0,100);c.t=now;p.water=clamp(p.water-hp*2,0,100);p.t=now;return z;}
+function bcPets(b){
+  const z=petS();const c=z.cat,p=z.plant;
+  const st=PLANT.filter(x=>p.growth>=x[0]).pop(),nx=PLANT.find(x=>x[0]>p.growth);
+  const cf=c.happy>70&&c.full>40?'😻':c.full<30?'😿':c.happy>40?'😺':'😾';
+  const cMsg=c.full<30?esc(c.name)+' is hungry!':c.happy<40?esc(c.name)+' wants some attention.':c.happy>85?esc(c.name)+' is purring happily.':esc(c.name)+' is relaxing.';
+  const pMsg=p.water<25?'Thirsty! Please water me.':nx?(nx[0]-p.growth)+' more waterings to grow into a '+nx[2].toLowerCase()+'.':'Fully grown! 🌟';
+  const meter=(l,v,cl)=>'<div class="meter"><span>'+l+'</span><div class="prog"><span style="width:'+v+'%;transition:none'+(cl?';background:'+cl:'')+'"></span></div><span>'+Math.round(v)+'</span></div>';
+  b.innerHTML='<div class="pets"><div class="pet"><button class="av'+(cf==='😿'||cf==='😾'?' sad':'')+'" id="pCat" aria-label="Pet '+esc(c.name)+'">'+cf+'</button><b><input id="pCN" value="'+esc(c.name)+'" maxlength="16" aria-label="Cat name" style="text-align:center;font-weight:800;font-size:18px;border:0;background:transparent;min-height:32px;width:12ch"></b><p class="bsub">'+cMsg+'</p>'
+    +meter('Happy',c.happy)+meter('Full',c.full,'var(--gold)')
+    +'<div class="row" style="justify-content:center"><button id="pPet">🤚 Pet</button><button id="pPlay">🧶 Play</button><button class="main" id="pFeed">🐟 Feed · 5 🪙</button></div></div>'
+    +'<div class="pet"><button class="av'+(p.water<25?' sad':'')+'" id="pPl" aria-label="Look at plant">'+(p.water<25?'🥀':st[1])+'</button><b>'+esc(st[2])+'</b><p class="bsub">'+pMsg+'</p>'
+    +meter('Water',p.water,'#5ab0ff')+meter('Growth',Math.min(100,p.growth/35*100),'var(--mint)')
+    +'<div class="row" style="justify-content:center"><button class="main" id="pWat">💧 Water</button></div><p class="tiny muted" style="margin:0">Water once an hour to help it grow. It gets thirsty after about a day and a half.</p></div></div>';
+  const hearts=(el,e)=>{const r=el.getBoundingClientRect();for(let i=0;i<3;i++){const h=document.createElement('div');h.className='heart';h.textContent=e;h.style.left=(r.left+r.width/2-13+(i-1)*28)+'px';h.style.top=(r.top+10)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1300);}};
+  const wig=el=>{el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig');};
+  const petIt=()=>{c.happy=clamp(c.happy+8,0,100);save();hearts($('#pCat'),'💗');chime([523,659]);bcPets(b);wig($('#pCat'));};
+  $('#pCat').onclick=petIt;$('#pPet').onclick=petIt;
+  $('#pPlay').onclick=()=>{c.happy=clamp(c.happy+15,0,100);c.full=clamp(c.full-3,0,100);save();hearts($('#pCat'),'🧶');bcPets(b);wig($('#pCat'));};
+  $('#pFeed').onclick=()=>{if(c.full>95){toast(c.name+' is already full 😸');return;}if(S.coins<5){toast('You need 5 coins. Finish a task to earn some!','warn');return;}
+    S.coins-=5;c.full=clamp(c.full+35,0,100);c.happy=clamp(c.happy+5,0,100);save();renderHUD();hearts($('#pCat'),'🐟');chime([659,784]);bcPets(b);wig($('#pCat'));};
+  $('#pCN').onchange=e=>{c.name=e.target.value.trim().slice(0,16)||'Mochi';save();bcPets(b);};
+  $('#pPl').onclick=()=>wig($('#pPl'));
+  $('#pWat').onclick=()=>{p.water=clamp(p.water+40,0,100);const now=Date.now();let grew=false;
+    if(now-(p.lastGrow||0)>=3600000){p.growth++;p.lastGrow=now;grew=true;}save();hearts($('#pPl'),'💧');chime([880,988]);
+    const before=st[2];bcPets(b);wig($('#pPl'));const after=PLANT.filter(x=>p.growth>=x[0]).pop()[2];
+    if(after!==before){toast('🌟 Your plant grew into a '+after.toLowerCase()+'!','good');confetti($('#pPl'),16);bcReward($('#pPl'),5);}
+    else if(!grew)toast('Watered! It can grow again in '+Math.ceil((3600000-(now-p.lastGrow))/60000)+' min.');};
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bc').hidden&&!dlg.open)closeBreak();});
+$('#btnBreak').onclick=()=>openBreak();
+
 /* ================= daily motivation capsule ================= */
 const QUOTES=[
  ['You do not rise to the level of your goals. You fall to the level of your systems.','James Clear'],
@@ -1536,11 +1855,12 @@ function finishWork(early){
   if(complete){chime([523,659,784,1047]);notify('Capsule popped! 🎉',min+' min logged · +'+coins+' coins'+(tix?', +1 ticket':'')+'. Enjoy a '+brk+'-minute break.');confetti($('#timerBig'),18);}
   buddyCheer(complete?'Pop! '+min+' minutes done! 🎉':'Logged '+min+' min. Nice work!');
   renderAll();
+  if(S.active&&S.active.phase==='break'&&S.breakAuto!==false)setTimeout(()=>openBreak(),900);
 }
 function endBreak(skipped){
   S.active=null;save();
   if(!skipped){chime([1047,784,659,523]);notify('Break is over ⏰','Ready for another capsule?');}
-  renderTimer();
+  renderTimer();bcPill();
 }
 function notify(title,body){
   if(!S.notify||!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
@@ -1776,11 +2096,12 @@ function applyTheme(animate){
 function renderSettings(){
   renderTrelloSettings();
   $('#themeGrid').innerHTML=Object.entries(THEMES).map(([k,t])=>'<button class="th" data-th="'+k+'" aria-pressed="'+(S.theme===k)+'"><div class="sw">'+t.sw.map(c=>'<span style="background:'+c+'"></span>').join('')+'</div><div class="tn">'+esc(t.name)+'<span class="td">'+esc(t.desc)+'</span></div></button>').join('');
-  $('#setSound').checked=!!S.sound;$('#setNotify').checked=!!S.notify&&('Notification' in window)&&Notification.permission==='granted';
+  $('#setSound').checked=!!S.sound;$('#setBrk').checked=S.breakAuto!==false;$('#setNotify').checked=!!S.notify&&('Notification' in window)&&Notification.permission==='granted';
   $('#rwTable').innerHTML=TORDER.map(t=>'<tr><td>Finish a '+TIERS[t].label+' task</td><td>'+TIERS[t].coins+'</td><td>'+(TIERS[t].tix||'–')+'</td><td>'+TIERS[t].xp+'</td></tr>').join('')
    +'<tr><td>Full focus session</td><td>1 per minute + 10</td><td>1</td><td>1 per minute</td></tr><tr><td>Stopped early (15+ min)</td><td>1 per minute</td><td>1</td><td>1 per minute</td></tr>';
 }
 $('#themeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;save();applyTheme(true);renderSettings();});
+$('#setBrk').onchange=e=>{S.breakAuto=e.target.checked;save();};
 $('#setSound').onchange=e=>{S.sound=e.target.checked;save();if(S.sound)chime([784,1047]);};
 $('#setNotify').onchange=async e=>{
   if(!e.target.checked){S.notify=false;save();return;}
