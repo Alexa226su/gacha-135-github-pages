@@ -1,0 +1,38 @@
+# Gacha 1·3·5: put it online, install it, connect Trello and calendars
+
+## 1. Put it online with GitHub Pages (free)
+1. Sign in at github.com (make a free account if you need one).
+2. Press **+** (top right) › **New repository**. Name it `gacha135`, choose **Public** (free Pages needs public), and press **Create repository**.
+3. On the new repo page, press **uploading an existing file**. Drag in everything from the `github-pages` folder (unzip `gacha-135-github-pages.zip` first): `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. Press **Commit changes**.
+4. Go to **Settings › Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, Branch to **main** and folder **/ (root)**, then **Save**.
+5. Wait 1 to 2 minutes and refresh. Your link appears at the top: `https://YOUR-USERNAME.github.io/gacha135/`
+
+To update later: open the repo, press **Add file › Upload files**, drop the new `index.html`, and commit.
+
+## 2. Install it on each device
+- **iPhone / iPad:** open your link in **Safari** › Share button › **Add to Home Screen**.
+- **Android:** open it in **Chrome** › ⋮ menu › **Add to Home screen** (or **Install app**).
+- **Mac:** Safari › **File › Add to Dock**. Or in Chrome, the install icon at the right of the address bar.
+- **Windows / Chromebook:** Chrome or Edge › install icon in the address bar (or ⋮ › **Cast, save and share › Install page as app**).
+
+It opens like a normal app and works offline after the first visit.
+
+**Important:** each device keeps its own tasks, coins and collection. To move everything to another device: Settings › **Export backup** on the old one, then **Import backup** on the new one. Trello is a good shared list between devices too, since every device can pull the same cards.
+
+## 3. Connect Trello (one time per device)
+1. Open https://trello.com/apps/admin and press **New**. Name it "Gacha 1-3-5", pick your workspace, add your email, and for the iframe connector URL paste your app link. Press **Create**.
+2. Open the **Trello Auth / API key** tab and press **Generate a new API key**. Copy the key.
+3. In the same tab, under **Allowed origins**, add `https://YOUR-USERNAME.github.io` and save.
+4. In the app: **Settings › Trello**, paste the key, press **Connect Trello**, then **Allow** on Trello's page. You come back connected.
+5. Pick your board, the list new tasks go to, and what happens when you finish a task.
+
+Then use the **Trello** button on the Today page:
+- **Bring cards in:** tick cards and they land in Spare Tasks (list name becomes the category, due date comes along).
+- **Send tasks out:** tick tasks and they become cards in your chosen list.
+- Finishing a linked task in the app ticks the card off in Trello (or moves it to your Done list).
+
+## 4. Calendars
+Press **Add to Calendar** on the Today page:
+- **Apple Calendar:** press **Download for Calendar** and open the file.
+- **Google Calendar:** press the **Google** link next to any event to add it, or import the downloaded file at calendar.google.com › Settings › **Import & export** (on a computer).
+- **Bring events in:** the "Bring events from Apple or Google Calendar" link imports an exported `.ics` file, turning the next 30 days of events into Spare Tasks.
