@@ -45,3 +45,29 @@ Press **Add to Calendar** on the Today page:
 - **Apple Calendar:** press **Download for Calendar** and open the file.
 - **Google Calendar:** press the **Google** link next to any event to add it, or import the downloaded file at calendar.google.com › Settings › **Import & export** (on a computer).
 - **Bring events in:** the "Bring events from Apple or Google Calendar" link imports an exported `.ics` file, turning the next 30 days of events into Spare Tasks.
+
+
+## 5. HQ tab (new in version 7)
+Tap **HQ** at the top. It shows:
+- **Your day at a glance:** weather, your Major task, tasks due, steps, calories and water in one list.
+- **Weather:** tap **📍 Use my location** (allow it when asked) or type a city. Free, from Open-Meteo.
+- **Meals:** type what you ate, like `2 eggs, toast, 1 cup coffee`, then Add › Save meal. Unknown foods: press **Look up** (Open Food Facts) or type `300 kcal`.
+- **Workouts:** pick a type, minutes, Log. Earns coins.
+- **Weight:** type it and Save today. A chart appears after two days.
+- **Water:** tap the glasses.
+- **News from your pixel cat:** add topics (e.g. biology, cats), press Refresh. Pick the cat's colour.
+- **Goals:** set your calorie, protein, steps, exercise and water goals.
+
+## 6. Apple Watch / Health sync (free iPhone Shortcut, set up once)
+1. Open **Shortcuts** on your iPhone › **+** › name it **Gacha Sync**.
+2. Add **Find Health Samples** › Type **Steps** › Start Date **is today**. Add **Calculate Statistics** › **Sum**.
+3. Repeat step 2 for **Exercise Minutes** and **Active Energy**.
+4. (Optional) **Find Health Samples** › Type **Weight** › Sort by Start Date › Latest First › Limit 1.
+5. Add a **Text** action: type `GACHA:steps=` then tap the Steps "Statistics" result, type `;ex=` + Exercise result, `;kcal=` + Active Energy result, `;weight=` + Weight.
+6. Add **Copy to Clipboard**.
+7. Each evening: run **Gacha Sync** (or say "Hey Siri, Gacha Sync"), open the app › **HQ** › **📋 Paste Health sync**.
+
+Tip: Shortcuts › Automation › **+** › Time of Day (e.g. 9 PM) › Run "Gacha Sync" makes step 7 a one-tap paste.
+
+## 7. Real cat videos
+Break Corner › Pets › **🎥 Real cat** › **🎬 My cat clips**: add videos for Relaxing, Being petted, Eating, Playing, Sleeping (free clips: pexels.com or pixabay.com, or your own cat). For all devices: upload them to a **cats** folder in the repo as `idle.mp4`, `pet.mp4`, `eat.mp4`, `play.mp4`, `sleep.mp4`.

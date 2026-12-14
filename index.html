@@ -434,6 +434,41 @@ dialog::backdrop{background:#1a0a1a8c;backdrop-filter:blur(3px)}
 .scr{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.scr span{display:grid;place-items:center;width:44px;height:52px;background:var(--card);border:2px solid var(--line);border-radius:10px;font-family:var(--nfont);font-size:26px;font-weight:600;color:var(--accd)}
 .ttt{display:grid;grid-template-columns:repeat(3,minmax(0,90px));gap:8px}.ttt button{aspect-ratio:1;min-height:0;font-size:38px;padding:0;border-radius:16px}
 @media (prefers-reduced-motion:reduce){.cat .ctail,.cat [data-z=belly],.plant .pl{animation:none}}
+.rc video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:#000;display:block;pointer-events:none}
+.pet{align-content:start}
+.rc{cursor:grab}.rcnone{aspect-ratio:4/3;display:grid;place-items:center;background:var(--bg);border:2px dashed var(--line);border-radius:18px;text-align:center;padding:20px;font-weight:700;font-size:15px}
+.rcadd{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:2px solid var(--line);border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;background:var(--card)}
+#catBox .stips{width:100%;text-align:left}
+.hq{display:grid;gap:16px}
+.hday{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card))}
+@media(max-width:820px){.hday{grid-template-columns:1fr}}
+.hglance{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15.5px}.hglance li{padding:7px 10px;background:var(--card);border:2px solid var(--line);border-radius:12px}
+.hwx{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.wxnow{display:flex;gap:12px;align-items:center}.wxi{font-size:52px;line-height:1}.wxt{font-family:var(--nfont);font-size:40px;font-weight:600;color:var(--accd);line-height:1}
+.wxh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0 6px;text-align:center}.wxh div{display:grid;gap:1px;font-size:13px}.wxh span{font-size:20px}
+.wxtips{margin:6px 0 0;padding-left:0;list-style:none;font-size:13.5px;display:grid;gap:3px}
+.linkb{border:0;background:none;min-height:0;padding:0;color:var(--accd);text-decoration:underline;font-size:12px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.hgrid .card h2{margin:0 0 10px;font-size:19px}
+.hbar{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;font-weight:700;margin:5px 0}.hbar .prog{margin:0;height:10px}
+.hwater{display:flex;flex-wrap:wrap;gap:6px}.glass{width:40px;height:44px;min-height:0;padding:0;font-size:20px;border-radius:10px}.glass.on{background:color-mix(in srgb,#5ab0ff 25%,var(--card))}
+.hmf,.hwf{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.hmf input[name=t]{flex:1 1 180px;min-height:42px;font-size:16px}.hmf select,.hwf select{min-height:42px;font-size:15px;width:auto}
+.hwf input{min-height:42px;font-size:16px;width:7ch}.hwf input[name=note]{flex:1 1 140px;width:auto}
+.hprev{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:4px;font-size:14px}
+.hmeals{display:grid;gap:6px;margin-top:8px}.hqm{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:14px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.hqm span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 4px;text-align:center}.hwd small{display:block;font-size:11px;color:var(--soft)}
+.hwc{height:70px;background:var(--bg2);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}.hwc span{display:block;width:100%;background:linear-gradient(var(--gold),var(--acc));border-radius:8px 8px 0 0}
+.hwd.t small{color:var(--accd);font-weight:800}
+.hwchart svg{width:100%;height:110px;color:var(--soft);overflow:visible}
+.hncat{display:flex;gap:10px;align-items:center}.hncat .pbub{flex:1;text-align:left;font-size:14px}
+#hPix{width:84px;flex:none}.pix{width:84px;height:84px;display:block;image-rendering:pixelated;animation:pixbob 1.2s steps(2) infinite}
+@keyframes pixbob{50%{transform:translateY(-3px)}}
+.chip2{display:inline-flex;align-items:center;gap:2px;padding:2px 4px 2px 10px;border:2px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
+.chip2 button{min-height:24px;width:24px;padding:0;border:0;background:none}
+.hnl{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;max-height:320px;overflow:auto}.hnl a{color:var(--ink);font-weight:700}
+.hgf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;align-items:end}.hgf label{display:grid;gap:3px;font-size:12px;font-weight:700}.hgf input{min-height:40px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.pix{animation:none}}
 .stips{margin-top:12px}.stips summary{cursor:pointer;font-weight:800;font-size:14px}.stips ul{padding-left:18px;margin:8px 0 0;font-size:13.5px}.stips li{margin:5px 0}
 .calprev a{font-weight:700;color:var(--accd)}
 .trl{display:grid;gap:6px;max-height:46vh;overflow:auto;margin-top:6px}
@@ -546,6 +581,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
   <div class="brand"><span class="logo" aria-hidden="true">🎰</span><span>Gacha <b>1·3·5</b></span></div>
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" data-view="today"><i class="ti ti-checklist" aria-hidden="true"></i>Today</button>
+    <button role="tab" data-view="hq"><i class="ti ti-home-heart" aria-hidden="true"></i>HQ</button>
     <button role="tab" data-view="gacha"><i class="ti ti-sparkles" aria-hidden="true"></i>Gacha</button>
     <button role="tab" data-view="stats"><i class="ti ti-chart-dots" aria-hidden="true"></i>Stats</button>
     <button role="tab" data-view="settings"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button>
@@ -665,11 +701,12 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
   </section>
 
   <!-- STATS -->
+  <section class="view" data-view="hq" id="vHQ"></section>
   <section class="view" data-view="stats" id="vStats">
     <div class="stats" id="statCards"></div>
     <div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Activity heatmap</h2><span class="muted tiny">Last 6 months · tasks + focus time · gold ring = Major done</span></div>
-      <div class="hm-wrap"><div class="hm" id="heat"></div></div>
+      <div class="hm-wrap"><div class="hqm" id="heat"></div></div>
       <div class="hm-legend">Less <span class="c" style="background:var(--bg2)"></span><span class="c" style="background:color-mix(in srgb,var(--acc) 30%,var(--bg2))"></span><span class="c" style="background:color-mix(in srgb,var(--acc) 55%,var(--bg2))"></span><span class="c" style="background:color-mix(in srgb,var(--acc) 78%,var(--bg2))"></span><span class="c" style="background:var(--accd)"></span> More</div>
     </div>
     <div class="two">
@@ -704,7 +741,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <p class="tiny muted" style="text-align:center;margin:0">App version 5 · animated pets, colouring pages, 7 mini-games</p>
+      <p class="tiny muted" style="text-align:center;margin:0">App version 7 · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
       <div class="card">
         <h2>Danger zone</h2>
         <div class="setrow"><div class="lbl">Reset everything<small>Erases tasks, history, coins and your collection from this browser.</small></div><button class="danger" id="btnReset"><i class="ti ti-trash" aria-hidden="true"></i>Reset</button></div>
@@ -884,7 +921,7 @@ function normalize(o){
   for(const k of Object.keys(s.col))if(!ITEM[k])delete s.col[k];
   ['coins','tickets','xp','pity','pity10','pulls'].forEach(k=>{s[k]=Math.max(0,Math.floor(+s[k]||0));});
   if(!THEMES[s.theme])s.theme='candy';
-  if(!['today','gacha','stats','settings'].includes(s.view))s.view='today';
+  if(!['today','hq','gacha','stats','settings'].includes(s.view))s.view='today';
   if(s.buddy&&!s.col[s.buddy])s.buddy=null;
   if(s.active&&(typeof s.active!=='object'||!s.active.end))s.active=null;
   return s;
@@ -1643,7 +1680,7 @@ let petBusy=null;
 function bcPets(b){
   const z=petS(),c=z.cat,p=z.plant;
   b.innerHTML='<div class="pets">'
-   +'<div class="pet" id="catBox"><div class="pbub" id="catBub">Hi! I\'m '+esc(c.name)+' 🐾</div><div class="pstage" id="catStage">'+catSVG()+'<div class="yarn" id="yarn" hidden>🧶</div></div>'
+   +'<div class="pet" id="catBox"><div class="seg" id="cMode"><button data-m="anim" aria-pressed="true">🎨 Animated</button><button data-m="real" aria-pressed="false">🎥 Real cat</button></div><div class="pbub" id="catBub">Hi! I\'m '+esc(c.name)+' 🐾</div><div class="pstage" id="catStage">'+catSVG()+'<div class="yarn" id="yarn" hidden>🧶</div></div>'
    +'<input id="pCN" value="'+esc(c.name)+'" maxlength="16" aria-label="Cat name" class="pname">'
    +'<div class="meters"><div class="meter"><span>Happy</span><div class="prog"><span id="mHap" style="transition:width .4s"></span></div></div><div class="meter"><span>Full</span><div class="prog"><span id="mFul" style="transition:width .4s;background:var(--gold)"></span></div></div></div>'
    +'<div class="pact"><button id="pFeed">🐟 Feed · 5 🪙</button><button id="pPlay">🧶 Play</button><button id="pTalk">🎤 Hold to talk</button><button id="pNap">💤 Nap</button></div>'
@@ -1722,7 +1759,61 @@ function bcPets(b){
   b.querySelectorAll('[data-bl]').forEach(x=>x.onclick=()=>{p.bloom=x.dataset.bl;save();redraw();if(p.growth<14)say(plb,'My flowers will be this colour when I bloom 🌸');});
   $('#pPN').onchange=e=>{p.name=e.target.value.trim().slice(0,16)||'Sprout';save();};
   bcStop=()=>{window.removeEventListener('pointermove',onMove);clearInterval(blinkT);try{if(rec&&rec.state==='recording')rec.stop();}catch(_){}};
+  $('#cMode').onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;z.catMode=m.dataset.m;save();bcShow('pets');};
+  if(z.catMode==='real')bcRealCat($('#catBox'),b);
 }
+/* ---- real cat videos (your own clips, saved on this device, or a cats/ folder in the GitHub repo) ---- */
+const CAT_CLIPS=[['idle','😺','Relaxing','Your main clip: the cat sitting, looking around or grooming.'],['pet','😻','Being petted','Plays while you stroke the video.'],['eat','🐟','Eating','Plays when you feed them.'],['play','🧶','Playing','Plays when you play.'],['sleep','💤','Sleeping','Plays when they nap.']];
+const mediaDB=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('gacha135-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});
+async function clipGet(k){try{const db=await mediaDB();return await new Promise(res=>{const q=db.transaction('clips').objectStore('clips').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}catch(_){return null;}}
+async function clipPut(k,blob){const db=await mediaDB();return new Promise((res,rej)=>{const t=db.transaction('clips','readwrite');blob?t.objectStore('clips').put(blob,k):t.objectStore('clips').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+const clipCache={};
+async function clipURL(k){
+  if(clipCache[k]!==undefined)return clipCache[k];
+  const b=await clipGet(k);if(b){return clipCache[k]=URL.createObjectURL(b);}
+  if(location.protocol==='https:'){for(const ext of ['mp4','webm','mov']){try{const r=await fetch('cats/'+k+'.'+ext,{method:'HEAD',cache:'no-store'});if(r.ok)return clipCache[k]='cats/'+k+'.'+ext;}catch(_){}}}
+  return clipCache[k]=null;
+}
+async function bcRealCat(box,b){
+  const z=petS(),c=z.cat;
+  box.innerHTML='<div class="seg" id="cMode"><button data-m="anim" aria-pressed="false">🎨 Animated</button><button data-m="real" aria-pressed="true">🎥 Real cat</button></div>'
+   +'<div class="pbub" id="catBub">Loading your cat…</div><div class="pstage rc" id="rcStage"><video id="rcV" playsinline muted loop autoplay preload="auto"></video><div class="rcnone" id="rcNone" hidden>🎥<br>Add a clip below to see a real cat here.</div></div>'
+   +'<input id="pCN" value="'+esc(c.name)+'" maxlength="16" aria-label="Cat name" class="pname">'
+   +'<div class="meters"><div class="meter"><span>Happy</span><div class="prog"><span id="mHap" style="transition:width .4s"></span></div></div><div class="meter"><span>Full</span><div class="prog"><span id="mFul" style="transition:width .4s;background:var(--gold)"></span></div></div></div>'
+   +'<div class="pact"><button id="rFeed">🐟 Feed · 5 🪙</button><button id="rPlay">🧶 Play</button><button id="rNap">💤 Nap</button><button id="rSound" aria-pressed="false">🔈 Video sound</button></div>'
+   +'<p class="tiny muted" style="margin:0">Stroke the video to pet '+esc(c.name)+' (purring and hearts). Tap for a meow.</p>'
+   +'<details class="stips" id="rcClips"><summary>🎬 My cat clips</summary><p class="tiny muted">Add short videos from this device: your own cat, or free clips from pexels.com or pixabay.com (search “cat sleeping”, “cat eating”…). They\'re saved on this device. To have them on every device, put them in a <b>cats</b> folder in your GitHub repo named idle.mp4, pet.mp4, eat.mp4, play.mp4 and sleep.mp4.</p><div class="blist" id="rcList"></div></details>';
+  const v=$('#rcV'),bub=$('#catBub');
+  const say=t=>{bub.textContent=t;bub.classList.remove('show');void bub.offsetWidth;bub.classList.add('show');};
+  const meters=()=>{$('#mHap').style.width=c.happy+'%';$('#mFul').style.width=c.full+'%';};meters();
+  const happy=n=>{c.happy=clamp(c.happy+n,0,100);save();meters();};
+  const hearts=(e,x,y)=>{for(let i=0;i<3;i++){const h=document.createElement('div');h.className='heart';h.textContent=e;h.style.left=(x-13+(i-1)*24)+'px';h.style.top=(y-20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1300);}};
+  let urls={},cur='',backT=0;
+  const show=async(k,ms)=>{clearTimeout(backT);let u=urls[k]||urls.idle;if(!u){$('#rcNone').hidden=false;v.hidden=true;return;}$('#rcNone').hidden=true;v.hidden=false;
+    if(cur!==u){cur=u;v.src=u;try{await v.play();}catch(_){}}if(ms)backT=setTimeout(()=>show('idle'),ms);};
+  const load=async()=>{for(const [k] of CAT_CLIPS){delete clipCache[k];urls[k]=await clipURL(k);}
+    $('#rcList').innerHTML=CAT_CLIPS.map(([k,e,n,d])=>'<div class="it"><span>'+e+' <b>'+n+'</b><br><span class="tiny muted">'+d+(urls[k]?' · ✅ added':'')+'</span></span><label class="rcadd">'+(urls[k]?'Replace':'Add clip')+'<input type="file" accept="video/*" data-k="'+k+'" hidden></label>'+(urls[k]&&!String(urls[k]).startsWith('cats/')?'<button class="icon" data-rm="'+k+'" aria-label="Remove clip"><i class="ti ti-trash"></i></button>':'')+'</div>').join('');
+    if(!urls.idle&&!Object.values(urls).some(Boolean)){$('#rcClips').open=true;say('No clips yet. Add one below 🎬');}else say(c.full<30?'I\'m hungry… 🐟':'Hi! I\'m '+c.name+' 🐾');
+    cur='';show('idle');};
+  $('#rcList').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>60*1024*1024){toast('That video is over 60 MB. Pick a shorter clip.','warn');return;}
+    try{await clipPut(e.target.dataset.k,f);toast('Clip saved on this device 🎬','good');load();}catch(err){toast('Couldn\'t save the clip. The device may be out of space.','warn');}};
+  $('#rcList').onclick=async e=>{const r=e.target.closest('[data-rm]');if(!r)return;await clipPut(r.dataset.rm,null);load();};
+  // petting and taps
+  let down=null,dist=0,lastPurr=0;const st=$('#rcStage');
+  st.onpointerdown=e=>{down={t:Date.now()};dist=0;st.setPointerCapture(e.pointerId);};
+  st.onpointermove=e=>{if(!down)return;dist+=Math.hypot(e.movementX||0,e.movementY||0);
+    if(dist>90&&Date.now()-lastPurr>1300){lastPurr=Date.now();sfx('purr');show('pet',5000);say('Purrrrr… 💗');hearts('💗',e.clientX,e.clientY);happy(4);}};
+  st.onpointerup=e=>{if(!down)return;const tap=dist<12&&Date.now()-down.t<500;down=null;if(tap){if(cur===urls.sleep&&urls.sleep){show('idle');say('Huh? I\'m up! 😺');return;}sfx('meow');say(pick(['Meow!','Mrrow? 😺','Meow meow!']));happy(1);}};
+  $('#rFeed').onclick=()=>{if(c.full>95){say('I\'m stuffed! 😸');return;}if(S.coins<5){toast('You need 5 coins. Finish a task to earn some!','warn');return;}
+    S.coins-=5;renderHUD();c.full=clamp(c.full+35,0,100);happy(5);show('eat',9000);say('Nom nom nom… 🐟');const r=st.getBoundingClientRect();hearts('🐟',r.left+r.width/2,r.top+r.height/2);};
+  $('#rPlay').onclick=()=>{show('play',9000);sfx('meow');say(pick(['Pounce! 😼','Gotcha! 🧶','Again, again!']));happy(8);c.full=clamp(c.full-2,0,100);save();};
+  $('#rNap').onclick=()=>{show('sleep');say('Zzz… 💤 (tap to wake me)');happy(3);};
+  $('#rSound').onclick=e=>{v.muted=!v.muted;e.currentTarget.setAttribute('aria-pressed',!v.muted);e.currentTarget.textContent=v.muted?'🔈 Video sound':'🔊 Video sound';if(!v.muted)v.play().catch(()=>{});};
+  $('#pCN').onchange=e=>{c.name=e.target.value.trim().slice(0,16)||'Mochi';save();};
+  $('#cMode').onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;z.catMode=m.dataset.m;save();bcShow('pets');};
+  load();
+}
+
 
 /* ---- colouring pages ---- */
 const PAL=['#ff4f8b','#ff8fab','#ff9f1c','#ffd60a','#c5e063','#2ec4b6','#5ab0ff','#3a86ff','#8338ec','#b79cff','#8d6e63','#f4a259','#222222','#9e9e9e','#ffffff','#7bd389'];
@@ -1844,6 +1935,334 @@ function gTtt(a){
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bc').hidden&&!dlg.open)closeBreak();});
 $('#btnBreak').onclick=()=>openBreak();
+
+/* name aliases | serving label | grams per serving | kcal | protein | carbs | fat  (approximate, USDA-style values per serving) */
+const FOODS=`egg,eggs,boiled egg,scrambled egg,fried egg,omelette|1 large|50|72|6.3|0.4|4.8
+toast,bread,slice of bread,white bread|1 slice|30|80|3|14|1
+whole wheat bread,brown bread,wholemeal bread|1 slice|32|82|4|14|1.1
+rice,white rice|1 cup cooked|158|205|4.3|45|0.4
+brown rice|1 cup cooked|195|216|5|45|1.8
+pasta,spaghetti,penne,macaroni|1 cup cooked|140|220|8|43|1.3
+oatmeal,porridge|1 cup cooked|234|158|6|27|3.2
+oats,rolled oats|1/2 cup dry|40|150|5|27|2.5
+chicken breast,chicken,grilled chicken|100 g|100|165|31|0|3.6
+chicken thigh|100 g|100|209|26|0|10.9
+ground beef,mince,minced beef|100 g cooked|100|250|26|0|15
+steak,beef|100 g|100|271|25|0|19
+salmon|100 g|100|208|20|0|13
+tuna|100 g|100|116|26|0|1
+white fish,cod,tilapia,fish|100 g|100|105|23|0|0.9
+shrimp,prawns|100 g|100|99|24|0.2|0.3
+tofu|100 g|100|76|8|1.9|4.8
+lentils|1 cup cooked|198|230|18|40|0.8
+dal,daal,dhal|1 cup|240|230|12|32|6
+chickpeas,garbanzo|1 cup|164|269|14.5|45|4.2
+black beans,kidney beans,beans|1 cup|172|227|15|41|0.9
+edamame|1 cup|155|188|18.5|13.8|8
+quinoa|1 cup cooked|185|222|8|39|3.6
+couscous|1 cup cooked|157|176|6|36|0.3
+milk|1 cup|244|122|8|12|4.8
+oat milk|1 cup|240|120|3|16|5
+almond milk|1 cup|240|39|1.5|3.4|2.5
+greek yogurt|1 pot|170|100|17|6|0.7
+yogurt,yoghurt,curd|1 cup|245|149|8.5|11.4|8
+cottage cheese|1/2 cup|113|92|12|3.4|4.3
+cheese,cheddar,cheese slice|1 slice|28|113|7|0.4|9.3
+mozzarella|28 g|28|85|6.3|0.6|6.3
+paneer|100 g|100|265|18|1.2|21
+cream cheese|1 tbsp|14.5|51|0.9|0.8|5
+butter|1 tbsp|14|102|0.1|0|11.5
+olive oil,oil|1 tbsp|13.5|119|0|0|13.5
+peanut butter|1 tbsp|16|94|3.5|3.1|8
+almonds|1 handful|28|164|6|6|14
+walnuts|1 handful|28|185|4.3|3.9|18.5
+nuts,mixed nuts,cashews,peanuts|1 handful|28|170|5|6|15
+banana|1 medium|118|105|1.3|27|0.4
+apple|1 medium|182|95|0.5|25|0.3
+orange|1 medium|131|62|1.2|15.4|0.2
+pear|1 medium|178|101|0.6|27|0.2
+peach|1 medium|150|59|1.4|14|0.4
+mango|1 cup|165|99|1.4|25|0.6
+strawberries,strawberry|1 cup|152|49|1|11.7|0.5
+blueberries,berries|1 cup|148|84|1.1|21|0.5
+grapes|1 cup|151|104|1.1|27|0.2
+watermelon|1 cup|152|46|0.9|11.5|0.2
+dates,date|1 date|24|66|0.4|18|0
+raisins|1 small box|43|129|1.3|34|0.2
+avocado|1/2 avocado|100|160|2|8.5|14.7
+broccoli|1 cup|91|31|2.5|6|0.3
+spinach|1 cup|30|7|0.9|1.1|0.1
+salad,mixed greens,lettuce|1 bowl|85|15|1.2|2.9|0.2
+salad with dressing,caesar salad|1 bowl|200|180|4|10|14
+carrot,carrots|1 medium|61|25|0.6|6|0.1
+tomato,tomatoes|1 medium|123|22|1.1|4.8|0.2
+cucumber|1 cup|104|16|0.7|3.8|0.1
+mushrooms,mushroom|1 cup|70|15|2.2|2.3|0.2
+peas|1 cup|160|134|8.6|25|0.4
+corn|1 cup|154|125|4.7|27|2
+onion|1 medium|110|44|1.2|10|0.1
+bell pepper,pepper,capsicum|1 medium|119|31|1|6|0.4
+potato,potatoes,baked potato|1 medium|173|161|4.3|37|0.2
+sweet potato|1 medium|114|103|2.3|24|0.2
+fries,french fries,chips fries|1 medium serving|117|365|4|48|17
+pizza|1 slice|107|285|12|36|10
+burger,hamburger,cheeseburger|1 burger|200|354|20|29|17
+sandwich,sub|1 sandwich|200|350|20|36|13
+hot dog|1 hot dog|98|290|10|23|17
+burrito|1 burrito|250|430|18|55|15
+taco,tacos|1 taco|100|170|8|13|9
+sushi|6 pieces|180|250|9|38|7
+ramen,instant noodles|1 bowl|300|380|8|52|14
+noodles|1 cup cooked|160|220|7|40|3
+dumplings,momos,gyoza|4 pieces|120|200|8|24|8
+fried rice|1 cup|198|333|12.5|42|12
+biryani|1 cup|200|290|12|40|9
+curry,chicken curry|1 cup|240|290|25|10|17
+roti,chapati|1 roti|40|120|3|18|3.7
+naan|1 naan|90|262|8.7|45|5
+idli|1 idli|39|58|1.6|12|0.2
+dosa|1 dosa|86|168|3.9|29|3.7
+samosa|1 samosa|100|262|3.5|24|17
+soup,chicken soup,noodle soup|1 cup|240|62|3.2|7.3|2.4
+lasagna|1 serving|250|336|19|32|15
+mac and cheese,mac n cheese|1 cup|200|310|12|40|11
+chicken nuggets,nuggets|6 pieces|96|270|13|16|17
+cereal,cornflakes|1 cup|30|110|2|25|0.2
+granola|1/2 cup|61|290|8|32|14
+pancake,pancakes|1 pancake|77|175|5|22|7
+waffle,waffles|1 waffle|75|220|6|25|11
+bagel|1 bagel|105|277|11|55|1.4
+croissant|1 croissant|57|231|4.7|26|12
+muffin|1 muffin|113|426|6|57|19
+donut,doughnut|1 donut|60|253|3.4|30|14
+cookie,cookies,biscuit|1 cookie|30|148|1.7|20|7
+chocolate,chocolate bar|1 bar|43|230|3|25|13
+ice cream|1/2 cup|66|137|2.3|16|7.3
+crisps,potato chips|1 small bag|28|152|2|15|10
+popcorn|3 cups|24|93|3|19|1
+crackers|5 crackers|16|70|1.5|11|2
+granola bar,cereal bar|1 bar|24|100|2|16|3.5
+protein bar|1 bar|60|210|20|22|7
+protein shake,whey,protein powder|1 scoop|30|120|24|3|1.5
+hummus|2 tbsp|30|70|2|4|5
+ham|1 slice|28|31|5|0.4|1
+turkey|1 slice|28|29|5|1|0.5
+bacon|1 slice|8|43|3|0.1|3.3
+sausage|1 link|25|85|4|0.5|7.4
+mayo,mayonnaise|1 tbsp|14|94|0.1|0.1|10.3
+ketchup|1 tbsp|17|17|0.2|4.5|0
+honey|1 tbsp|21|64|0.1|17|0
+jam|1 tbsp|20|56|0.1|14|0
+sugar|1 tsp|4|16|0|4|0
+coffee,black coffee,espresso|1 cup|240|2|0.3|0|0
+latte|1 large|473|190|13|18|7
+cappuccino,flat white|1 cup|355|120|8|10|5
+tea,green tea|1 cup|240|2|0|0.5|0
+chai,milk tea|1 cup|240|120|4|18|4
+bubble tea,boba|1 cup|500|350|2|70|7
+orange juice,juice|1 cup|248|112|1.7|26|0.5
+smoothie|1 large|473|250|3|58|1
+soda,coke,cola,soft drink|1 can|355|140|0|39|0
+energy drink|1 can|250|110|0|28|0
+beer|1 can|355|153|1.6|13|0
+wine|1 glass|150|125|0.1|4|0
+water|1 glass|250|0|0|0|0`.split('\n').map(l=>{const [n,s,g,k,p,c,f]=l.split('|');return {names:n.split(','),serv:s,g:+g,kcal:+k,p:+p,c:+c,f:+f};});
+
+/* ================= HQ: day at a glance, weather, meals, workouts, health, news cat ================= */
+function hqS(){const z=S.hq=Object.assign({meals:[],wo:[],health:{},weights:[],water:{},goals:{kcal:2000,p:90,steps:8000,ex:30,water:8},unit:'kg',loc:null,wx:null,news:{topics:['science','study tips','cats'],items:[],at:0},fur:'orange',rew:{}},S.hq||{});
+  for(const k of ['meals','wo','weights'])if(!Array.isArray(z[k]))z[k]=[];for(const k of ['health','water','rew'])if(!z[k]||typeof z[k]!=='object')z[k]={};
+  z.goals=Object.assign({kcal:2000,p:90,steps:8000,ex:30,water:8},z.goals||{});z.news=Object.assign({topics:[],items:[],at:0},z.news||{});return z;}
+function hqReward(key,max,coins,el){const z=hqS(),k=dk()+':'+key;z.rew[k]=(z.rew[k]||0);if(z.rew[k]>=max)return;z.rew[k]++;award(coins,coins,0,el);save();renderHUD();
+  for(const x of Object.keys(z.rew))if(x.slice(0,10)<dk())delete z.rew[x];}
+const r1=n=>Math.round(n*10)/10;
+/* ---- food parsing ---- */
+const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,half:.5,quarter:.25,some:1,few:3,couple:2};
+function parseFood(text){
+  const parts=String(text).toLowerCase().split(/,|\n|\+|;| and | with | & /).map(x=>x.trim()).filter(Boolean);
+  return parts.map(raw=>{
+    let s=raw,qty=1,unit='';
+    const kc=s.match(/(\d+(?:\.\d+)?)\s*(kcal|cal|calories)\b/);if(kc)return {raw,name:s.replace(kc[0],'').trim()||'Custom',qty:1,unit:'',kcal:+kc[1],p:0,c:0,f:0,custom:true};
+    let m=s.match(/^(\d+\s+\d\/\d|\d+\/\d+|\d+(?:\.\d+)?)\s*/);
+    if(m){const t=m[1];qty=t.includes('/')?t.split(/\s+/).reduce((a,x)=>a+(x.includes('/')?(+x.split('/')[0])/(+x.split('/')[1]):+x),0):+t;s=s.slice(m[0].length);}
+    else{m=s.match(/^(a|an|one|two|three|four|five|six|half|quarter|some|few|couple)\b\s*(of\s+)?/);if(m){qty=NUMW[m[1]];s=s.slice(m[0].length);}}
+    m=s.match(/^(g|gr|grams?|kg|ml|l|oz|ounces?|lbs?|cups?|slices?|tbsp|tablespoons?|tsp|teaspoons?|pieces?|pcs|bowls?|servings?|scoops?|cans?|glass(?:es)?|handfuls?|plates?)\b\.?\s*(of\s+)?/);
+    if(m){unit=m[1];s=s.slice(m[0].length);}
+    const name=s.replace(/^of\s+/,'').trim();
+    let best=null,bl=0;for(const f of FOODS)for(const n of f.names){if((' '+name+' ').includes(' '+n+' ')||name===n||(name.endsWith('s')&&name.slice(0,-1)===n)){if(n.length>bl){best=f;bl=n.length;}}}
+    if(!best)return {raw,name:name||raw,qty,unit,kcal:null};
+    let mult=qty;const g={g:1,gr:1,gram:1,grams:1,kg:1000,ml:1,l:1000,oz:28.35,ounce:28.35,ounces:28.35,lb:453.6,lbs:453.6}[unit];
+    if(g)mult=qty*g/best.g;
+    return {raw,name:best.names[0],qty,unit,serv:best.serv,kcal:Math.round(best.kcal*mult),p:r1(best.p*mult),c:r1(best.c*mult),f:r1(best.f*mult)};
+  });
+}
+async function offLookup(item){
+  const url='https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(item.name)+'&search_simple=1&action=process&json=1&page_size=5&fields=product_name,nutriments,serving_quantity';
+  const r=await fetch(url);if(!r.ok)throw new Error('Open Food Facts didn\'t answer ('+r.status+').');
+  const j=await r.json();const p=(j.products||[]).find(x=>x.nutriments&&x.nutriments['energy-kcal_100g']);if(!p)throw new Error('No match found for “'+item.name+'”.');
+  const n=p.nutriments,grams=['g','gr','gram','grams'].includes(item.unit)?item.qty:item.unit==='ml'?item.qty:(+p.serving_quantity||100)*item.qty,k=grams/100;
+  return Object.assign(item,{name:String(p.product_name||item.name).slice(0,60),kcal:Math.round(n['energy-kcal_100g']*k),p:r1((n.proteins_100g||0)*k),c:r1((n.carbohydrates_100g||0)*k),f:r1((n.fat_100g||0)*k),off:true});
+}
+/* ---- pixel cat ---- */
+const PIX=['..o........o....','.ofo......ofo...','.ofpo....opfo...','.offfoooofffo...','offffffffffffo..','offeefffffeefo..','offehfffffehfo..','offffffpfffffo..','offfffpfpffffo..','.offffffffffo...','..offwwwwffo....','.offwwwwwwffo.oo','.offwwwwwwffo.of','.offwwwwwwffoof.','.ofwwfffffwwfo..','..oooooooooooo..'];
+const FURS={orange:['#f4a259','#fde3c8','#2b2233'],black:['#3a3540','#5d5866','#ffd84d'],grey:['#9aa0a8','#e6e8eb','#2b2233'],white:['#fafafa','#ffffff','#5ab0ff'],tabby:['#a47148','#e9d2b5','#2b2233'],siamese:['#efe2cf','#ffffff','#3a86ff']};
+function pixelCat(fur,frame){const [f,w,e]=FURS[fur]||FURS.orange;const col={o:'#2b2233',f,w,p:'#ff8fab',e,h:'#ffffff',m:'#7a2030'};
+  const rows=PIX.slice();if(frame==='blink'){rows[5]='offffffffffffo..';rows[6]='offoofffffoofo..';}if(frame==='talk')rows[8]='offfffpmpffffo..';
+  let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')r+='<rect x="'+x+'" y="'+y+'" width="1.05" height="1.05" fill="'+col[ch]+'"/>';}));
+  return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pix" aria-label="Pixel cat">'+r+'</svg>';}
+/* ---- weather (Open-Meteo, free, no key) ---- */
+const WMO={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Cloudy'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],61:['🌦️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Showers'],81:['🌧️','Showers'],82:['⛈️','Violent showers'],85:['🌨️','Snow showers'],86:['❄️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm, hail'],99:['⛈️','Thunderstorm, hail']};
+async function wxFetch(force){const z=hqS();if(!z.loc)return null;if(!force&&z.wx&&Date.now()-z.wx.at<30*60000)return z.wx;
+  const q='latitude='+z.loc.lat+'&longitude='+z.loc.lon+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=2'+(z.loc.f?'&temperature_unit=fahrenheit':'');
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?'+q);if(!r.ok)throw new Error('Weather service error '+r.status);const j=await r.json();z.wx={at:Date.now(),j};save();return z.wx;}
+function wxAdvice(j){const d=j.daily,i=0,max=d.temperature_2m_max[i],min=d.temperature_2m_min[i],rain=d.precipitation_probability_max[i],uv=d.uv_index_max[i],u=j.daily_units.temperature_2m_max;const f=u.includes('F');const cold=f?50:10,hot=f?86:30;
+  const tips=[];if(rain>=50)tips.push('☔ Take an umbrella, '+rain+'% chance of rain.');else if(rain>=25)tips.push('🌂 Small chance of rain ('+rain+'%).');
+  if(min<=cold)tips.push('🧣 Chilly: dress in layers.');if(max>=hot)tips.push('🥤 Hot day: drink extra water.');if(uv>=6)tips.push('🧴 High UV ('+Math.round(uv)+'): wear sunscreen.');
+  if(!tips.length)tips.push('🚶 Nice weather for a walk on a break.');return tips;}
+/* ---- news (free, no key: GDELT, Google News via rss2json, Hacker News) ---- */
+async function newsFetch(topic){
+  const tries=[
+    async()=>{const r=await fetch('https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(topic+' sourcelang:english')+'&mode=artlist&maxrecords=8&format=json&sort=datedesc');const j=await r.json();return (j.articles||[]).map(a=>({t:a.title,u:a.url,s:a.domain,d:a.seendate}));},
+    async()=>{const rss='https://news.google.com/rss/search?q='+encodeURIComponent(topic)+'&hl=en';const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));const j=await r.json();if(j.status!=='ok')throw 0;return (j.items||[]).slice(0,8).map(a=>({t:a.title,u:a.link,s:(a.author||'Google News'),d:a.pubDate}));},
+    async()=>{const r=await fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=8&query='+encodeURIComponent(topic));const j=await r.json();return (j.hits||[]).filter(h=>h.url).map(h=>({t:h.title,u:h.url,s:'Hacker News',d:h.created_at}));}];
+  for(const f of tries){try{const x=(await f()).filter(a=>a.t&&/^https:\/\//.test(a.u||''));if(x.length)return x.slice(0,6).map(a=>Object.assign(a,{topic}));}catch(_){}}
+  return [];
+}
+async function newsRefresh(){const z=hqS();const all=[];for(const t of z.news.topics.slice(0,6))all.push(...await newsFetch(t));
+  if(all.length){z.news.items=all.slice(0,30);z.news.at=Date.now();save();}return all.length;}
+/* ---- health sync from an iPhone Shortcut ---- */
+function hqApplySync(str){const z=hqS();const q=new URLSearchParams(String(str).replace(/^.*?(GACHA:|\?)/,'').replace(/;/g,'&'));
+  const num=k=>{const v=q.get(k);if(v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null;};
+  const d=/^\d{4}-\d{2}-\d{2}$/.test(q.get('date')||'')?q.get('date'):dk();const h=z.health[d]=Object.assign({},z.health[d]||{});let n=0;
+  for(const k of ['steps','ex','kcal','stand','sleep']){const v=num(k);if(v!=null){h[k]=Math.round(v*10)/10;n++;}}
+  const w=num('weight');if(w!=null&&w>20&&w<400){z.weights=z.weights.filter(x=>x.date!==d);z.weights.push({date:d,v:r1(w)});z.weights.sort((a,b)=>a.date.localeCompare(b.date));n++;}
+  if(n){h.ts=Date.now();save();hqReward('sync',1,5,$('#hHQ')||document.body);}return n;}
+(function(){const s=location.search;if(!/[?&](hk|steps|weight)=/.test(s))return;const n=hqApplySync(s);history.replaceState(null,'',location.pathname);
+  if(n)setTimeout(()=>{toast('⌚ Synced from Apple Health','good');showView('hq');},400);})();
+/* ---- render ---- */
+let hqNewsI=0,hqNewsT=0,hqBlinkT=0;
+function renderHQ(){
+  const z=hqS(),el=$('#vHQ');if(!el)return;const today=dk(),h=z.health[today]||{};
+  const meals=z.meals.filter(m=>m.date===today),tot=meals.reduce((a,m)=>({kcal:a.kcal+m.kcal,p:a.p+m.p,c:a.c+m.c,f:a.f+m.f}),{kcal:0,p:0,c:0,f:0});
+  const wos=z.wo.filter(w=>w.date===today),woMin=wos.reduce((a,w)=>a+w.min,0);
+  const water=z.water[today]||0,lastW=z.weights[z.weights.length-1];
+  const items=allBoard(),done=items.filter(x=>x.t.done).length;
+  const dueToday=[...S.spare,...items.map(x=>x.t)].filter(t=>t.due===today&&!t.done);
+  const bar=(lbl,v,goal,unit,cl)=>'<div class="hbar"><span>'+lbl+'</span><div class="prog"><span style="width:'+Math.min(100,goal?v/goal*100:0)+'%;transition:none'+(cl?';background:'+cl:'')+'"></span></div><b>'+Math.round(v)+(goal?' / '+goal:'')+(unit||'')+'</b></div>';
+  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dk(d);return {k,l:d.toLocaleDateString(undefined,{weekday:'narrow'}),m:z.wo.filter(w=>w.date===k).reduce((a,w)=>a+w.min,0),x:(z.health[k]||{}).ex||0};});
+  const wmax=Math.max(z.goals.ex,...days.map(d=>Math.max(d.m,d.x)));
+  el.innerHTML='<div class="hq">'
+  +'<div class="card hday" id="hDay"><div class="hdayL"><p class="muted" style="margin:0;font-weight:800">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))+'</p><h1 style="margin:2px 0 8px">Your day at a glance</h1><ul class="hglance" id="hGlance"></ul></div><div class="hwx" id="hWx"></div></div>'
+  +'<div class="hgrid">'
+  +'<div class="card"><h2>⌚ Activity</h2>'+bar('Steps',h.steps||0,z.goals.steps,'','var(--mint)')+bar('Exercise',Math.max(h.ex||0,woMin),z.goals.ex,' min','var(--gold)')+bar('Active cal',h.kcal||0,0,' kcal','#ff8a5b')
+   +'<p class="tiny muted" style="margin:6px 0">'+(h.ts?'Synced from Apple Health '+esc(new Date(h.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):'Not synced today. Run your “Gacha Sync” Shortcut on your iPhone.')+'</p>'
+   +'<div class="row"><button class="sm" id="hPaste">📋 Paste Health sync</button><button class="sm ghost" id="hHow">How to set up</button></div></div>'
+  +'<div class="card"><h2>💧 Water</h2><div class="hwater">'+Array.from({length:z.goals.water},(_,i)=>'<button class="glass'+(i<water?' on':'')+'" data-g="'+(i+1)+'" aria-label="Glass '+(i+1)+'">'+(i<water?'💧':'○')+'</button>').join('')+'</div><p class="tiny muted" style="margin:6px 0 0">'+water+' of '+z.goals.water+' glasses. Tap a glass to fill it.</p></div>'
+  +'<div class="card hmeal"><h2>🍽️ Meals · '+Math.round(tot.kcal)+' / '+z.goals.kcal+' kcal</h2>'
+   +bar('Calories',tot.kcal,z.goals.kcal,'','var(--acc)')+bar('Protein',tot.p,z.goals.p,' g','#5ab0ff')+'<p class="tiny muted" style="margin:2px 0 8px">Carbs '+Math.round(tot.c)+' g · Fat '+Math.round(tot.f)+' g</p>'
+   +'<form id="hMF" class="hmf" autocomplete="off"><select name="meal" aria-label="Meal">'+['Breakfast','Lunch','Dinner','Snack'].map(m=>'<option'+(m===({0:'Breakfast',1:'Breakfast',2:'Breakfast',3:'Breakfast',4:'Breakfast',5:'Breakfast',6:'Breakfast',7:'Breakfast',8:'Breakfast',9:'Breakfast',10:'Breakfast',11:'Lunch',12:'Lunch',13:'Lunch',14:'Lunch',15:'Snack',16:'Snack',17:'Dinner',18:'Dinner',19:'Dinner',20:'Dinner',21:'Snack',22:'Snack',23:'Snack'})[new Date().getHours()]?' selected':'')+'>'+m+'</option>').join('')+'</select><input name="t" placeholder="e.g. 2 eggs, toast, 1 cup coffee" aria-label="What did you eat?" required><button class="main">Add</button></form>'
+   +'<div id="hMPrev"></div><div class="hmeals">'+(meals.length?meals.map(m=>'<div class="hqm"><b>'+esc(m.meal)+'</b><span>'+esc(m.items.map(i=>i.name).join(', '))+'</span><span class="tiny">'+Math.round(m.kcal)+' kcal · '+Math.round(m.p)+' g protein</span><button class="icon" data-mdel="'+m.id+'" aria-label="Delete meal"><i class="ti ti-trash"></i></button></div>').join(''):'<p class="muted tiny">Nothing logged yet today.</p>')+'</div>'
+   +'<p class="tiny muted" style="margin:6px 0 0">Values are estimates from a built-in food list. Unknown foods can be looked up on Open Food Facts, or type “300 kcal” for anything.</p></div>'
+  +'<div class="card"><h2>🏋️ Workouts</h2><form id="hWF" class="hwf" autocomplete="off"><select name="type" aria-label="Workout type">'+WTYPES.map(w=>'<option value="'+w[0]+'">'+w[1]+' '+w[0]+'</option>').join('')+'</select><input name="min" type="number" min="1" max="600" value="30" aria-label="Minutes"><span class="tiny">min</span><input name="note" placeholder="Note (e.g. 3x10 squats)" aria-label="Note"><button class="main">Log</button></form>'
+   +'<div class="hweek">'+days.map(d=>'<div class="hwd'+(d.k===today?' t':'')+'"><div class="hwc"><span style="height:'+(Math.max(d.m,d.x)/wmax*100)+'%"></span></div><small>'+d.l+'</small><small>'+Math.max(d.m,d.x)+'</small></div>').join('')+'</div>'
+   +'<div class="hmeals">'+(wos.length?wos.map(w=>'<div class="hqm"><b>'+esc(w.type)+'</b><span>'+w.min+' min'+(w.note?' · '+esc(w.note):'')+'</span><span class="tiny">~'+w.kcal+' kcal</span><button class="icon" data-wdel="'+w.id+'" aria-label="Delete workout"><i class="ti ti-trash"></i></button></div>').join(''):'<p class="muted tiny">No workout logged today. Even a 10 minute walk counts!</p>')+'</div></div>'
+  +'<div class="card"><h2>⚖️ Weight</h2><form id="hKF" class="hwf" autocomplete="off"><input name="v" type="number" step="0.1" min="20" max="400" placeholder="'+(lastW?lastW.v:'Weight')+'" aria-label="Weight"><select name="u" aria-label="Unit"><option'+(z.unit==='kg'?' selected':'')+'>kg</option><option'+(z.unit==='lb'?' selected':'')+'>lb</option></select><button class="main">Save today</button></form>'
+   +'<div id="hWChart" class="hwchart"></div><p class="tiny muted" style="margin:4px 0 0">'+(lastW?'Latest: '+lastW.v+' '+z.unit+' on '+esc(niceDate(lastW.date)):'No weight logged yet.')+'</p></div>'
+  +'<div class="card hnews"><h2>📰 News from your pixel cat</h2><div class="hncat"><div id="hPix"></div><div class="pbub" id="hNB">Let me fetch some news…</div></div>'
+   +'<div class="row" style="margin:8px 0">'+z.news.topics.map((t,i)=>'<span class="chip2">'+esc(t)+'<button data-tx="'+i+'" aria-label="Remove topic">×</button></span>').join('')+'<form id="hTF" class="row" autocomplete="off" style="gap:4px"><input name="t" placeholder="Add topic" style="width:12ch;min-height:36px" maxlength="30"><button class="sm">+</button></form></div>'
+   +'<div class="row" style="gap:6px;margin-bottom:6px"><button class="sm" id="hNR">🔄 Refresh news</button><span class="tiny muted">Cat colour</span>'+Object.keys(FURS).map(k=>'<button class="sw2" data-fur="'+k+'" title="'+k+'" style="background:'+FURS[k][0]+'"></button>').join('')+'</div>'
+   +'<ol class="hnl" id="hNL"></ol></div>'
+  +'<div class="card"><h2>🎯 Goals</h2><form id="hGF" class="hgf">'+[['kcal','Calories'],['p','Protein (g)'],['steps','Steps'],['ex','Exercise (min)'],['water','Water (glasses)']].map(([k,l])=>'<label>'+l+'<input type="number" name="'+k+'" value="'+z.goals[k]+'" min="1" max="100000"></label>').join('')+'<button class="sm">Save goals</button></form></div>'
+  +'</div></div>';
+  // glance list
+  const g=[];const wx=z.wx&&z.wx.j;
+  if(wx){const d=wx.daily;const ic=WMO[d.weather_code[0]]||['🌡️',''];g.push(ic[0]+' '+ic[1]+', '+Math.round(d.temperature_2m_min[0])+'° to '+Math.round(d.temperature_2m_max[0])+'°. '+wxAdvice(wx)[0]);}
+  else g.push('🌤️ Turn on weather on the right to see today\'s forecast.');
+  const maj=S.board.major[0];g.push(maj&&!maj.done?'👑 Your big thing: <b>'+esc(maj.title)+'</b>':maj?'👑 Major task done! 🎉':'👑 No Major task yet. Pick your one big thing.');
+  g.push('✅ '+done+' of '+items.length+' board tasks done'+(dueToday.length?' · 📌 due today: '+dueToday.slice(0,3).map(t=>esc(t.title)).join(', '):''));
+  const cal=S.spare.filter(t=>t.cat==='calendar'&&t.due===today);if(cal.length)g.push('📅 Calendar: '+cal.map(t=>esc(t.title)).join(', '));
+  g.push('⌚ '+(h.steps?Math.round(h.steps).toLocaleString()+' steps':'Steps not synced yet')+' · 🏋️ '+Math.max(h.ex||0,woMin)+' of '+z.goals.ex+' exercise min');
+  g.push('🍽️ '+Math.round(tot.kcal)+' of '+z.goals.kcal+' kcal · 💧 '+water+' of '+z.goals.water+' glasses');
+  if(wx){const d=wx.daily;const t=x=>new Date(x).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});g.push('🌅 Sunrise '+t(d.sunrise[0])+' · 🌇 sunset '+t(d.sunset[0]));}
+  $('#hGlance').innerHTML=g.map(x=>'<li>'+x+'</li>').join('');
+  // weather card
+  const wxEl=$('#hWx');
+  const wxDraw=()=>{const w=z.wx&&z.wx.j;if(!z.loc){wxEl.innerHTML='<div class="bcen"><div class="bbig" style="font-size:54px">🌤️</div><b>Weather</b><button class="main sm" id="hLoc">📍 Use my location</button><form id="hCity" class="row" autocomplete="off" style="justify-content:center;gap:4px"><input name="c" placeholder="or type a city" style="width:14ch;min-height:38px"><button class="sm">Go</button></form></div>';bindLoc();return;}
+    if(!w){wxEl.innerHTML='<p class="muted">Loading weather…</p>';return;}
+    const c=w.current,ic=WMO[c.weather_code]||['🌡️',''],u=w.current_units.temperature_2m;const now=new Date().getHours();
+    const hrs=w.hourly.time.map((t,i)=>({t,i})).filter(x=>{const d=new Date(x.t);return d>=new Date(Date.now()-3600000)}).slice(0,12).filter((_,k)=>k%2===0);
+    wxEl.innerHTML='<div class="wxnow"><span class="wxi">'+ic[0]+'</span><div><div class="wxt">'+Math.round(c.temperature_2m)+u+'</div><div class="tiny">'+ic[1]+' · feels '+Math.round(c.apparent_temperature)+'° · 💨 '+Math.round(c.wind_speed_10m)+' '+esc(w.current_units.wind_speed_10m)+'</div><div class="tiny muted">'+esc(z.loc.name||'Your location')+' <button class="linkb" id="hLocX">change</button></div></div></div>'
+      +'<div class="wxh">'+hrs.map(x=>{const ic2=WMO[w.hourly.weather_code[x.i]]||['🌡️',''];return '<div><small>'+new Date(x.t).toLocaleTimeString(undefined,{hour:'numeric'})+'</small><span>'+ic2[0]+'</span><b>'+Math.round(w.hourly.temperature_2m[x.i])+'°</b><small>'+(w.hourly.precipitation_probability[x.i]||0)+'%💧</small></div>';}).join('')+'</div>'
+      +'<ul class="wxtips">'+wxAdvice(w).map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+    $('#hLocX').onclick=()=>{z.loc=null;z.wx=null;save();wxDraw();};};
+  function bindLoc(){$('#hLoc').onclick=()=>{if(!navigator.geolocation){toast('Location isn\'t available here. Type a city instead.','warn');return;}
+      navigator.geolocation.getCurrentPosition(p=>{z.loc={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:'Your location',f:/^en-US/.test(navigator.language)};save();loadWx(true);},()=>toast('Location was blocked. Type your city instead.','warn'),{timeout:10000});};
+    $('#hCity').onsubmit=async e=>{e.preventDefault();const c=e.target.c.value.trim();if(!c)return;
+      try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(c));const j=await r.json();const x=(j.results||[])[0];if(!x){toast('City not found.','warn');return;}
+        z.loc={lat:x.latitude,lon:x.longitude,name:x.name+(x.country?', '+x.country:''),f:x.country_code==='US'};save();loadWx(true);}catch(err){toast('Couldn\'t reach the weather service.','warn');}};}
+  async function loadWx(force){wxDraw();try{await wxFetch(force);}catch(err){wxEl.innerHTML='<p class="err">'+esc(err.message||'Weather unavailable')+'</p>';return;}if($('#hWx'))renderHQ();}
+  wxDraw();if(z.loc&&(!z.wx||Date.now()-z.wx.at>30*60000))loadWx(false);
+  // weight chart
+  const ws=z.weights.slice(-30);const wc=$('#hWChart');
+  if(ws.length>1){const vs=ws.map(w=>w.v),mn=Math.min(...vs)-1,mx=Math.max(...vs)+1;const W=300,H=90;
+    const pts=ws.map((w,i)=>[(i/(ws.length-1))*W,H-((w.v-mn)/(mx-mn))*H]);
+    wc.innerHTML='<svg viewBox="-6 -8 312 110" preserveAspectRatio="none"><polyline fill="none" stroke="var(--acc)" stroke-width="3" points="'+pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="var(--accd)"/>').join('')
+      +'<text x="0" y="104" font-size="10" fill="currentColor">'+esc(niceDate(ws[0].date))+'</text><text x="300" y="104" font-size="10" text-anchor="end" fill="currentColor">'+ws[ws.length-1].v+' '+z.unit+'</text></svg>';}
+  else wc.innerHTML='<p class="tiny muted">Log your weight on two or more days to see a chart.</p>';
+  // pixel cat + news
+  const pix=$('#hPix');const nb=$('#hNB');
+  const drawPix=f=>{if(pix)pix.innerHTML=pixelCat(z.fur,f);};drawPix();
+  clearInterval(hqBlinkT);hqBlinkT=setInterval(()=>{if(!$('#hPix')){clearInterval(hqBlinkT);return;}drawPix('blink');setTimeout(()=>drawPix(),180);},3500);
+  const nl=$('#hNL');
+  const drawNews=()=>{const it=z.news.items;nl.innerHTML=it.length?it.slice(0,12).map(a=>'<li><a href="'+esc(a.u)+'" target="_blank" rel="noopener">'+esc(a.t)+'</a><span class="tiny muted"> · '+esc(a.s||'')+' · #'+esc(a.topic)+'</span></li>').join(''):'<li class="muted">No news yet. Press Refresh.</li>';
+    clearInterval(hqNewsT);if(it.length){const say=()=>{const a=it[hqNewsI++%it.length];nb.textContent='📰 '+a.t;nb.classList.remove('show');void nb.offsetWidth;nb.classList.add('show');drawPix('talk');setTimeout(()=>drawPix(),400);};say();hqNewsT=setInterval(()=>{if(!$('#hNB')){clearInterval(hqNewsT);return;}say();},8000);}
+    else nb.textContent='Add topics and press Refresh, I\'ll read you the news!';};
+  drawNews();
+  const refresh=async()=>{nb.textContent='Fetching news… 🗞️';const n=await newsRefresh();if(!$('#hNL'))return;if(!n){nb.textContent='I couldn\'t reach the news right now. Try again later 😿';return;}drawNews();};
+  if(z.news.topics.length&&Date.now()-z.news.at>3*3600000)refresh();
+  $('#hNR').onclick=refresh;
+  $('#hTF').onsubmit=e=>{e.preventDefault();const t=e.target.t.value.trim().slice(0,30);if(!t||z.news.topics.includes(t))return;z.news.topics.push(t);z.news.at=0;save();renderHQ();};
+  el.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>{z.news.topics.splice(+b.dataset.tx,1);z.news.items=z.news.items.filter(a=>z.news.topics.includes(a.topic));save();renderHQ();});
+  el.querySelectorAll('[data-fur]').forEach(b=>b.onclick=()=>{z.fur=b.dataset.fur;save();drawPix('talk');setTimeout(()=>drawPix(),300);});
+  // water
+  el.querySelector('.hwater').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const n=+b.dataset.g;z.water[today]=(z.water[today]===n)?n-1:n;save();if(z.water[today]>=z.goals.water)hqReward('water',1,5,b);renderHQ();};
+  // meals
+  const mf=$('#hMF');let pending=null;
+  const showPrev=()=>{const p=$('#hMPrev');if(!pending){p.innerHTML='';return;}const t=pending.reduce((a,i)=>a+(i.kcal||0),0);
+    p.innerHTML='<div class="hprev">'+pending.map((i,k)=>'<div>'+(i.kcal==null?'❓ <b>'+esc(i.name)+'</b> not in my list <button class="sm" data-off="'+k+'">Look up</button> <button class="sm ghost" data-skip="'+k+'">Skip</button>':'✓ '+esc(i.qty+(i.unit?' '+i.unit:'')+' '+i.name)+' <span class="tiny muted">'+i.kcal+' kcal · '+i.p+' g protein'+(i.off?' · Open Food Facts':'')+'</span>')+'</div>').join('')
+      +'<div class="row" style="margin-top:6px"><b>'+Math.round(t)+' kcal</b><button class="main sm" id="hMSave">Save meal</button><button class="sm ghost" id="hMCancel">Cancel</button></div></div>';
+    p.querySelectorAll('[data-off]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Looking…';try{await offLookup(pending[+b.dataset.off]);}catch(err){toast(err.message,'warn');b.disabled=false;b.textContent='Look up';return;}showPrev();});
+    p.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{pending.splice(+b.dataset.skip,1);if(!pending.length)pending=null;showPrev();});
+    $('#hMSave').onclick=()=>{const ok=pending.filter(i=>i.kcal!=null);if(!ok.length){toast('Nothing to save yet.','warn');return;}
+      const m={id:uid(),date:today,meal:mf.meal.value,items:ok,kcal:ok.reduce((a,i)=>a+i.kcal,0),p:r1(ok.reduce((a,i)=>a+i.p,0)),c:r1(ok.reduce((a,i)=>a+i.c,0)),f:r1(ok.reduce((a,i)=>a+i.f,0))};
+      z.meals.push(m);if(z.meals.length>2000)z.meals.splice(0,z.meals.length-2000);save();hqReward('meal',3,2,$('#hMSave'));pending=null;renderHQ();};
+    $('#hMCancel').onclick=()=>{pending=null;showPrev();};};
+  mf.onsubmit=e=>{e.preventDefault();pending=parseFood(mf.t.value);if(!pending.length){pending=null;return;}mf.t.value='';showPrev();};
+  el.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{z.meals=z.meals.filter(m=>m.id!==b.dataset.mdel);save();renderHQ();});
+  // workouts
+  $('#hWF').onsubmit=e=>{e.preventDefault();const f=e.target,min=clamp(Math.round(+f.min.value||0),1,600),t=WTYPES.find(w=>w[0]===f.type.value)||WTYPES[0];
+    const kg=lastW?(z.unit==='lb'?lastW.v*0.4536:lastW.v):65;const w={id:uid(),date:today,type:t[0],min,note:f.note.value.trim().slice(0,60),kcal:Math.round(t[2]*kg*min/60)};
+    z.wo.push(w);save();award(Math.min(30,Math.round(min/2)),Math.round(min/2),min>=30&&!z.wo.some(x=>x!==w&&x.date===today&&x.min>=30)?1:0,f.querySelector('button'));renderHUD();toast('💪 '+t[0]+' logged: '+min+' min!','good');renderHQ();};
+  el.querySelectorAll('[data-wdel]').forEach(b=>b.onclick=()=>{z.wo=z.wo.filter(w=>w.id!==b.dataset.wdel);save();renderHQ();});
+  // weight
+  $('#hKF').onsubmit=e=>{e.preventDefault();const v=+e.target.v.value;z.unit=e.target.u.value;if(!(v>20&&v<400)){save();renderHQ();return;}z.weights=z.weights.filter(x=>x.date!==today);z.weights.push({date:today,v:r1(v)});z.weights.sort((a,b)=>a.date.localeCompare(b.date));save();hqReward('weight',1,3,e.target);renderHQ();};
+  // goals
+  $('#hGF').onsubmit=e=>{e.preventDefault();for(const k of Object.keys(z.goals)){const v=+e.target[k].value;if(v>0)z.goals[k]=Math.round(v);}save();toast('Goals saved 🎯','good');renderHQ();};
+  // health paste + help
+  $('#hPaste').onclick=async()=>{let txt='';try{txt=await navigator.clipboard.readText();}catch(_){}
+    if(!/steps|weight|ex=/.test(txt)){openDlg('<h2>📋 Paste Health sync</h2><p class="muted">Paste the text your Shortcut copied (it starts with GACHA:).</p><form id="hPF" class="edf"><input name="t" placeholder="GACHA:steps=..." autocomplete="off"><div class="dlg-btns"><button type="button" data-close>Cancel</button><button class="main">Sync</button></div></form>');
+      $('#hPF').onsubmit=ev=>{ev.preventDefault();const n=hqApplySync(ev.target.t.value);closeDlg();toast(n?'⌚ Synced '+n+' values from Apple Health':'That didn\'t look like a Gacha sync code.',n?'good':'warn');renderHQ();};return;}
+    const n=hqApplySync(txt);toast(n?'⌚ Synced '+n+' values from Apple Health':'That didn\'t look like a Gacha sync code.',n?'good':'warn');renderHQ();};
+  $('#hHow').onclick=()=>openDlg('<h2>⌚ Apple Watch / Health sync</h2><p class="muted" style="margin:0">A free iPhone Shortcut reads today\'s numbers from Health and gives them to the app. Set it up once, about 5 minutes.</p>'
+    +'<ol class="steps"><li>Open the <b>Shortcuts</b> app › <b>+</b> › name it <b>Gacha Sync</b>.</li>'
+    +'<li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, Start Date <b>is today</b>. Then add <b>Calculate Statistics</b>: <b>Sum</b>.</li>'
+    +'<li>Do the same for <b>Exercise Minutes</b> (Sum) and <b>Active Energy</b> (Sum).</li>'
+    +'<li>Optional: <b>Find Health Samples</b> Type <b>Weight</b>, Sort by <b>Start Date</b>, <b>Latest First</b>, Limit <b>1</b>.</li>'
+    +'<li>Add a <b>Text</b> action and type <code>GACHA:steps=</code> then insert the Steps sum, then <code>;ex=</code> + Exercise sum, <code>;kcal=</code> + Active Energy sum, <code>;weight=</code> + Weight.</li>'
+    +'<li>Add <b>Copy to Clipboard</b>.</li>'
+    +'<li>Run it (or ask Siri “Gacha Sync”), open this app, go to <b>HQ</b> and tap <b>📋 Paste Health sync</b>.</li></ol>'
+    +'<p class="tiny muted">If you use the app in Safari (not from the Home Screen), you can instead end the Shortcut with <b>Open URLs</b>: <code>'+esc(location.origin+location.pathname)+'?hk=1&steps=…&ex=…&kcal=…&weight=…</code> and it syncs by itself.</p><div class="dlg-btns"><button class="main" data-close>Got it</button></div>');
+}
+const WTYPES=[['Walk','🚶',3.5],['Run','🏃',9.8],['Cycling','🚴',7.5],['Strength','🏋️',5],['Yoga','🧘',2.5],['Pilates','🤸',3],['HIIT','🔥',8],['Swim','🏊',7],['Dance','💃',5],['Sports','⚽',7],['Stretching','🙆',2.3],['Other','✨',4]];
 
 /* ================= daily motivation capsule ================= */
 const QUOTES=[
@@ -2554,7 +2973,7 @@ function showView(v){
   S.view=v;save();
   $$('.view').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
-  if(v==='stats')renderStats();if(v==='gacha')renderGacha();if(v==='settings')renderSettings();
+  if(v==='stats')renderStats();if(v==='gacha')renderGacha();if(v==='hq')renderHQ();if(v==='settings')renderSettings();
 }
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showView(b.dataset.view);});
 function renderHUD(){
@@ -2564,7 +2983,7 @@ function renderHUD(){
   $('#hLvlChip').title='Level '+L+' · '+(S.xp-a)+'/'+(b-a)+' XP to level '+(L+1);
   $('#hStreak').textContent=streaks().cur;
 }
-function renderAll(){renderHUD();renderBoard();renderSpare();renderTimer();if(S.view==='gacha')renderGacha();if(S.view==='stats')renderStats();if(S.view==='settings')renderSettings();}
+function renderAll(){renderHUD();renderBoard();renderSpare();renderTimer();if(S.view==='gacha')renderGacha();if(S.view==='stats')renderStats();if(S.view==='settings')renderSettings();if(S.view==='hq')renderHQ();}
 
 /* keep tabs in sync */
 window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=normalize(JSON.parse(e.newValue));if(n){S=n;applyTheme(false);ctrlKey='';renderAll();renderMedia();}}catch(_){}});
