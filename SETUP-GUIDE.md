@@ -50,18 +50,51 @@ On the Today page, press **Study with a buddy**. Pick Maya, Leo, Aiko or Sam, ch
 
 The key is saved only in that browser on that device. It is not in your GitHub files or your backups, so do this once on each device. With AI on, your chat messages go to Google to get replies, and if the camera is on you can press **Let (name) see my desk** to send one photo. Google's free tier has daily limits. When they run out, the buddy switches back to its built-in replies.
 
-**Even more private (optional relay):** if you don't want the key on your devices at all, make a free Cloudflare Worker (dash.cloudflare.com › Workers › Create), paste the code below, add a secret named `GEMINI_KEY` with your key, deploy, and paste the Worker's https link into **Advanced › Relay URL** in the app.
+**Even more private (optional):** if you don't want the key on your devices at all, add a secret named `GEMINI_KEY` with your key to the free relay below. Then paste the relay link into **Advanced › Relay URL** in the AI section too.
+
+### Calendar sync: your shared calendars update by themselves (new in 7.4)
+The planner can read your iCloud, Google or Outlook calendars and plan your tasks around them. It refreshes them every time you open the app (at most every 3 hours, and every 20 minutes while it's open). Phones don't let web apps run while they're closed, so the refresh happens the next time you open the app.
+
+**Step 1: make the free relay (one time, about 10 minutes).** iCloud doesn't let websites read calendars directly, so a tiny free "relay" fetches them for your app.
+1. Go to https://dash.cloudflare.com and make a free account.
+2. In the menu, open **Compute (Workers)** › **Workers & Pages** › **Create** › **Create Worker** (the "Hello World" one is fine). Name it `gacha-relay` and press **Deploy**.
+3. Press **Edit code**, delete everything, paste the code below and press **Deploy**.
+4. Copy the link it shows, like `https://gacha-relay.yourname.workers.dev`.
+5. Optional, for the AI: **Settings › Variables and Secrets › Add**, type `Secret`, name `GEMINI_KEY`, paste your Gemini key, then **Deploy**.
 
 ```js
-const cors={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST,OPTIONS'};
+const cors={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'GET,POST,OPTIONS'};
+const CAL_HOSTS=/(^|\.)(icloud\.com|google\.com|outlook\.com|office365\.com|live\.com)$/;
 export default{async fetch(req,env){
   if(req.method==='OPTIONS')return new Response(null,{headers:cors});
-  const j=await req.json();const base='https://generativelanguage.googleapis.com/v1beta/models';
+  const q=new URL(req.url).searchParams.get('ics');
+  if(q){ // calendar sync
+    let t;try{t=new URL(q.replace(/^webcal:/i,'https:'));}catch(e){return new Response('Bad link',{status:400,headers:cors});}
+    if(t.protocol!=='https:'||!CAL_HOSTS.test(t.hostname))return new Response('Not allowed',{status:403,headers:cors});
+    const r=await fetch(t.toString(),{headers:{'user-agent':'Mozilla/5.0 (calendar sync)'}});
+    return new Response(await r.text(),{status:r.status,headers:{...cors,'content-type':'text/calendar; charset=utf-8','cache-control':'no-store'}});
+  }
+  if(req.method!=='POST'||!env.GEMINI_KEY)return new Response('Relay is running',{headers:cors});
+  const j=await req.json();const base='https://generativelanguage.googleapis.com/v1beta/models'; // optional AI
   const r=j.list?await fetch(base+'?pageSize=200&key='+env.GEMINI_KEY)
     :await fetch(base+'/'+encodeURIComponent(j.model)+':generateContent?key='+env.GEMINI_KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(j.body)});
   return new Response(await r.text(),{status:r.status,headers:{...cors,'content-type':'application/json'}});
 }};
 ```
+This relay only fetches calendar links from iCloud, Google and Outlook, so strangers can't use it for anything else.
+
+**Step 2: get each calendar's link.**
+- **iPhone/iPad:** Calendar app › **Calendars** › ⓘ next to the calendar › turn on **Public Calendar** › **Share Link…** › **Copy**.
+- **Mac:** Calendar › right-click the calendar › **Share Calendar…** › tick **Public Calendar** › copy the link.
+- **Calendars other people share with you:** only the owner can turn on Public Calendar. Ask each of them to do the steps above and send you the link.
+- **Google:** calendar.google.com › ⚙️ Settings › pick the calendar › **Secret address in iCal format**.
+- **Outlook:** Settings › Calendar › Shared calendars › **Publish a calendar** › copy the ICS link.
+
+Anyone with a public link can see that calendar, so only share those links with people you trust.
+
+**Step 3: add them in the app.** Open the 🗓️ card's **⚙️ Planner settings** › **Synced calendars**. Paste the relay link in **Relay URL**, then for each calendar type a name, paste its link and press **Add calendar**. You'll see "Synced … · N events". Untick **Plan around** for any calendar you only want to see, like birthdays. All-day events show at the top of your plan but don't block time.
+
+The calendar links are saved in the app's data, so they come along when you use Export/Import backup to set up another device. The relay link does too.
 
 ### Critters (new in 7.3)
 The capsule prizes are now 12 original critters, each with 3 forms (36 in all). Your partner critter gets XP from every task (Major 50, Minor 25, Mini 10) and every focus minute, and evolves at 100 and 300 XP. Finishing a Major task brings a free wild catch. The things you collected before were turned into critters of the same rarity, so you don't lose anything.

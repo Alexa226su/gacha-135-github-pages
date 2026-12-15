@@ -387,6 +387,7 @@ dialog::backdrop{background:#1a0a1a8c;backdrop-filter:blur(3px)}
 .pl-b{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}
 .pl-a{display:flex;gap:2px;flex:none}
 .pl-b .due{display:inline-block;width:auto;margin:0 0 0 2px;vertical-align:middle}
+.cs-dot{width:12px;height:12px;border-radius:50%;flex:none}.cs-err{color:var(--danger)}
 .pl-now{background:var(--acc);color:var(--onacc);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
 .pl-foot{margin:10px 0 0;font-size:13px}.pl-foot a{color:var(--accd);font-weight:700}
 .pl-note{margin:8px 0 0;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -828,7 +829,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <p class="tiny muted" style="text-align:center;margin:0">App version 7.3 · Study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
+      <p class="tiny muted" style="text-align:center;margin:0">App version 7.4 · Calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
       <div class="card">
         <h2>Danger zone</h2>
         <div class="setrow"><div class="lbl">Reset everything<small>Erases tasks, history, coins and your collection from this browser.</small></div><button class="danger" id="btnReset"><i class="ti ti-trash" aria-hidden="true"></i>Reset</button></div>
@@ -1366,15 +1367,15 @@ const ptime=m=>{const d=new Date();d.setHours(0,m,0,0);return d.toLocaleTimeStri
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
 const addDays=(k,n)=>{const d=parseDk(k);d.setDate(d.getDate()+n);return dk(d);};
 function pcfg(){
-  const c=S.pcfg=Object.assign({ws:'09:00',we:'18:00',fs:'09:00',fe:'12:00',len:{},brk:10,long:20,longAfter:120,auto:true,split:true,spare:true},S.pcfg||{});
-  c.len=Object.assign({major:90,minor:45,mini:15},c.len||{});
+  const c=S.pcfg=defs(S.pcfg,{ws:'09:00',we:'18:00',fs:'09:00',fe:'12:00',len:{},brk:10,long:20,longAfter:120,auto:true,split:true,spare:true});
+  c.len=defs(c.len,{major:90,minor:45,mini:15});
   if(!Array.isArray(S.busy))S.busy=[{id:uid(),title:'Lunch',s:'12:30',e:'13:15',rep:'daily'}];
   const today=dk();S.busy=S.busy.filter(b=>b&&(b.rep!=='once'||b.date>=today));
   return c;
 }
 function busyOn(day){const w=parseDk(day).getDay();
   return (S.busy||[]).filter(b=>b.rep==='daily'||(b.rep==='weekdays'&&w>0&&w<6)||(b.rep==='weekly'&&+b.dow===w)||(b.rep==='once'&&b.date===day))
-    .map(b=>({title:b.title,s:hm(b.s),e:hm(b.e)})).filter(b=>b.e>b.s).sort((a,b)=>a.s-b.s);}
+    .map(b=>({title:b.title,s:hm(b.s),e:hm(b.e)})).concat(calBusyOn(day)).filter(b=>b.e>b.s).sort((a,b)=>a.s-b.s);}
 function taskLen(t,pastMin){const base=Math.max(5,+t.est||+pcfg().len[t.tier]||30);const rem=Math.round(base-Math.max(t.focusMin||0,pastMin||0));
   return rem>0?Math.max(Math.min(10,base),rem):Math.max(15,Math.round(base/3));}  // time used up but not done: give it extra time
 function taskScore(t,day,carry){let s={major:30,minor:20,mini:10}[t.tier]||10;
@@ -1480,7 +1481,7 @@ function renderPlan(){
     +'<button class="sm ghost" data-pl="cal"><i class="ti ti-calendar-plus"></i>Send to Calendar</button>'
     +'<button class="icon" data-pl="cfg" aria-label="Planner settings" title="Planner settings"><i class="ti ti-settings"></i></button>'
     +'<button class="icon" data-pl="clear" aria-label="Clear plan" title="Clear plan"><i class="ti ti-x"></i></button></div></div>'
-    +'<p class="tiny muted" style="margin:2px 0 0">Updated '+esc(at)+(c.auto?' · auto-reshuffle is on':'')+'</p>'
+    +'<p class="tiny muted" style="margin:2px 0 0">Updated '+esc(at)+(c.auto?' · auto-reshuffle is on':'')+(csS().cals.length?' · 🔄 '+csS().cals.length+' calendar'+(csS().cals.length>1?'s':'')+(csS().at?' synced '+esc(new Date(csS().at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):'')+(csS().cals.some(x=>x.err)?' <a href="#" data-pl="cfg">⚠️ check</a>':''):'')+'</p>'+(calAllDay(p.date).length?'<p class="tiny" style="margin:4px 0 0">📅 <b>All day:</b> '+calAllDay(p.date).map(esc).join(', ')+'</p>':'')
     +(newN?'<p class="pl-note">You added '+newN+' task'+(newN>1?'s':'')+' since this plan was made. <button class="sm" data-pl="re">Fit '+(newN>1?'them':'it')+' in</button></p>':'')
     +'<ul class="pl-list">'+(rows||'<li class="muted tiny">No tasks to plan. Add some to your board first.</li>')+'</ul>'
     +(left.length?'<p class="pl-foot">⏳ <b>Didn\'t fit '+(isT?'today':'that day')+'</b> (they\'ll get priority in tomorrow\'s plan): '+left.map(t=>esc(t.title)).join(', ')+'</p>':'')
@@ -1534,12 +1535,13 @@ function openPlanSettings(toBusy){
     +chk('auto','Auto-reshuffle','When you finish, skip or run over a task, the rest of the day moves to fit.')
     +chk('split','Split long tasks','A long task can be cut into parts to fit around busy times.')
     +chk('spare','Include Spare Tasks that are due soon','Spare Tasks due within 2 days get planned too.')
-    +'<h3 id="plBusyH">📌 Busy times (classes, work, meals)</h3><div id="plBusy"></div>'
+    +'<h3 id="plBusyH">📌 Busy times you add by hand</h3><div id="plBusy"></div>'
     +'<div class="plgrid"><label>What<input name="bt" maxlength="60" placeholder="Class, gym, lunch…"></label><label>From<input type="time" name="bs"></label><label>To<input type="time" name="be"></label><label>Repeats<select name="br"><option value="today">Today only</option><option value="tmr">Tomorrow only</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option>'+PDOW.map((d,i)=>'<option value="w'+i+'">Every '+d+'</option>').join('')+'</select></label></div>'
     +'<div class="row" style="margin-top:8px"><button type="button" class="sm" id="plBAdd"><i class="ti ti-plus"></i>Add busy time</button><button type="button" class="sm ghost" id="plBImp"><i class="ti ti-file-upload"></i>Import from a calendar file</button><input type="file" id="plBFile" accept=".ics,text/calendar" hidden></div>'
     +'<p class="tiny muted" style="margin:6px 0 0">Calendar file: Apple Calendar › File › Export, or Google Calendar › Settings › Import &amp; export › Export. Events in the next 7 days come in as busy times (repeating events only bring their first date).</p>'
+    +csSection()
     +'<div class="dlg-btns"><button type="button" data-close>Cancel</button><button class="main" type="submit"><i class="ti ti-check"></i>Save</button></div></form>');
-  const f=$('#plf');
+  const f=$('#plf');csWire(f);
   const paint=()=>{$('#plBusy').innerHTML=S.busy.length?S.busy.map(b=>'<div class="setrow"><span class="lbl"><b>'+esc(b.title)+'</b> <span class="tiny muted">'+ptime(hm(b.s))+' to '+ptime(hm(b.e))+' · '+repTxt(b)+'</span></span><button type="button" class="icon" data-bdel="'+b.id+'" aria-label="Remove"><i class="ti ti-trash"></i></button></div>').join(''):'<p class="muted tiny" style="margin:0">No busy times yet.</p>';};
   paint();
   if(toBusy)setTimeout(()=>{$('#plBusyH').scrollIntoView({block:'start'});f.bt.focus();},60);
@@ -1577,6 +1579,171 @@ function openPlanCal(){
   $('#pcDl').onclick=async()=>{const ok=await saveFile('gacha-135-plan-'+p.date+'.ics',buildICS(ev),'text/calendar');
     if(ok){closeDlg();toast('📅 Plan file ready. Open it to add '+ev.length+' block'+(ev.length>1?'s':'')+' to your calendar.','good',[],7000);}else toast('The download didn\'t go through. Try Copy instead.','warn');};
 }
+/* calendar sync */
+/* ================= Calendar sync (shared iCloud / Google / Outlook calendar links) ================= */
+function defs(o,d){if(!o||typeof o!=='object'||Array.isArray(o))o={};for(const k in d)if(o[k]===undefined)o[k]=d[k];return o;}
+function csS(){const z=S.calSync=defs(S.calSync,{relay:'',cals:[],ev:[],at:0});if(!Array.isArray(z.cals))z.cals=[];if(!Array.isArray(z.ev))z.ev=[];return z;}
+const CS_COLORS=['#ff6fa3','#3a86ff','#2ec4b6','#ff9f1c','#8338ec','#7bd389','#e2457f','#5ab0ff'];
+function tzDate(y,mo,d,h,mi,tz){
+  const guess=Date.UTC(y,mo,d,h,mi);
+  if(!tz)return new Date(y,mo,d,h,mi);
+  try{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const p=Object.fromEntries(f.formatToParts(new Date(guess)).map(x=>[x.type,x.value]));
+    const wall=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute);return new Date(guess-(wall-guess));}
+  catch(_){return new Date(y,mo,d,h,mi);}
+}
+function icsVal(line){const i=line.indexOf(':');const head=line.slice(0,i),v=line.slice(i+1);const parts=head.split(';');const params={};parts.slice(1).forEach(p=>{const k=p.indexOf('=');if(k>0)params[p.slice(0,k).toUpperCase()]=p.slice(k+1).replace(/^"|"$/g,'');});return {k:parts[0].toUpperCase(),params,v};}
+function icsDate(v,params){
+  const m=String(v).match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/);if(!m)return null;
+  const y=+m[1],mo=+m[2]-1,d=+m[3];
+  if(!m[4]||params.VALUE==='DATE')return {allDay:true,y,mo,d,h:0,mi:0,tz:null,date:new Date(y,mo,d)};
+  const h=+m[4],mi=+m[5];
+  if(m[7]){const dt=new Date(Date.UTC(y,mo,d,h,mi));return {allDay:false,y:dt.getFullYear(),mo:dt.getMonth(),d:dt.getDate(),h:dt.getHours(),mi:dt.getMinutes(),tz:null,date:dt};}
+  const tz=params.TZID&&!/^\(/.test(params.TZID)?params.TZID:null;
+  return {allDay:false,y,mo,d,h,mi,tz,date:tzDate(y,mo,d,h,mi,tz)};
+}
+function icsDur(v){const m=String(v).match(/^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/);if(!m)return 0;return ((+m[2]||0)*7*1440+(+m[3]||0)*1440+(+m[4]||0)*60+(+m[5]||0))*60000;}
+function parseCalendar(text){
+  const lines=String(text).replace(/\r?\n[ \t]/g,'').split(/\r?\n/);const evs=[];let ev=null,depth=0;
+  for(const ln of lines){
+    if(ln==='BEGIN:VEVENT'){ev={ex:[]};depth=0;continue;}
+    if(!ev)continue;
+    if(ln.startsWith('BEGIN:')){depth++;continue;}
+    if(ln.startsWith('END:')&&ln!=='END:VEVENT'){depth--;continue;}
+    if(ln==='END:VEVENT'){if(ev.start&&ev.status!=='CANCELLED')evs.push(ev);ev=null;continue;}
+    if(depth>0)continue;
+    const x=icsVal(ln);
+    if(x.k==='SUMMARY')ev.title=x.v.replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1').trim().slice(0,80);
+    else if(x.k==='DTSTART')ev.start=icsDate(x.v,x.params);
+    else if(x.k==='DTEND')ev.end=icsDate(x.v,x.params);
+    else if(x.k==='DURATION')ev.dur=icsDur(x.v);
+    else if(x.k==='RRULE')ev.rrule=Object.fromEntries(x.v.split(';').map(p=>p.split('=')).map(([a,b])=>[a.toUpperCase(),b]));
+    else if(x.k==='EXDATE')x.v.split(',').forEach(v=>{const d=icsDate(v,x.params);if(d)ev.ex.push(d.date.getTime());});
+    else if(x.k==='RECURRENCE-ID'){const d=icsDate(x.v,x.params);if(d)ev.rid=d.date.getTime();}
+    else if(x.k==='UID')ev.uid=x.v;
+    else if(x.k==='STATUS')ev.status=x.v.toUpperCase();
+    else if(x.k==='TRANSP')ev.free=x.v.toUpperCase()==='TRANSPARENT';
+  }
+  return evs;
+}
+const WD=['SU','MO','TU','WE','TH','FR','SA'];
+function expandEvents(evs,from,to){
+  // from/to: local Date at midnight; returns [{title,start:Date,end:Date,allDay,free}]
+  const out=[],moved=new Set(evs.filter(e=>e.rid&&e.uid).map(e=>e.uid+'|'+e.rid));
+  const dayMs=86400000;
+  for(const e of evs){
+    const st=e.start,len=e.end?Math.max(0,e.end.date-st.date):(e.dur||(st.allDay?dayMs:0));
+    const push=(s)=>{const en=new Date(s.getTime()+len);if(en>from&&s<to)out.push({title:e.title||'Busy',start:s,end:en,allDay:st.allDay,free:!!e.free});};
+    if(!e.rrule||e.rid){push(st.date);continue;}
+    const r=e.rrule,fr=r.FREQ,iv=Math.max(1,+r.INTERVAL||1),count=+r.COUNT||0;
+    const until=r.UNTIL?(icsDate(r.UNTIL,{})||{}).date:null;
+    const byday=r.BYDAY?r.BYDAY.split(','):null,bymd=r.BYMONTHDAY?r.BYMONTHDAY.split(',').map(Number):null;
+    const s0=new Date(st.y,st.mo,st.d);let n=0;
+    const startLoop=count?s0:new Date(Math.max(s0.getTime(),from.getTime()-7*dayMs));
+    const ex=new Set(e.ex);
+    for(let d=new Date(startLoop),guard=0;d<to&&guard<6000;d.setDate(d.getDate()+1),guard++){
+      const days=Math.round((d-s0)/dayMs);if(days<0)continue;
+      const wd=WD[d.getDay()];let ok=false;
+      if(fr==='DAILY')ok=days%iv===0&&(!byday||byday.some(b=>b.slice(-2)===wd));
+      else if(fr==='WEEKLY'){const wk=Math.floor((days+((s0.getDay()+6)%7))/7);ok=wk%iv===0&&(byday?byday.some(b=>b.slice(-2)===wd):d.getDay()===s0.getDay());}
+      else if(fr==='MONTHLY'){const md=(d.getFullYear()-s0.getFullYear())*12+d.getMonth()-s0.getMonth();
+        if(md%iv===0){if(bymd)ok=bymd.some(x=>x>0?d.getDate()===x:d.getDate()===new Date(d.getFullYear(),d.getMonth()+1,0).getDate()+1+x);
+          else if(byday)ok=byday.some(b=>{const m=b.match(/^([+-]?\d)?(\w\w)$/);if(!m||m[2]!==wd)return false;if(!m[1])return true;const k=+m[1];const nth=Math.ceil(d.getDate()/7);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return k>0?nth===k:Math.ceil((last-d.getDate()+1)/7)===-k;});
+          else ok=d.getDate()===s0.getDate();}}
+      else if(fr==='YEARLY')ok=(d.getFullYear()-s0.getFullYear())%iv===0&&d.getMonth()===s0.getMonth()&&d.getDate()===s0.getDate();
+      if(!ok)continue;
+      const inst=st.allDay?new Date(d.getFullYear(),d.getMonth(),d.getDate()):tzDate(d.getFullYear(),d.getMonth(),d.getDate(),st.h,st.mi,st.tz);
+      if(inst<st.date)continue;
+      if(until&&inst>until)break;
+      n++;if(count&&n>count)break;
+      if(ex.has(inst.getTime())||(e.uid&&moved.has(e.uid+'|'+inst.getTime())))continue;
+      push(inst);
+    }
+  }
+  return out;
+}
+function calToDays(list,calId){
+  // split into per-day pieces in local time
+  const res=[];
+  for(const x of list){
+    if(x.allDay){for(let d=new Date(x.start);d<x.end;d.setDate(d.getDate()+1))res.push({c:calId,t:x.title,d:dk(d),a:1});continue;}
+    let cur=new Date(x.start);
+    while(cur<x.end){const dayEnd=new Date(cur);dayEnd.setHours(24,0,0,0);const e=x.end<dayEnd?x.end:dayEnd;
+      const s=cur.getHours()*60+cur.getMinutes(),en=e.getTime()===dayEnd.getTime()?1440:e.getHours()*60+e.getMinutes();
+      if(en>s)res.push({c:calId,t:x.title,d:dk(cur),s,e:en,f:x.free?1:0});cur=dayEnd;}
+  }
+  return res;
+}
+const csHttps=u=>String(u||'').trim().replace(/^webcal:\/\//i,'https://');
+async function csFetch(url){
+  const z=csS(),u=csHttps(url);let lastErr='';
+  try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const t=await r.text();if(/BEGIN:VCALENDAR/.test(t))return t;}}catch(e){lastErr='blocked';}
+  const relay=z.relay||aiCfg().relay;
+  if(!relay)throw new Error('This calendar needs the free relay to sync. See the setup steps.');
+  const r=await fetch(relay+(relay.includes('?')?'&':'?')+'ics='+encodeURIComponent(u),{cache:'no-store'});
+  if(r.status===403)throw new Error('The relay refused this link. Check that it is an iCloud, Google or Outlook calendar link.');
+  if(!r.ok)throw new Error(r.status===404?'Calendar not found. Is it still shared publicly?':'The relay answered '+r.status+'.');
+  const t=await r.text();if(!/BEGIN:VCALENDAR/.test(t))throw new Error('That link didn\'t return a calendar.');
+  return t;
+}
+let csBusy=false;
+async function calSyncAll(force,quiet){
+  const z=csS();if(!z.cals.length||csBusy)return;
+  if(!force&&Date.now()-z.at<3*3600000&&z.at>0&&dk(new Date(z.at))===dk())return;
+  csBusy=true;
+  const from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-1);const to=new Date(from);to.setDate(to.getDate()+16);
+  const before=JSON.stringify(z.ev);let ok=0,bad=0;
+  for(const c of z.cals){
+    try{const txt=await csFetch(c.url);const evs=expandEvents(parseCalendar(txt),from,to);
+      z.ev=z.ev.filter(x=>x.c!==c.id).concat(calToDays(evs,c.id));c.at=Date.now();c.err='';c.n=evs.length;ok++;}
+    catch(e){c.err=e.message||'Sync failed';bad++;}
+  }
+  z.ev=z.ev.filter(x=>x.d>=dk(from)&&z.cals.some(c=>c.id===x.c));
+  z.at=Date.now();csBusy=false;save();
+  const changed=JSON.stringify(z.ev)!==before;
+  if(changed&&S.plan&&S.plan.date>=dk()&&pcfg().auto){planDay();if(!quiet)toast('🔄 Your calendars changed, so I updated today\'s plan.','good');}
+  renderPlan();if($('#csList'))csPaint();
+  if(!quiet&&force)toast(bad?'🔄 Synced '+ok+' calendar'+(ok===1?'':'s')+'. '+bad+' had a problem, see Planner settings.':'🔄 All '+ok+' calendar'+(ok===1?'':'s')+' synced.',bad?'warn':'good');
+}
+function calBusyOn(day){const z=csS();const blk=new Set(z.cals.filter(c=>c.block!==false).map(c=>c.id));const nm=Object.fromEntries(z.cals.map(c=>[c.id,c.name]));
+  return z.ev.filter(x=>x.d===day&&!x.a&&!x.f&&blk.has(x.c)).map(x=>({title:x.t+(nm[x.c]?' ('+nm[x.c]+')':''),s:x.s,e:x.e}));}
+function calAllDay(day){const z=csS();return z.ev.filter(x=>x.d===day&&x.a).map(x=>x.t);}
+function csPaint(){
+  const z=csS(),el=$('#csList');if(!el)return;
+  el.innerHTML=z.cals.length?z.cals.map(c=>'<div class="setrow"><span class="cs-dot" style="background:'+c.color+'"></span><span class="lbl"><b>'+esc(c.name)+'</b><br><span class="tiny '+(c.err?'cs-err':'muted')+'">'+(c.err?'⚠️ '+esc(c.err):c.at?'Synced '+esc(new Date(c.at).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}))+' · '+(c.n||0)+' events in the next 2 weeks':'Not synced yet')+'</span></span>'
+    +'<label class="tiny" title="Plan tasks around this calendar"><input type="checkbox" data-csblk="'+c.id+'"'+(c.block!==false?' checked':'')+'> Plan around</label><button type="button" class="icon" data-csdel="'+c.id+'" aria-label="Remove calendar"><i class="ti ti-trash"></i></button></div>').join('')
+    :'<p class="muted tiny" style="margin:0">No calendars linked yet.</p>';
+}
+function csSection(){const z=csS();
+  return '<h3 id="csH">🔄 Synced calendars (update on their own)</h3><p class="tiny muted" style="margin:0 0 6px">Paste a calendar\'s public or secret link once. The app refreshes it every time you open it (at most every 3 hours), and the planner works around those events. Repeating events and other time zones work too.</p>'
+    +'<div id="csList"></div>'
+    +'<div class="plgrid cs-add"><label>Name<input name="csName" maxlength="30" placeholder="Work, Class, Family…"></label><label style="grid-column:span 3">Calendar link<input name="csUrl" placeholder="webcal://p…-caldav.icloud.com/published/2/…" autocomplete="off"></label></div>'
+    +'<div class="row" style="margin-top:8px"><button type="button" class="sm" id="csAdd"><i class="ti ti-link"></i>Add calendar</button><button type="button" class="sm ghost" id="csNow"><i class="ti ti-refresh"></i>Sync now</button></div>'
+    +'<details class="tiny" style="margin-top:8px"><summary><b>Where do I find the link?</b></summary><ul style="margin:6px 0;padding-left:18px">'
+    +'<li><b>iPhone/iPad:</b> Calendar app › Calendars › ⓘ next to the calendar › turn on <b>Public Calendar</b> › <b>Share Link</b> › Copy.</li>'
+    +'<li><b>Mac:</b> Calendar › right-click the calendar › <b>Share Calendar…</b> › tick <b>Public Calendar</b> › copy the link.</li>'
+    +'<li><b>Calendars other people share with you:</b> only the owner can make it public. Ask them to do the steps above and send you the link.</li>'
+    +'<li><b>Google Calendar:</b> calendar.google.com › ⚙️ Settings › pick the calendar › <b>Secret address in iCal format</b>.</li>'
+    +'<li><b>Outlook:</b> Settings › Calendar › Shared calendars › <b>Publish a calendar</b> › copy the ICS link.</li></ul></details>'
+    +'<label class="tiny" style="display:block;margin-top:8px"><b>Relay URL</b> (free, needed for iCloud links, see the setup guide)<input name="csRelay" value="'+esc(z.relay)+'" placeholder="https://your-relay.workers.dev" autocomplete="off" style="width:100%;min-height:38px"></label>';
+}
+function csWire(f){
+  csPaint();
+  $('#csList').onclick=e=>{const d=e.target.closest('[data-csdel]');if(!d)return;const z=csS();z.cals=z.cals.filter(c=>c.id!==d.dataset.csdel);z.ev=z.ev.filter(x=>x.c!==d.dataset.csdel);save();csPaint();if(S.plan&&S.plan.date>=dk())planDay();};
+  $('#csList').onchange=e=>{const b=e.target.closest('[data-csblk]');if(!b)return;const c=csS().cals.find(c=>c.id===b.dataset.csblk);if(c){c.block=b.checked;save();}};
+  const relay=()=>{const v=f.csRelay.value.trim().replace(/\/+$/,'');if(v&&!/^https:\/\//.test(v)){toast('The relay link must start with https://','warn');return false;}csS().relay=v;save();return true;};
+  f.csRelay.onchange=relay;
+  $('#csAdd').onclick=async()=>{if(!relay())return;const url=csHttps(f.csUrl.value);
+    if(!/^https:\/\/\S+$/.test(url)){toast('Paste a calendar link that starts with webcal:// or https://','warn');return;}
+    const z=csS();if(z.cals.some(c=>csHttps(c.url)===url)){toast('That calendar is already linked.','warn');return;}
+    z.cals.push({id:uid(),name:(f.csName.value.trim()||'Calendar '+(z.cals.length+1)).slice(0,30),url,color:CS_COLORS[z.cals.length%CS_COLORS.length],block:true});
+    f.csName.value='';f.csUrl.value='';save();csPaint();toast('Calendar added. Syncing…');await calSyncAll(true);};
+  $('#csNow').onclick=async()=>{if(!relay())return;await calSyncAll(true);};
+}
+setTimeout(()=>calSyncAll(false,true),2500);
+setInterval(()=>calSyncAll(false,true),20*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)calSyncAll(false,true);});
+
 /* body double */
 /* ================= Study buddy (body double) ================= */
 const BCHARS={
@@ -1586,8 +1753,8 @@ const BCHARS={
   sam:{name:'Sam',vibe:'gentle, kind and encouraging, celebrates every small step',tone:'gentle',skin:'#efc3a4',skin2:'#e2ad8a',hair:'#b5442d',style:'ponytail',top:'#c77dff',top2:'#b05ef0',room:'#f6ecff',glasses:false,freckles:true,subject:'history essay',goals:['write the intro of my history essay','find 3 sources for my essay','outline my essay body paragraphs'],pitch:1.1,rate:1}
 };
 const BTONES={energetic:'Energetic',gentle:'Gentle',calm:'Calm'};
-function bdS(){const z=S.bd=Object.assign({char:'maya',tone:'',checks:[10,20],voice:true,mem:{sessions:[],projects:{}},onTime:{streak:0,best:0},appt:0},S.bd||{});
-  z.mem=Object.assign({sessions:[],projects:{}},z.mem||{});z.onTime=Object.assign({streak:0,best:0},z.onTime||{});if(!BCHARS[z.char])z.char='maya';return z;}
+function bdS(){const z=S.bd=defs(S.bd,{char:'maya',tone:'',checks:[10,20],voice:true,mem:{sessions:[],projects:{}},onTime:{streak:0,best:0},appt:0});
+  z.mem=defs(z.mem,{sessions:[],projects:{}});z.onTime=defs(z.onTime,{streak:0,best:0});if(!BCHARS[z.char])z.char='maya';return z;}
 const bdChar=()=>BCHARS[bdS().char];
 const bdTone=()=>bdS().tone||bdChar().tone;
 function personSVG(k){
@@ -2989,7 +3156,7 @@ const WTYPES=[['Walk','🚶',3.5],['Run','🏃',9.8],['Cycling','🚴',7.5],['St
 
 
 /* ================= update check: tells you when a newer version is on the website ================= */
-const APP_VER=73;
+const APP_VER=74;
 async function checkUpdate(){if(location.protocol!=='https:')return;
   try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VER=(\d+);/);
     if(m&&+m[1]>APP_VER)toast('✨ A new version of the app is ready.','good',[{label:'Update now',fn:async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const x of rs)await x.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);}catch(_){}location.reload();}}],15000);}catch(_){}}
