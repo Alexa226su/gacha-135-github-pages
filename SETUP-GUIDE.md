@@ -169,3 +169,15 @@ Break Corner › Pets › **🎥 Real cat** › **🎬 My cat clips**: add video
 - **Voice on/off:** press **🔊 Voice on / 🔇 Voice off** at the top of the study buddy screen. With voice off, your buddy only writes in the chat.
 - **Leave call really leaves:** your buddy stops talking and stops checking in. Your focus timer keeps running on the main screen so you don't lose your rewards; stop it there if you want. Open the buddy again to rejoin.
 - **Mystery timer** in the call now shows minutes and seconds, so it no longer looks stuck.
+
+## New in 7.6.3
+
+- Your buddy now remembers the real name of what you worked on last time, instead of saying "your task".
+- "Better late than never" only shows when you agreed on a time with your buddy ("See you in 30 min") and came more than 10 minutes late. Starting a planned task later than the planner said no longer counts as late.
+
+## New in 7.6.4 (auto-plan catches up)
+
+- When a planned block ends and the task isn't ticked off, the planner moves it to the next free time today. This now also works when the app was closed: open it and every missed block is moved at once, with its full time.
+- If your work hours are over, unfinished tasks move to the top of tomorrow's plan.
+- On a new day, the planner makes today's plan by itself and puts yesterday's unfinished tasks first.
+- This needs **Auto-reshuffle** on (planner settings ⚙️). It is on by default.

@@ -872,7 +872,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <p class="tiny muted" style="text-align:center;margin:0">App version 7.6.2 · One real cat to name, brain dump, calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
+      <p class="tiny muted" style="text-align:center;margin:0">App version 7.6.4 · One real cat to name, brain dump, calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
       <div class="card">
         <h2>Danger zone</h2>
         <div class="setrow"><div class="lbl">Reset everything<small>Erases tasks, history, coins and your collection from this browser.</small></div><button class="danger" id="btnReset"><i class="ti ti-trash" aria-hidden="true"></i>Reset</button></div>
@@ -1440,7 +1440,7 @@ function planDay(opts={}){
   const isToday=day===today,now=isToday?Math.ceil(nowMin()/5)*5:0;
   const ws=hm(c.ws),we=hm(c.we),fs=hm(c.fs),fe=hm(c.fe),start=Math.max(ws,now);
   const past=old&&isToday?old.items.filter(i=>i.k!=='busy'&&i.s<now).map(i=>({...i,e:Math.min(i.e,now)})).filter(i=>i.e>i.s):[];
-  const pastMin={};past.forEach(i=>{if(i.k==='task')pastMin[i.id]=(pastMin[i.id]||0)+i.e-i.s;});
+  const pastMin={};past.forEach(i=>{if(i.k==='task'&&!i.chk)pastMin[i.id]=(pastMin[i.id]||0)+i.e-i.s;});  // missed blocks (moved) don't count as time worked
   const busy=busyOn(day);
   let free=we-start>=10?[[start,we]]:[];
   for(const b of busy){const nf=[];for(const [a,z] of free){if(b.e<=a||b.s>=z){nf.push([a,z]);continue;}if(b.s>a)nf.push([a,b.s]);if(b.e<z)nf.push([b.e,z]);}free=nf;}
@@ -1485,11 +1485,28 @@ function planWatch(){
   if(sig!==pwSig){const first=!pwSig;pwSig=sig;if(!first&&S.plan&&S.plan.date>=dk()&&pcfg().auto){planDay();pwSig=planSig();renderPlan();}}
   const m=nowMin();if(m===pwMin)return;pwMin=m;
   const p=S.plan;
-  if(p&&p.date===dk()&&pcfg().auto){
-    const over=p.items.find(i=>i.k==='task'&&i.e<=m&&i.e>m-90&&!i.chk&&!taskDone(i.id)&&!p.items.some(j=>j.k==='task'&&j.id===i.id&&j.s>=i.e));
-    if(over){over.chk=true;planDay();toast('⏰ “'+esc(over.title)+'” isn\'t done yet, so I moved the rest of your day to fit.','',[],6000);}
-  }
+  if(p&&pcfg().auto)planCatchUp(p,m);
   if(S.view==='today')renderPlan();
+}
+function planCatchUp(p,m){
+  const c=pcfg(),today=dk(),ws=hm(c.ws),we=hm(c.we);
+  // a plan from an earlier day: plan today with the unfinished tasks first
+  if(p.date<today){
+    if(m<ws-60||m>=we-15)return;const n=planCarry(p).length;planDay({day:today});
+    if(n)toast('🌅 New day! I planned today and put your '+n+' unfinished task'+(n>1?'s':'')+' from last time first.','',[],8000);return;}
+  if(p.date!==today)return;
+  // every block that ended without the task being finished, even while the app was closed
+  const over=p.items.filter(i=>i.k==='task'&&i.e<=m&&!i.chk&&!taskDone(i.id)&&!p.items.some(j=>j.k==='task'&&j.id===i.id&&j.s>=i.e&&!j.chk));
+  if(!over.length)return;
+  over.forEach(i=>i.chk=true);
+  const names=[...new Set(over.map(i=>i.title))];
+  const nm=names.length===1?'“'+esc(names[0])+'” isn\'t':names.length+' tasks aren\'t';
+  planDay();
+  const left=(S.plan.left||[]).filter(id=>!taskDone(id));
+  if(m>=we-15){
+    planDay({day:addDays(today,1)});
+    toast('🌙 '+nm+' done and your work hours are over, so I moved '+(left.length>1||names.length>1?'them':'it')+' to the top of tomorrow\'s plan.','',[],9000);return;}
+  toast('⏰ '+nm+' done yet, so I moved '+(names.length>1?'them':'it')+' to later today'+(left.length?'. '+left.length+' task'+(left.length>1?'s':'')+' didn\'t fit and will go first tomorrow':'')+'.','',[],8000);
 }
 function planSummary(p){const n=new Set(p.items.filter(i=>i.k==='task'&&!taskDone(i.id)).map(i=>i.id)).size,l=(p.left||[]).filter(id=>!taskDone(id)).length;
   return 'Planned '+n+' task'+(n===1?'':'s')+(l?'. '+l+' didn\'t fit and will roll over to tomorrow.':'.');}
@@ -1996,7 +2013,8 @@ async function aiAsk(system,history,imgB64){
 /* ---- session ---- */
 const BD={open:false,min:false,log:[],goal:'',taskId:null,checked:{},wasWork:false,cam:null,lastOwn:0,asked:false,listening:false};
 function bdTask(){return BD.taskId?findTaskAnywhere(BD.taskId):null;}
-function bdTaskName(){const t=bdTask();return t?t.title:(BD.goal||'your task');}
+function bdTaskName(){const t=bdTask();if(t)return t.title;if(BD.goal)return BD.goal;if(BD.taskTitle)return BD.taskTitle;if(S.focus&&S.focus.title)return S.focus.title;return 'your task';}
+const bdRealName=n=>n&&n!=='your task'?n:'';
 function bdElapsed(){const a=S.active;if(!a||a.phase!=='work')return 0;const now=a.paused&&a.pauseAt?a.pauseAt:Date.now();return Math.max(0,Math.floor((now-a.startAt-(a.pausedMs||0))/60000));}
 function bdLeft(){const a=S.active;if(!a||a.phase!=='work'||a.mode!=='pomo')return null;return Math.max(0,Math.ceil((a.end-(a.paused&&a.pauseAt?a.pauseAt:Date.now()))/60000));}
 function bdVars(extra){const ch=bdChar(),z=bdS();return Object.assign({you:'friend',task:bdTaskName(),goal:BD.myGoal||ch.goals[0],subject:ch.subject,min:bdElapsed(),step:firstStep(bdTaskName()),n:z.onTime.streak,pct:Math.min(95,Math.round(bdElapsed()/Math.max(1,(S.timer.work||25))*100))},extra||{});}
@@ -2067,10 +2085,12 @@ async function bdCheckIn(min){
 }
 function bdOnTimeCheck(){
   const z=bdS(),now=Date.now();let target=null;
-  if(z.appt&&Math.abs(now-z.appt)<3*3600000)target=z.appt;
+  let appt=false;
+  if(z.appt&&Math.abs(now-z.appt)<3*3600000){target=z.appt;appt=true;}
   else if(S.plan&&S.plan.date===dk()&&BD.taskId){const it=S.plan.items.find(i=>i.k==='task'&&i.id===BD.taskId&&!i.chk);if(it){const d=new Date();d.setHours(0,it.s,0,0);target=d.getTime();}}
   if(!target)return null;
   z.appt=0;const diff=(now-target)/60000;
+  if(!appt&&(diff<-15||diff>10))return null;
   if(diff<=10){z.onTime.streak++;z.onTime.best=Math.max(z.onTime.best,z.onTime.streak);save();return 'ontime';}
   z.onTime.streak=0;save();return 'late';
 }
@@ -2079,7 +2099,7 @@ function bdStart(){
   const sel=$('#bdTaskSel'),goal=$('#bdGoal').value.trim();
   BD.taskId=sel&&sel.value?sel.value:null;BD.goal=goal;
   if(!BD.taskId&&!goal){toast('Pick a task or type what you\'ll work on.','warn');$('#bdGoal').focus();return;}
-  BD.myGoal=pick(ch.goals);BD.checked={};BD.started=true;BD.asked=false;BD.lastOwn=0;
+  BD.myGoal=pick(ch.goals);BD.checked={};BD.started=true;BD.taskTitle=(bdTask()||{}).title||'';BD.asked=false;BD.lastOwn=0;
   const ot=bdOnTimeCheck();
   const t=bdTask();const key=(t&&t.cat)||(t?t.title:goal).split(/\s+/).slice(0,3).join(' ');
   z.mem.projects[key]=(z.mem.projects[key]||0)+1;save();
@@ -2095,7 +2115,7 @@ function bdEnded(){
   bdSay(bdLine('end'),null,{quiet:true});
   setTimeout(()=>bdSay(bdLine('ask'),[['yes','✅ Yes!'],['part','🌗 Partly'],['no','❌ Not yet']]),400);
   BD.asked=true;
-  z.mem.sessions.unshift({d:dk(),goal:bdTaskName(),outcome:'',min:BD.lastMin||0});z.mem.sessions=z.mem.sessions.slice(0,30);save();
+  const gname=bdRealName(bdTaskName());if(gname){z.mem.sessions.unshift({d:dk(),goal:gname,outcome:'',min:BD.lastMin||0});z.mem.sessions=z.mem.sessions.slice(0,30);save();}
   setTimeout(renderBuddyView,900);
 }
 function bdTick(){
@@ -2141,7 +2161,7 @@ function bdListen(){
 function openBuddy(){BD.open=true;BD.min=false;BD.left=false;if(S.active&&S.active.phase==='work'&&!BD.started){BD.started=true;BD.wasWork=true;}const el=$('#bd');el.hidden=false;document.body.style.overflow='hidden';renderBuddyView();bdPill();
   if(!BD.log.length){const z=bdS(),last=z.mem.sessions[0];
     bdSay(bdLine('hi'),null,{quiet:true});
-    if(last&&last.outcome!=='yes'&&last.goal)bdSay('Last time you were working on “'+last.goal+'”'+(last.outcome?' ('+(last.outcome==='part'?'partly done':'not finished yet')+')':'')+'. Want to continue it today?',null,{quiet:true});
+    if(last&&last.outcome!=='yes'&&bdRealName(last.goal))bdSay('Last time you were working on “'+last.goal+'”'+(last.outcome?' ('+(last.outcome==='part'?'partly done':'not finished yet')+')':'')+'. Want to continue it today?',null,{quiet:true});
     else if(z.onTime.streak>1)bdSay('You\'re on a '+z.onTime.streak+'-session on-time streak! 🔥',null,{quiet:true});}
 }
 function closeBuddy(minimize){BD.open=false;BD.min=!!minimize&&!!(S.active);$('#bd').hidden=true;document.body.style.overflow='';
@@ -3307,7 +3327,7 @@ const WTYPES=[['Walk','🚶',3.5],['Run','🏃',9.8],['Cycling','🚴',7.5],['St
 
 
 /* ================= update check: tells you when a newer version is on the website ================= */
-const APP_VER=79;
+const APP_VER=81;
 async function checkUpdate(){if(location.protocol!=='https:')return;
   try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VER=(\d+);/);
     if(m&&+m[1]>APP_VER)toast('✨ A new version of the app is ready.','good',[{label:'Update now',fn:async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const x of rs)await x.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);}catch(_){}location.reload();}}],15000);}catch(_){}}
