@@ -18,6 +18,14 @@
 
 Your tasks, coins, pets and Trello connection are kept: they live in each device's browser, not in the files.
 
+### Adding the real cat videos (one time)
+1. Open your repo on github.com (`github.com/YOUR-USERNAME/gacha135`) and press **Add file › Upload files**.
+2. Drag in the whole **cats** folder from the zip (drag the folder itself, not just the videos, so it keeps the name `cats`). Also drag in **index.html**.
+3. Press **Commit changes**, wait 1 to 2 minutes, then open your app link and refresh.
+4. In the app go to **Pets**, open your cat and press **🎥 Real cat**. The five clips (relaxing, being petted, eating, playing, sleeping) play by themselves.
+
+The videos only show on the GitHub Pages link, not when you open the HTML file straight from your computer. Clips you add yourself in **🎬 My cat clips** still win over the built-in ones on that device.
+
 ## 2. Install it on each device
 - **iPhone / iPad:** open your link in **Safari** › Share button › **Add to Home Screen**.
 - **Android:** open it in **Chrome** › ⋮ menu › **Add to Home screen** (or **Install app**).
