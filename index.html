@@ -741,7 +741,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <p class="tiny muted" style="text-align:center;margin:0">App version 7 · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
+      <p class="tiny muted" style="text-align:center;margin:0">App version 7.1 · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
       <div class="card">
         <h2>Danger zone</h2>
         <div class="setrow"><div class="lbl">Reset everything<small>Erases tasks, history, coins and your collection from this browser.</small></div><button class="danger" id="btnReset"><i class="ti ti-trash" aria-hidden="true"></i>Reset</button></div>
@@ -2264,6 +2264,13 @@ function renderHQ(){
 }
 const WTYPES=[['Walk','🚶',3.5],['Run','🏃',9.8],['Cycling','🚴',7.5],['Strength','🏋️',5],['Yoga','🧘',2.5],['Pilates','🤸',3],['HIIT','🔥',8],['Swim','🏊',7],['Dance','💃',5],['Sports','⚽',7],['Stretching','🙆',2.3],['Other','✨',4]];
 
+
+/* ================= update check: tells you when a newer version is on the website ================= */
+const APP_VER=71;
+async function checkUpdate(){if(location.protocol!=='https:')return;
+  try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VER=(\d+);/);
+    if(m&&+m[1]>APP_VER)toast('✨ A new version of the app is ready.','good',[{label:'Update now',fn:async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const x of rs)await x.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);}catch(_){}location.reload();}}],15000);}catch(_){}}
+setTimeout(checkUpdate,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 /* ================= daily motivation capsule ================= */
 const QUOTES=[
  ['You do not rise to the level of your goals. You fall to the level of your systems.','James Clear'],
