@@ -872,7 +872,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <p class="tiny muted" style="text-align:center;margin:0">App version 7.6 · One real cat to name, brain dump, calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
+      <p class="tiny muted" style="text-align:center;margin:0">App version 7.6.2 · One real cat to name, brain dump, calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
       <div class="card">
         <h2>Danger zone</h2>
         <div class="setrow"><div class="lbl">Reset everything<small>Erases tasks, history, coins and your collection from this browser.</small></div><button class="danger" id="btnReset"><i class="ti ti-trash" aria-hidden="true"></i>Reset</button></div>
@@ -1949,7 +1949,9 @@ const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]!=null?o[k]:'');
 const AIK='gacha135.ai';
 function aiCfg(){try{return Object.assign({on:false,key:'',model:'',relay:''},JSON.parse(localStorage.getItem(AIK)||'{}'));}catch(_){return {on:false,key:'',model:'',relay:''};}}
 function aiSet(c){try{localStorage.setItem(AIK,JSON.stringify(c));}catch(_){}}
-const aiReady=()=>{const c=aiCfg();return c.on&&(c.relay||c.key.length>20);};
+const aiReady=()=>{const c=aiCfg();return c.on&&(c.relay||c.key.length>20)&&!(c.cool>Date.now());};
+const aiCooling=()=>{const c=aiCfg();return c.on&&c.cool>Date.now()?c.cool:0;};
+function aiNextReset(){const now=new Date();try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});const p=Object.fromEntries(f.formatToParts(now).map(x=>[x.type,x.value]));const mins=(+p.hour%24)*60+(+p.minute);return now.getTime()+(1440-mins+2)*60000;}catch(_){return now.getTime()+6*3600000;}}
 async function aiPickModel(c){
   const url=c.relay?c.relay:'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(c.key);
   const r=c.relay?await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({list:true})}):await fetch(url);
@@ -1957,8 +1959,10 @@ async function aiPickModel(c){
   const j=await r.json();
   const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/flash/.test(m.name)&&!/image|tts|audio|live|embed|thinking-exp|vision/.test(m.name));
   const ver=n=>{const m=n.match(/gemini-(\d+(?:\.\d+)?)/);return m?+m[1]:0;};
-  ok.sort((a,b)=>ver(b.name)-ver(a.name)||(/lite/.test(a.name)-/lite/.test(b.name))||(/preview|exp/.test(a.name)-/preview|exp/.test(b.name)));
-  return ok.length?ok[0].name.replace(/^models\//,''):'gemini-flash-latest';
+  const bad=c.bad||[];
+  ok.sort((a,b)=>(/preview|exp/.test(a.name)-/preview|exp/.test(b.name))||ver(b.name)-ver(a.name)||(/lite/.test(a.name)-/lite/.test(b.name)));
+  const names=ok.map(m=>m.name.replace(/^models\//,'')).filter(n=>!bad.includes(n));
+  return names.length?names[0]:'gemini-flash-latest';
 }
 async function aiAsk(system,history,imgB64){
   const c=aiCfg();
@@ -1972,7 +1976,19 @@ async function aiAsk(system,history,imgB64){
     :fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(c.model)+':generateContent?key='+encodeURIComponent(c.key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   let r=await go();
   if(r.status===404){c.model=await aiPickModel(c);aiSet(c);r=await go();}
-  if(!r.ok){const t=r.status===429?'The free AI limit is used up for now.':'AI error '+r.status+'.';throw new Error(t);}
+  if(r.status===429){
+    let j={};try{j=await r.json();}catch(_){}
+    const det=(j.error&&j.error.details)||[],msg=String((j.error&&j.error.message)||'');
+    const qf=det.find(d=>/QuotaFailure/.test(d['@type']||''));const viol=(qf&&qf.violations)||[];
+    const zero=/limit: ?0\b/.test(msg)||viol.some(v=>String(v.quotaValue)==='0');
+    if(zero&&!(c.bad||[]).includes(c.model)){c.bad=[...(c.bad||[]),c.model];const old=c.model;c.model=await aiPickModel(c);aiSet(c);if(c.model!==old){r=await go();if(r.ok){const j2=await r.json();const t2=((j2.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();if(t2)return t2.replace(/\*\*/g,'').slice(0,600);}}}
+    if(!r.ok){
+      const daily=viol.some(v=>/PerDay/i.test(String(v.quotaId||'')))||/per day|daily/i.test(msg);
+      const ri=det.find(d=>/RetryInfo/.test(d['@type']||''));const sec=ri&&parseFloat(String(ri.retryDelay||''))||60;
+      c.cool=daily?aiNextReset():Date.now()+Math.max(20,Math.min(600,sec+2))*1000;aiSet(c);
+      const e=new Error(daily?'The free daily AI limit is used up.':'The free AI is busy for a moment.');e.quota=true;e.until=c.cool;throw e;}
+  }
+  if(!r.ok){throw new Error('AI error '+r.status+'.');}
   const j=await r.json();const txt=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
   if(!txt)throw new Error('The AI gave an empty answer.');
   return txt.replace(/\*\*/g,'').slice(0,600);
@@ -1986,7 +2002,7 @@ function bdLeft(){const a=S.active;if(!a||a.phase!=='work'||a.mode!=='pomo')retu
 function bdVars(extra){const ch=bdChar(),z=bdS();return Object.assign({you:'friend',task:bdTaskName(),goal:BD.myGoal||ch.goals[0],subject:ch.subject,min:bdElapsed(),step:firstStep(bdTaskName()),n:z.onTime.streak,pct:Math.min(95,Math.round(bdElapsed()/Math.max(1,(S.timer.work||25))*100))},extra||{});}
 function bdLine(key,extra){const arr=BL[bdTone()][key];return fill(Array.isArray(arr)?pick(arr):arr,bdVars(extra));}
 function bdSpeak(text){
-  if(!bdS().voice||!('speechSynthesis' in window))return;
+  if(!bdS().voice||BD.left||!('speechSynthesis' in window))return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''));const ch=bdChar();
     const vs=speechSynthesis.getVoices().filter(v=>(v.lang||'').slice(0,2)===(navigator.language||'en').slice(0,2));
     if(vs.length){const idx=Object.keys(BCHARS).indexOf(bdS().char);u.voice=vs[idx%vs.length];}
@@ -1996,6 +2012,7 @@ function bdSpeak(text){
     speechSynthesis.speak(u);}catch(_){}
 }
 function bdSay(text,chips,opts={}){
+  if(BD.left)return;
   BD.log.push({who:'bud',text,chips:chips||null,t:Date.now()});BD.log=BD.log.slice(-60);
   bdPaintLog();
   if(!opts.quiet)bdSpeak(text);
@@ -2023,19 +2040,29 @@ async function bdReply(userText,kind){
   if(userText)BD.log.push({who:'me',text:userText,t:Date.now()});
   bdPaintLog();
   if(aiReady()){
-    BD.typing=true;bdPaintLog();
-    try{const txt=await aiAsk(bdSystem(),BD.log.filter(m=>m.text));BD.typing=false;bdSay(txt);return;}
-    catch(e){BD.typing=false;bdPaintLog();toast('AI chat: '+esc(e.message)+' Using the built-in replies.','warn');}
+    if(BD.busy){BD.pending=true;return;}
+    BD.busy=true;BD.typing=true;bdPaintLog();const g=BD.gen;
+    try{const txt=await aiAsk(bdSystem(),BD.log.filter(m=>m.text));BD.typing=false;BD.busy=false;if(g!==BD.gen)return;bdSay(txt);
+      if(BD.pending){BD.pending=false;setTimeout(()=>bdReply(null),300);}return;}
+    catch(e){BD.typing=false;BD.busy=false;BD.pending=false;bdPaintLog();bdAiFail(e);}
   }
   let k=kind;
   if(!k){const s=String(userText||'').toLowerCase();
     k=/stuck|hard|confus|don.?t know|can.?t|lost|overwhelm|help/.test(s)?'stuck':/phone|distract|insta|tiktok|youtube|scroll|bored/.test(s)?'dist':/tired|sleepy|exhaust|break|hungry/.test(s)?'tired':/almost|nearly|close/.test(s)?'almost':/done|finish|did it|complete/.test(s)?'yes':'good';}
   bdSay(bdLine(k));
 }
+function bdAiFail(e){
+  if(e&&e.quota){const until=new Date(e.until).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    if(BD.quotaNote!==e.until){BD.quotaNote=e.until;toast('✨ '+esc(e.message)+' '+esc(bdChar().name)+' will use built-in replies until '+esc(until)+', then the AI comes back by itself.','warn',[],9000);}
+    renderBuddyStatus();return;}
+  if(BD.errNote!==e.message){BD.errNote=e.message;toast('AI chat: '+esc(e.message)+' Using the built-in replies.','warn');}
+}
+function renderBuddyStatus(){const el=$('#bdStatus');if(!el)return;const z=bdS(),cool=aiCooling();
+  el.innerHTML=(cool?'⏸️ AI resting until '+esc(new Date(cool).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))+' (free limit). Built-in replies for now.':aiReady()?'✨ AI chat is on.':'Built-in replies. Turn on the free AI for real conversation.')+' On-time streak: '+z.onTime.streak+' 🔥';}
 async function bdCheckIn(min){
-  if(aiReady()){BD.log.push({who:'sys',text:'',t:Date.now()});
+  if(aiReady()&&!BD.busy){BD.log.push({who:'sys',text:'',t:Date.now()});
     try{BD.typing=true;bdPaintLog();const txt=await aiAsk(bdSystem()+' Right now you are doing a scheduled check-in at '+min+' minutes: ask how it is going, briefly.',[...BD.log.filter(m=>m.text),{who:'me',text:'(check-in time)'}]);BD.typing=false;bdSay(txt,CHK_CHIPS);return;}
-    catch(_){BD.typing=false;}}
+    catch(e){BD.typing=false;bdAiFail(e);}}
   bdSay(bdLine('check',{min}),CHK_CHIPS);
 }
 function bdOnTimeCheck(){
@@ -2085,7 +2112,7 @@ function bdTick(){
   }
   bdPill();
   const tm=$('#bdTimer');if(tm){const now=a&&a.paused&&a.pauseAt?a.pauseAt:Date.now(),left=a?Math.max(0,a.end-now):0;
-    tm.textContent=!a?'Not started':a.phase==='break'?'☕ Break '+fmt(left):a.mode==='pomo'?'🍅 '+fmt(left):'💊 Mystery · '+bdElapsed()+' min';}
+    tm.textContent=!a?'Not started':a.phase==='break'?'☕ Break '+fmt(left):a.mode==='pomo'?'🍅 '+fmt(left):'💊 Mystery · '+fmt(Math.max(0,now-a.startAt-(a.pausedMs||0)))+' in';}
 }
 function bdPill(){const p=$('#bdPill');if(!p)return;const show=BD.min&&!BD.open;p.hidden=!show;if(show)p.innerHTML='<span class="bdpface">'+esc(bdChar().name[0])+'</span>'+esc(bdChar().name)+' is studying with you';}
 async function bdCamera(on){
@@ -2102,26 +2129,31 @@ async function bdLookAtDesk(){
   const b64=cv.toDataURL('image/jpeg',.7).split(',')[1];
   BD.log.push({who:'me',text:'(Shared one photo of my desk)',t:Date.now()});BD.typing=true;bdPaintLog();
   try{const txt=await aiAsk(bdSystem()+' The user just shared one photo of their desk. React to it in a friendly way and give one tip to focus better.',BD.log.filter(m=>m.text),b64);BD.typing=false;bdSay(txt);}
-  catch(e){BD.typing=false;bdPaintLog();toast('AI chat: '+esc(e.message),'warn');}
+  catch(e){BD.typing=false;bdPaintLog();bdAiFail(e);}
 }
 function bdListen(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Talking isn\'t supported in this browser. Type instead.','warn');return;}
-  if(BD.listening)return;const r=new SR();r.lang=navigator.language||'en-US';r.interimResults=false;BD.listening=true;$('#bdMic').classList.add('on');
-  r.onresult=e=>{const t=e.results[0][0].transcript;if(t)bdReply(t);};
+  if(BD.listening){try{BD.rec&&BD.rec.stop();}catch(_){}return;}const r=new SR();BD.rec=r;r.lang=navigator.language||'en-US';r.interimResults=false;r.continuous=false;r.maxAlternatives=1;BD.listening=true;$('#bdMic').classList.add('on');
+  let sent=false;r.onresult=e=>{if(sent)return;for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){const t=x[0].transcript.trim();if(t){sent=true;bdUserSend(t);try{r.stop();}catch(_){}}break;}}};
   r.onend=()=>{BD.listening=false;const m=$('#bdMic');if(m)m.classList.remove('on');};r.onerror=r.onend;
   try{r.start();}catch(_){BD.listening=false;}
 }
-function openBuddy(){BD.open=true;BD.min=false;if(S.active&&S.active.phase==='work'&&!BD.started){BD.started=true;BD.wasWork=true;}const el=$('#bd');el.hidden=false;document.body.style.overflow='hidden';renderBuddyView();bdPill();
+function openBuddy(){BD.open=true;BD.min=false;BD.left=false;if(S.active&&S.active.phase==='work'&&!BD.started){BD.started=true;BD.wasWork=true;}const el=$('#bd');el.hidden=false;document.body.style.overflow='hidden';renderBuddyView();bdPill();
   if(!BD.log.length){const z=bdS(),last=z.mem.sessions[0];
     bdSay(bdLine('hi'),null,{quiet:true});
     if(last&&last.outcome!=='yes'&&last.goal)bdSay('Last time you were working on “'+last.goal+'”'+(last.outcome?' ('+(last.outcome==='part'?'partly done':'not finished yet')+')':'')+'. Want to continue it today?',null,{quiet:true});
     else if(z.onTime.streak>1)bdSay('You\'re on a '+z.onTime.streak+'-session on-time streak! 🔥',null,{quiet:true});}
 }
-function closeBuddy(minimize){BD.open=false;BD.min=!!minimize&&!!(S.active);$('#bd').hidden=true;document.body.style.overflow='';if(!minimize){bdCamera(false);try{speechSynthesis.cancel();}catch(_){}}bdPill();}
+function closeBuddy(minimize){BD.open=false;BD.min=!!minimize&&!!(S.active);$('#bd').hidden=true;document.body.style.overflow='';
+  if(!minimize){const was=BD.started;BD.left=true;BD.started=false;BD.typing=false;BD.pending=false;BD.gen=(BD.gen||0)+1;clearTimeout(BD.lookT);bdCamera(false);bdHush();
+    if(was&&S.active)toast('👋 You left the call. '+esc(bdChar().name)+' won\'t talk or check in now. Your focus timer is still running on the main screen.');}
+  bdPill();}
+function bdHush(){try{speechSynthesis.cancel();}catch(_){}try{BD.rec&&BD.rec.abort();}catch(_){}BD.listening=false;const sc=$('#bdScene');if(sc)sc.classList.remove('talking');}
 function renderBuddyView(){
   const el=$('#bd');if(!el||el.hidden)return;const z=bdS(),ch=bdChar(),running=!!(S.active&&S.active.phase==='work');
   const tasks=allBoard().filter(x=>!x.t.done);
   el.innerHTML='<div class="bchd"><h2>👥 Study with '+esc(ch.name)+'</h2><span class="bcpill" id="bdTimer"></span><span class="grow"></span>'
+    +'<button class="sm ghost" id="bdVoiceT" aria-pressed="'+z.voice+'" title="Turn '+esc(ch.name)+'\'s spoken voice on or off">'+(z.voice?'🔊 Voice on':'🔇 Voice off')+'</button>'
     +'<button class="sm ghost" id="bdSnd" title="Background sounds"><i class="ti ti-headphones"></i>Sounds</button>'
     +(running?'<button class="sm ghost" id="bdMinBtn"><i class="ti ti-arrows-diagonal-minimize-2"></i>Minimize</button>':'')
     +'<button class="sm" id="bdClose"><i class="ti ti-x"></i>'+(running?'Leave call':'Close')+'</button></div>'
@@ -2142,10 +2174,10 @@ function renderBuddyView(){
       +'<details class="bdai"><summary>✨ Smarter chat with free AI (optional)</summary>'+bdAiForm()+'</details></div>')
     +'<div class="bdchat"><div class="bdlog" id="bdLog" aria-live="polite"></div>'
     +'<form class="bdin" id="bdIn" autocomplete="off"><input id="bdMsg" maxlength="300" placeholder="Message '+esc(ch.name)+'…"><button type="button" class="icon" id="bdMic" aria-label="Talk"><i class="ti ti-microphone"></i></button><button class="main sm" type="submit">Send</button></form>'
-    +'<p class="tiny muted" style="margin:4px 0 0">'+(aiReady()?'✨ AI chat is on.':'Built-in replies. Turn on the free AI for real conversation.')+' On-time streak: '+z.onTime.streak+' 🔥</p></div>'
+    +'<p class="tiny muted" style="margin:4px 0 0" id="bdStatus"></p></div>'
     +'</div></div>';
   if(BD.cam){const v=$('#bdCam');v.srcObject=BD.cam;v.hidden=false;$('#bdCamPh').hidden=true;}
-  bdCamBtns();bdPaintLog();bdTick();
+  bdCamBtns();bdPaintLog();bdTick();renderBuddyStatus();
 }
 function bdAiForm(){const c=aiCfg();
   return '<p class="tiny muted" style="margin:6px 0">Uses Google Gemini\'s free tier with your own key. The key is saved only in this browser on this device. It\'s never put in your GitHub files or backups. Messages you send go to Google to get a reply.</p>'
@@ -2159,6 +2191,8 @@ $('#bd').addEventListener('click',async e=>{
   const z=bdS(),q=s=>e.target.closest(s);
   if(q('#bdClose'))return closeBuddy(false);
   if(q('#bdMinBtn'))return closeBuddy(true);
+  if(q('#bdVoiceT')){z.voice=!z.voice;save();if(!z.voice)try{speechSynthesis.cancel();const sc=$('#bdScene');if(sc)sc.classList.remove('talking');}catch(_){}
+    const vb=$('#bdVoiceT');vb.setAttribute('aria-pressed',z.voice);vb.textContent=z.voice?'🔊 Voice on':'🔇 Voice off';const cb=$('#bdVoice');if(cb)cb.checked=z.voice;toast(z.voice?bdChar().name+' will talk out loud.':bdChar().name+' will only write in the chat.');return;}
   if(q('#bdSnd'))return toggleMedia(true);
   if(q('#bdCamBtn'))return bdCamera(!BD.cam);
   if(q('#bdLook'))return bdLookAtDesk();
@@ -2176,16 +2210,17 @@ $('#bd').addEventListener('click',async e=>{
     if(k[0]==='t'){BD.log.push({who:'me',text:label,t:Date.now()});if(k==='tno'){bdSay('Okay! Great work today. See you next time! 👋');return;}
       z.appt=Date.now()+(+k.slice(1))*60000;save();bdSay('It\'s a date! See you at '+new Date(z.appt).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Show up on time to grow your streak! 🔥');return;}
     return bdReply(label,k);}
-  if(q('#aiSave')){const c=aiCfg();c.on=$('#aiOn').checked;c.key=$('#aiKey').value.trim();c.relay=$('#aiRelay').value.trim();c.model=$('#aiModel').value.trim();
+  if(q('#aiSave')){const c=aiCfg();delete c.cool;delete c.bad;c.on=$('#aiOn').checked;c.key=$('#aiKey').value.trim();c.relay=$('#aiRelay').value.trim();c.model=$('#aiModel').value.trim();
     if(c.relay&&!/^https:\/\//.test(c.relay)){$('#aiMsg').textContent='The relay must start with https://';return;}
     aiSet(c);$('#aiMsg').textContent='Testing…';
     try{if(!c.model){c.model=await aiPickModel(c);aiSet(c);}c.on=true;aiSet(c);const t=await aiAsk('Reply with a short friendly hello in under 8 words.',[{who:'me',text:'hi'}]);$('#aiMsg').textContent='✅ Working ('+c.model+'): '+t;$('#aiOn').checked=true;}
-    catch(err){$('#aiMsg').textContent='❌ '+err.message;}
-    return;}
+    catch(err){$('#aiMsg').textContent='❌ '+err.message+(err.quota?' It will work again by itself at '+new Date(err.until).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.':'');}
+    renderBuddyStatus();return;}
   if(q('#aiDel')){aiSet({on:false,key:'',model:'',relay:''});renderBuddyView();toast('AI key removed from this device.');return;}
 });
-$('#bd').addEventListener('change',e=>{if(e.target.id==='bdVoice'){bdS().voice=e.target.checked;save();if(!e.target.checked)try{speechSynthesis.cancel();}catch(_){}}});
-$('#bd').addEventListener('submit',e=>{if(e.target.id!=='bdIn')return;e.preventDefault();const i=$('#bdMsg');const t=i.value.trim();if(!t)return;i.value='';bdReply(t);});
+$('#bd').addEventListener('change',e=>{if(e.target.id==='bdVoice'){bdS().voice=e.target.checked;save();if(!e.target.checked)try{speechSynthesis.cancel();}catch(_){}const vb=$('#bdVoiceT');if(vb){vb.setAttribute('aria-pressed',e.target.checked);vb.textContent=e.target.checked?'🔊 Voice on':'🔇 Voice off';}}});
+function bdUserSend(t){const last=[...BD.log].reverse().find(m=>m.who==='me');if(last&&last.text===t&&Date.now()-last.t<8000)return;bdReply(t);}
+$('#bd').addEventListener('submit',e=>{if(e.target.id!=='bdIn')return;e.preventDefault();const i=$('#bdMsg');const t=i.value.trim();if(!t)return;i.value='';bdUserSend(t);});
 $('#bdPill').onclick=()=>openBuddy();
 $('#btnBuddy').onclick=()=>openBuddy();
 
@@ -3272,7 +3307,7 @@ const WTYPES=[['Walk','🚶',3.5],['Run','🏃',9.8],['Cycling','🚴',7.5],['St
 
 
 /* ================= update check: tells you when a newer version is on the website ================= */
-const APP_VER=77;
+const APP_VER=79;
 async function checkUpdate(){if(location.protocol!=='https:')return;
   try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VER=(\d+);/);
     if(m&&+m[1]>APP_VER)toast('✨ A new version of the app is ready.','good',[{label:'Update now',fn:async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const x of rs)await x.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);}catch(_){}location.reload();}}],15000);}catch(_){}}
@@ -4016,7 +4051,8 @@ if(S.media.cur&&S.media.cur.url&&location.protocol!=='file:'){
 }
 if(firstRun)setTimeout(()=>toast('Welcome! You start with 100 coins, 1 ticket and Peep the Chick 🐣. Add your 1 Major task to begin.','good',[],7000),400);
 let lastDay=dk();
-setInterval(()=>{tick();planWatch();bdTick();const d=dk();if(d!==lastDay){lastDay=d;renderBoard();renderHUD();renderQuote();}},1000);
+const safe=(f,n)=>{try{f();}catch(e){if(!safe[n]){safe[n]=1;console.error(n,e);}}};
+setInterval(()=>{safe(tick,'tick');safe(planWatch,'plan');safe(bdTick,'buddy');const d=dk();if(d!==lastDay){lastDay=d;renderBoard();renderHUD();renderQuote();}},1000);
 })();
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

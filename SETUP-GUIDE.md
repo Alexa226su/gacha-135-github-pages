@@ -161,3 +161,11 @@ Tip: Shortcuts › Automation › **+** › Time of Day (e.g. 9 PM) › Run "Gac
 
 ## 7. Real cat videos
 Break Corner › Pets › **🎥 Real cat** › **🎬 My cat clips**: add videos for Relaxing, Being petted, Eating, Playing, Sleeping (free clips: pexels.com or pixabay.com, or your own cat). For all devices: upload them to a **cats** folder in the repo as `idle.mp4`, `pet.mp4`, `eat.mp4`, `play.mp4`, `sleep.mp4`.
+
+## New in 7.6.2 (study buddy fixes)
+
+- **Free AI limit:** if Google's free limit runs out, you get one short note instead of a pile of warnings. The buddy keeps chatting with built-in replies and the AI turns itself back on when the limit resets (a minute later for the per-minute limit, around midnight Pacific time for the daily one). The status line under the chat shows when. If the newest Gemini model has no free quota on your key, the app switches to one that does.
+- **No more repeated messages:** the mic sends what you said once, and the same message sent twice within a few seconds is ignored.
+- **Voice on/off:** press **🔊 Voice on / 🔇 Voice off** at the top of the study buddy screen. With voice off, your buddy only writes in the chat.
+- **Leave call really leaves:** your buddy stops talking and stops checking in. Your focus timer keeps running on the main screen so you don't lose your rewards; stop it there if you want. Open the buddy again to rejoin.
+- **Mystery timer** in the call now shows minutes and seconds, so it no longer looks stuck.
