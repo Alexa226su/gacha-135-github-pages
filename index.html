@@ -309,6 +309,21 @@ dialog::backdrop{background:#1a0a1a8c;backdrop-filter:blur(3px)}
 .calopt .r3 label{font-size:12px}.calopt .r3 input{min-height:36px;font-size:16px;padding:0 6px;width:100%}
 @media(max-width:560px){.calopt .r3{grid-template-columns:1fr 1fr}}
 .calprev{margin:6px 0 0;padding-left:18px;font-size:13px}
+.dumpcap{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.dumpcap textarea{flex:1 1 300px;min-height:52px;resize:vertical;font:inherit;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.dumpcap select{width:auto;min-height:44px}
+.dumpbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 10px}.dumpbar input{flex:1 1 180px;min-height:38px}
+#dumpFilter small{margin-left:4px;opacity:.7;font-size:11px}
+.dlistn{display:flex;flex-direction:column;gap:8px}
+.dn{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:6px 8px}
+.dn.pin{border-color:var(--acc)}
+.dn.done .dt{text-decoration:line-through;opacity:.55}
+.dn .dk{font-size:18px}
+.dn .dt{flex:1;min-width:0;outline:none;padding:4px 6px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.dn .dt:focus{background:var(--bg)}
+.dn .da{display:flex;gap:2px;align-items:center;flex:none}
+.dn .dd{flex:none}
+@media(max-width:560px){.dn{flex-wrap:wrap}.dn .dt{flex-basis:calc(100% - 40px)}.dn .da{margin-left:auto}}
 .crit{display:block;margin:0 auto;overflow:visible}
 .item .e .crit,.gcard .e .crit{filter:drop-shadow(0 3px 0 #0000001a)}
 .item .stg{font-size:10px;letter-spacing:2px;color:var(--rc)}
@@ -388,6 +403,15 @@ dialog::backdrop{background:#1a0a1a8c;backdrop-filter:blur(3px)}
 .pl-a{display:flex;gap:2px;flex:none}
 .pl-b .due{display:inline-block;width:auto;margin:0 0 0 2px;vertical-align:middle}
 .cs-dot{width:12px;height:12px;border-radius:50%;flex:none}.cs-err{color:var(--danger)}
+.tdesc{font-size:13px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 4px;cursor:pointer;border-left:3px solid var(--line);padding-left:8px}
+.tdesc.sm{font-size:12px;-webkit-line-clamp:2;cursor:default}
+.adddesc{border:0;background:none;padding:0;min-height:0;font-size:12px;color:var(--soft);font-weight:700;cursor:pointer;margin:2px 0 4px;box-shadow:none}
+.adddesc:hover{color:var(--accd)}
+.edf textarea{width:100%;font:inherit;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.rcnames{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0}.rcnames button{min-height:26px;font-size:12px;padding:0 10px}
+.rcbio{margin:2px 0 6px;text-align:center}
+.rcmood{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:6px 10px;margin:4px 0 6px}
+.rcm-e{font-size:28px}.rcmood>span:nth-child(2){flex:1}.rcstreak{font-weight:800;font-size:13px;text-align:right}
 .pl-now{background:var(--acc);color:var(--onacc);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
 .pl-foot{margin:10px 0 0;font-size:13px}.pl-foot a{color:var(--accd);font-weight:700}
 .pl-note{margin:8px 0 0;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -667,6 +691,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" data-view="today"><i class="ti ti-checklist" aria-hidden="true"></i>Today</button>
     <button role="tab" data-view="hq"><i class="ti ti-home-heart" aria-hidden="true"></i>HQ</button>
+    <button role="tab" data-view="dump"><i class="ti ti-bulb" aria-hidden="true"></i>Ideas</button>
     <button role="tab" data-view="gacha"><i class="ti ti-sparkles" aria-hidden="true"></i>Gacha</button>
     <button role="tab" data-view="stats"><i class="ti ti-chart-dots" aria-hidden="true"></i>Stats</button>
     <button role="tab" data-view="settings"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button>
@@ -761,6 +786,24 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
     </div>
   </section>
 
+  <!-- BRAIN DUMP -->
+  <section class="view" data-view="dump" id="vDump">
+    <div class="card">
+      <h1 style="margin:0 0 4px">💭 Brain dump</h1>
+      <p class="muted" style="margin:0 0 12px">Get it out of your head: to-dos for later, ideas, things to remember. Paste a whole list and each line becomes its own note. Turn a to-do into a real task when you're ready.</p>
+      <form class="dumpcap" id="dumpForm" autocomplete="off">
+        <textarea name="txt" placeholder="Type anything and press Enter (Shift+Enter for a new line)…" aria-label="New note"></textarea>
+        <select name="kind" aria-label="Type"><option value="todo">📝 To-do</option><option value="idea">💡 Idea</option><option value="note">📌 Note</option></select>
+        <button class="main" type="submit"><i class="ti ti-plus" aria-hidden="true"></i>Dump it</button>
+      </form>
+      <div class="dumpbar">
+        <div class="seg" id="dumpFilter"><button data-f="all" aria-pressed="true">All<small></small></button><button data-f="todo">📝 To-dos<small></small></button><button data-f="idea">💡 Ideas<small></small></button><button data-f="note">📌 Notes<small></small></button><button data-f="done">✓ Done</button></div>
+        <input id="dumpSearch" type="search" placeholder="Search your notes…" aria-label="Search notes">
+      </div>
+      <div class="dlistn" id="dumpList"></div>
+    </div>
+  </section>
+
   <!-- GACHA -->
   <section class="view" data-view="gacha" id="vGacha">
     <div class="card gtop">
@@ -829,7 +872,7 @@ table.rw td,table.rw th{padding:6px 8px;border-bottom:2px dotted var(--line);tex
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
       </div>
-      <p class="tiny muted" style="text-align:center;margin:0">App version 7.4 · Calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
+      <p class="tiny muted" style="text-align:center;margin:0">App version 7.6 · One real cat to name, brain dump, calendar sync, study buddy, critters, auto-planner, real cat videos · HQ: day at a glance, weather, meals, workouts, Apple Health, news cat</p>
       <div class="card">
         <h2>Danger zone</h2>
         <div class="setrow"><div class="lbl">Reset everything<small>Erases tasks, history, coins and your collection from this browser.</small></div><button class="danger" id="btnReset"><i class="ti ti-trash" aria-hidden="true"></i>Reset</button></div>
@@ -1052,7 +1095,7 @@ function fresh(){
     media:{open:false,side:'right',tab:'mix',big:false,yt:DEFAULT_YT.map(x=>({...x})),cur:null},
     critV:1,created:Date.now()};
 }
-function mkTask(o){return {id:o.id||uid(),title:String(o.title||'Untitled').slice(0,140),tier:TIERS[o.tier]?o.tier:'mini',cat:String(o.cat||'').slice(0,30),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',done:!!o.done,doneAt:o.doneAt||null,created:o.created||Date.now(),focusMin:Math.max(0,+o.focusMin||0),est:clamp(Math.round(+o.est||0),0,600),poms:Math.max(0,+o.poms||0),trello:o.trello&&typeof o.trello==='object'&&/^[0-9a-f]{24}$/.test(o.trello.id)?{id:o.trello.id,url:/^https:\/\/trello\.com\//.test(o.trello.url||'')?o.trello.url:''}:null};}
+function mkTask(o){return {id:o.id||uid(),title:String(o.title||'Untitled').slice(0,140),tier:TIERS[o.tier]?o.tier:'mini',cat:String(o.cat||'').slice(0,30),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',done:!!o.done,doneAt:o.doneAt||null,created:o.created||Date.now(),focusMin:Math.max(0,+o.focusMin||0),est:clamp(Math.round(+o.est||0),0,600),desc:String(o.desc||'').slice(0,1000),poms:Math.max(0,+o.poms||0),trello:o.trello&&typeof o.trello==='object'&&/^[0-9a-f]{24}$/.test(o.trello.id)?{id:o.trello.id,url:/^https:\/\/trello\.com\//.test(o.trello.url||'')?o.trello.url:''}:null};}
 function normalize(o){
   const f=fresh();
   if(!o||typeof o!=='object')return null;
@@ -1075,7 +1118,7 @@ function normalize(o){
   for(const k of Object.keys(s.col))if(!ITEM[k])delete s.col[k];
   ['coins','tickets','xp','pity','pity10','pulls'].forEach(k=>{s[k]=Math.max(0,Math.floor(+s[k]||0));});
   if(!THEMES[s.theme])s.theme='candy';
-  if(!['today','hq','gacha','stats','settings'].includes(s.view))s.view='today';
+  if(!['today','hq','dump','gacha','stats','settings'].includes(s.view))s.view='today';
   if(s.buddy&&!s.col[s.buddy])s.buddy=null;
   if(s.active&&(typeof s.active!=='object'||!s.active.end))s.active=null;
   return s;
@@ -1195,7 +1238,7 @@ function slotHTML(tier,i){
     +'<button class="icon" data-act="del" title="Delete" aria-label="Delete"><i class="ti ti-trash"></i></button>';
   return '<div class="slot task '+tier+(t.done?' done':'')+(foc?' focused':'')+'" data-tier="'+tier+'" data-i="'+i+'" data-id="'+t.id+'" draggable="'+(!t.done)+'" data-drop>'
     +'<button class="check" data-act="toggle" aria-pressed="'+t.done+'" aria-label="'+(t.done?'Mark not done':'Mark done')+': '+esc(t.title)+'"><i class="ti ti-check"></i></button>'
-    +'<div class="tbody"><div class="ttl">'+esc(t.title)+'</div><div class="meta">'+meta+'</div></div>'
+    +'<div class="tbody"><div class="ttl">'+esc(t.title)+'</div>'+(t.desc?'<div class="tdesc" data-act="desc" title="Edit details">'+esc(t.desc)+'</div>':(t.done?'':'<button type="button" class="adddesc" data-act="desc">+ Add details</button>'))+'<div class="meta">'+meta+'</div></div>'
     +'<div class="tact">'+acts+'</div></div>';
 }
 function renderBoard(){
@@ -1253,12 +1296,15 @@ function editTask(t,onSave,opts={}){
   openDlg('<h2>'+(opts.title||'Edit task')+'</h2><form class="edf" id="edf" autocomplete="off">'
     +'<label>Task<input name="ttl" required maxlength="140" value="'+esc(t.title||'')+'"></label>'
     +'<div class="r3"><label>Size<select name="tier">'+tiers+'</select></label><label>Category<input name="cat" list="catlist" maxlength="30" value="'+esc(t.cat||'')+'"></label><label>Due date<input type="date" name="due" value="'+esc(t.due||'')+'"></label></div>'
+    +'<label>Details (optional): what you have to do<textarea name="desc" maxlength="1000" rows="4" placeholder="Steps, pages, links, anything you need to remember…">'+esc(t.desc||'')+'</textarea></label>'
     +'<label>Time needed in minutes (optional, for the auto-planner)<input type="number" name="est" min="5" max="600" placeholder="Leave empty to use the usual time" value="'+(t.est||'')+'"></label>'
     +'<div class="dlg-btns"><button type="button" data-close>Cancel</button><button class="main" type="submit"><i class="ti ti-check"></i>Save</button></div></form>');
-  const f=$('#edf');f.ttl.focus();f.ttl.select();
-  f.addEventListener('submit',e=>{e.preventDefault();const v={title:f.ttl.value.trim(),tier:f.tier.value,cat:f.cat.value.trim(),due:f.due.value,est:clamp(Math.round(+f.est.value||0),0,600)};if(!v.title)return;if(onSave(v)!==false)closeDlg();});
+  const f=$('#edf');if(edFocusDesc){edFocusDesc=false;f.desc.focus();}else{f.ttl.focus();f.ttl.select();}
+  f.addEventListener('submit',e=>{e.preventDefault();const v={title:f.ttl.value.trim(),tier:f.tier.value,cat:f.cat.value.trim(),due:f.due.value,est:clamp(Math.round(+f.est.value||0),0,600),desc:f.desc.value.trim().slice(0,1000)};if(!v.title)return;if(onSave(v)!==false)closeDlg();});
 }
+let edFocusDesc=false;
 function boardAct(act,tier,i,el){
+  if(act==='desc'){act='edit';edFocusDesc=true;}
   const t=S.board[tier][i];
   if(act==='toggle')return toggleTask(tier,i,el);
   if(!t)return;
@@ -1267,7 +1313,7 @@ function boardAct(act,tier,i,el){
     if(v.tier!==tier){const j=firstFree(v.tier);if(j<0){tierFull(v.tier);return false;}
       if(t.done){toast('Un-check a finished task before changing its size.','warn');return false;}
       S.board[tier][i]=null;S.board[v.tier][j]=t;}
-    Object.assign(t,{title:v.title,tier:v.tier,cat:v.cat,due:v.due,est:v.est});
+    Object.assign(t,{title:v.title,tier:v.tier,cat:v.cat,due:v.due,est:v.est,desc:v.desc});
     if(S.focus&&S.focus.id===t.id)S.focus={id:t.id,title:t.title,tier:t.tier};
     save();renderAll();
   });
@@ -1367,7 +1413,7 @@ const ptime=m=>{const d=new Date();d.setHours(0,m,0,0);return d.toLocaleTimeStri
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
 const addDays=(k,n)=>{const d=parseDk(k);d.setDate(d.getDate()+n);return dk(d);};
 function pcfg(){
-  const c=S.pcfg=defs(S.pcfg,{ws:'09:00',we:'18:00',fs:'09:00',fe:'12:00',len:{},brk:10,long:20,longAfter:120,auto:true,split:true,spare:true});
+  const c=S.pcfg=defs(S.pcfg,{ws:'09:00',we:'18:00',fs:'09:00',fe:'12:00',len:{},brk:10,long:20,longAfter:120,auto:true,split:true,spare:true,spareAll:true});
   c.len=defs(c.len,{major:90,minor:45,mini:15});
   if(!Array.isArray(S.busy))S.busy=[{id:uid(),title:'Lunch',s:'12:30',e:'13:15',rep:'daily'}];
   const today=dk();S.busy=S.busy.filter(b=>b&&(b.rep!=='once'||b.date>=today));
@@ -1400,9 +1446,9 @@ function planDay(opts={}){
   for(const b of busy){const nf=[];for(const [a,z] of free){if(b.e<=a||b.s>=z){nf.push([a,z]);continue;}if(b.s>a)nf.push([a,b.s]);if(b.e<z)nf.push([b.e,z]);}free=nf;}
   free=free.filter(([a,z])=>z-a>=10);
   const seen=new Set(),lim=addDays(day,2),q=[];
-  const add=(t,src)=>{if(!t||t.done||seen.has(t.id)||skip.includes(t.id))return;seen.add(t.id);q.push({t,src,need:taskLen(t,pastMin[t.id]),score:taskScore(t,day,carry)});};
+  const add=(t,src,bonus)=>{if(!t||t.done||seen.has(t.id)||skip.includes(t.id))return;seen.add(t.id);q.push({t,src,need:taskLen(t,pastMin[t.id]),score:taskScore(t,day,carry)+(bonus||0)});};
   allBoard().forEach(x=>add(x.t,'board'));
-  S.spare.forEach(t=>{if(carry.includes(t.id)||(c.spare&&t.due&&t.due<=lim))add(t,'spare');});
+  S.spare.forEach(t=>{const soon=carry.includes(t.id)||(c.spare&&t.due&&t.due<=lim);if(soon||c.spareAll)add(t,'spare',soon?0:-25);});
   q.sort((a,b)=>b.score-a.score||a.t.created-b.t.created);
   const items=[],partN={};
   for(const [a,z] of free){
@@ -1432,7 +1478,11 @@ function planDay(opts={}){
 }
 function planTouch(){if(!S.plan||S.plan.date!==dk()||!pcfg().auto)return;planDay();}
 let pwMin=-1;
+let pwSig='';
+function planSig(){return JSON.stringify([allBoard().map(x=>[x.t.id,x.t.done,x.t.due,x.t.est,x.t.tier]),S.spare.map(t=>[t.id,t.due,t.est,t.tier]),S.busy,S.pcfg,(S.calSync||{}).at]);}
 function planWatch(){
+  const sig=planSig();
+  if(sig!==pwSig){const first=!pwSig;pwSig=sig;if(!first&&S.plan&&S.plan.date>=dk()&&pcfg().auto){planDay();pwSig=planSig();renderPlan();}}
   const m=nowMin();if(m===pwMin)return;pwMin=m;
   const p=S.plan;
   if(p&&p.date===dk()&&pcfg().auto){
@@ -1534,9 +1584,10 @@ function openPlanSettings(toBusy){
     +'<h3>Breaks</h3><div class="plgrid"><label>Short break (min)'+num('brk',c.brk,0,60)+'</label><label>Long break (min)'+num('long',c.long,0,120)+'</label><label>Long break after (min of work)'+num('longAfter',c.longAfter,30,480)+'</label></div>'
     +chk('auto','Auto-reshuffle','When you finish, skip or run over a task, the rest of the day moves to fit.')
     +chk('split','Split long tasks','A long task can be cut into parts to fit around busy times.')
-    +chk('spare','Include Spare Tasks that are due soon','Spare Tasks due within 2 days get planned too.')
+    +chk('spare','Include Spare Tasks that are due soon','Spare Tasks due within 2 days get planned right after your board tasks.')
+    +chk('spareAll','Fill leftover time with my other Spare Tasks','When there\'s free time left, Spare Tasks without a close due date get planned too.')
     +'<h3 id="plBusyH">📌 Busy times you add by hand</h3><div id="plBusy"></div>'
-    +'<div class="plgrid"><label>What<input name="bt" maxlength="60" placeholder="Class, gym, lunch…"></label><label>From<input type="time" name="bs"></label><label>To<input type="time" name="be"></label><label>Repeats<select name="br"><option value="today">Today only</option><option value="tmr">Tomorrow only</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option>'+PDOW.map((d,i)=>'<option value="w'+i+'">Every '+d+'</option>').join('')+'</select></label></div>'
+    +'<div class="plgrid"><label>What<input name="bt" maxlength="60" placeholder="Class, gym, lunch…"></label><label>From<input type="time" name="bs"></label><label>To<input type="time" name="be"></label><label>Repeats<select name="br"><option value="once">One day only</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option>'+PDOW.map((d,i)=>'<option value="w'+i+'">Every '+d+'</option>').join('')+'</select></label><label id="plBDateL">Which day<input type="date" name="bdte" value="'+(S.plan&&S.plan.date>=dk()?S.plan.date:nowMin()>=hm(c.we)?addDays(dk(),1):dk())+'"></label></div>'
     +'<div class="row" style="margin-top:8px"><button type="button" class="sm" id="plBAdd"><i class="ti ti-plus"></i>Add busy time</button><button type="button" class="sm ghost" id="plBImp"><i class="ti ti-file-upload"></i>Import from a calendar file</button><input type="file" id="plBFile" accept=".ics,text/calendar" hidden></div>'
     +'<p class="tiny muted" style="margin:6px 0 0">Calendar file: Apple Calendar › File › Export, or Google Calendar › Settings › Import &amp; export › Export. Events in the next 7 days come in as busy times (repeating events only bring their first date).</p>'
     +csSection()
@@ -1549,7 +1600,7 @@ function openPlanSettings(toBusy){
   $('#plBAdd').onclick=()=>{const t=f.bt.value.trim()||'Busy',s=f.bs.value,en=f.be.value,r=f.br.value;
     if(!s||!en||hm(en)<=hm(s)){toast('Pick a start time and an end time that comes after it.','warn');return;}
     const b={id:uid(),title:t.slice(0,60),s,e:en,rep:'once'};
-    if(r==='today')b.date=dk();else if(r==='tmr')b.date=addDays(dk(),1);else if(r[0]==='w'){b.rep='weekly';b.dow=+r.slice(1);}else b.rep=r;
+    if(r==='once'){b.date=f.bdte.value||dk();if(b.date<dk()){toast('Pick today or a later day.','warn');return;}}else if(r[0]==='w'){b.rep='weekly';b.dow=+r.slice(1);}else b.rep=r;
     S.busy.push(b);save();paint();f.bt.value='';f.bs.value='';f.be.value='';toast('Busy time added 📌','good');};
   $('#plBImp').onclick=()=>$('#plBFile').click();
   $('#plBFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;let txt='';try{txt=await file.text();}catch(_){}
@@ -1560,7 +1611,7 @@ function openPlanSettings(toBusy){
     save();paint();toast(n?'Imported '+n+' event'+(n>1?'s':'')+' as busy times 📥':'No timed events in the next 7 days were found in that file.',n?'good':'warn');};
   f.addEventListener('submit',e=>{e.preventDefault();
     if(hm(f.we.value)<=hm(f.ws.value)){toast('Work has to end after it starts.','warn');return;}
-    Object.assign(c,{ws:f.ws.value||'09:00',we:f.we.value||'18:00',fs:f.fs.value||c.ws,fe:f.fe.value||c.fe,brk:clamp(+f.brk.value||0,0,60),long:clamp(+f.long.value||0,0,120),longAfter:clamp(+f.longAfter.value||120,30,480),auto:f.auto.checked,split:f.split.checked,spare:f.spare.checked});
+    Object.assign(c,{ws:f.ws.value||'09:00',we:f.we.value||'18:00',fs:f.fs.value||c.ws,fe:f.fe.value||c.fe,brk:clamp(+f.brk.value||0,0,60),long:clamp(+f.long.value||0,0,120),longAfter:clamp(+f.longAfter.value||120,30,480),auto:f.auto.checked,split:f.split.checked,spare:f.spare.checked,spareAll:f.spareAll.checked});
     if(hm(c.fe)<=hm(c.fs))c.fe=c.we;
     for(const t of TORDER)c.len[t]=clamp(+f[t].value||c.len[t],5,480);
     if(S.plan&&S.plan.date>=dk())planDay();
@@ -1579,6 +1630,51 @@ function openPlanCal(){
   $('#pcDl').onclick=async()=>{const ok=await saveFile('gacha-135-plan-'+p.date+'.ics',buildICS(ev),'text/calendar');
     if(ok){closeDlg();toast('📅 Plan file ready. Open it to add '+ev.length+' block'+(ev.length>1?'s':'')+' to your calendar.','good',[],7000);}else toast('The download didn\'t go through. Try Copy instead.','warn');};
 }
+/* brain dump */
+/* ================= Brain dump: to-dos and ideas for later ================= */
+const DKINDS={todo:['📝','To-do'],idea:['💡','Idea'],note:['📌','Note']};
+let dumpF='all',dumpQ='';
+function dumpList(){if(!Array.isArray(S.dump))S.dump=[];return S.dump;}
+function dumpAdd(text,kind){
+  const lines=String(text).split(/\n+/).map(x=>x.replace(/^\s*[-*•]\s*/,'').trim()).filter(Boolean);if(!lines.length)return 0;
+  for(const l of lines.reverse())dumpList().unshift({id:uid(),text:l.slice(0,500),kind:DKINDS[kind]?kind:'todo',pin:false,done:false,at:Date.now()});
+  save();renderDump();return lines.length;
+}
+function renderDump(){
+  const el=$('#vDump');if(!el||!el.classList.contains('on'))return;
+  const all=dumpList(),q=dumpQ.toLowerCase();
+  const list=all.filter(n=>(dumpF==='done'?n.done:!n.done&&(dumpF==='all'||n.kind===dumpF))&&(!q||n.text.toLowerCase().includes(q)))
+    .sort((a,b)=>(b.pin-a.pin)||(b.at-a.at));
+  const cnt=k=>all.filter(n=>!n.done&&(k==='all'||n.kind===k)).length;
+  $('#dumpList').innerHTML=list.length?list.map(n=>'<div class="dn'+(n.pin?' pin':'')+(n.done?' done':'')+'" data-id="'+n.id+'">'
+    +'<button class="icon dk" data-dn="kind" title="Change type" aria-label="Type: '+DKINDS[n.kind][1]+'">'+DKINDS[n.kind][0]+'</button>'
+    +'<div class="dt" contenteditable="true" spellcheck="true" data-dn="text" aria-label="Edit note">'+esc(n.text)+'</div>'
+    +'<span class="tiny muted dd">'+esc(new Date(n.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</span>'
+    +'<div class="da">'+(n.kind==='todo'&&!n.done?'<button class="sm ghost" data-dn="task" title="Turn into a Spare Task">→ Task</button>':'')
+    +'<button class="icon" data-dn="done" title="'+(n.done?'Bring back':'Mark done')+'" aria-label="'+(n.done?'Bring back':'Mark done')+'"><i class="ti ti-'+(n.done?'arrow-back-up':'check')+'"></i></button>'
+    +'<button class="icon" data-dn="pin" title="'+(n.pin?'Unpin':'Pin to top')+'" aria-label="Pin"><i class="ti ti-pin'+(n.pin?'-filled':'')+'"></i></button>'
+    +'<button class="icon" data-dn="del" title="Delete" aria-label="Delete"><i class="ti ti-trash"></i></button></div></div>').join('')
+    :'<div class="empty-note">'+(all.length?'Nothing here.':'Empty for now. Dump anything here: tasks for later, ideas, things to remember. Paste a whole list and each line becomes its own note.')+'</div>';
+  $$('#dumpFilter button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===dumpF);const s=b.querySelector('small');if(s)s.textContent=cnt(b.dataset.f)||'';});
+}
+$('#dumpForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const n=dumpAdd(f.txt.value,f.kind.value);if(n){f.txt.value='';f.txt.focus();if(n>1)toast('Added '+n+' notes 💭','good');}});
+$('#dumpForm').txt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#dumpForm').requestSubmit();}});
+$('#dumpFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dumpF=b.dataset.f;renderDump();});
+$('#dumpSearch').addEventListener('input',e=>{dumpQ=e.target.value;renderDump();});
+$('#dumpList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-dn]');if(!b||b.dataset.dn==='text')return;const id=b.closest('.dn').dataset.id;const L=dumpList();const n=L.find(x=>x.id===id);if(!n)return;
+  const a=b.dataset.dn;
+  if(a==='kind'){const ks=Object.keys(DKINDS);n.kind=ks[(ks.indexOf(n.kind)+1)%ks.length];}
+  else if(a==='pin')n.pin=!n.pin;
+  else if(a==='done')n.done=!n.done;
+  else if(a==='del'){const k=L.indexOf(n);L.splice(k,1);save();renderDump();toast('Deleted.','',[{label:'Undo',fn:()=>{L.splice(k,0,n);save();renderDump();}}]);return;}
+  else if(a==='task'){S.spare.unshift(mkTask({title:n.text.slice(0,140),tier:'mini',cat:''}));n.done=true;save();renderSpare();renderDump();toast('Moved to Spare Tasks. Open Spare to set its size or due date.','good');return;}
+  save();renderDump();
+});
+$('#dumpList').addEventListener('focusout',e=>{const t=e.target.closest('[data-dn="text"]');if(!t)return;const n=dumpList().find(x=>x.id===t.closest('.dn').dataset.id);if(!n)return;
+  const v=t.innerText.trim().slice(0,500);if(!v){t.innerText=n.text;return;}if(v!==n.text){n.text=v;save();}});
+$('#dumpList').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target.closest('[data-dn="text"]')){e.preventDefault();e.target.blur();}});
+
 /* calendar sync */
 /* ================= Calendar sync (shared iCloud / Google / Outlook calendar links) ================= */
 function defs(o,d){if(!o||typeof o!=='object'||Array.isArray(o))o={};for(const k in d)if(o[k]===undefined)o[k]=d[k];return o;}
@@ -1919,7 +2015,7 @@ function bdSystem(){
   const ch=bdChar(),z=bdS(),t=bdTask();const last=z.mem.sessions[0];
   const proj=Object.entries(z.mem.projects).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]).join(', ');
   return 'You are '+ch.name+', a real-feeling study partner on a body-doubling video call inside a student productivity app. Personality: '+ch.vibe+'. Tone: '+bdTone()+'. You are studying '+ch.subject+' yourself; your goal this session: '+(BD.myGoal||ch.goals[0])+'. '
-    +'The user is working on: "'+bdTaskName()+'"'+(t&&t.due?' (due '+t.due+')':'')+'. Session: '+(S.active&&S.active.phase==='work'?bdElapsed()+' minutes in'+(bdLeft()!=null?', '+bdLeft()+' minutes left':''):S.active&&S.active.phase==='break'?'on a break':'not started yet')+'. '
+    +'The user is working on: "'+bdTaskName()+'"'+(t&&t.desc?' (their notes for it: '+t.desc.slice(0,400)+')':'')+(t&&t.due?' (due '+t.due+')':'')+'. Session: '+(S.active&&S.active.phase==='work'?bdElapsed()+' minutes in'+(bdLeft()!=null?', '+bdLeft()+' minutes left':''):S.active&&S.active.phase==='break'?'on a break':'not started yet')+'. '
     +(last?'Last session the user planned "'+last.goal+'" and the result was: '+(last.outcome||'unknown')+'. ':'')+(proj?'Ongoing projects you remember: '+proj+'. ':'')
     +'On-time streak: '+z.onTime.streak+'. Reply like a friend on a call: 1 to 3 short sentences, enthusiastic and realistic, no markdown, at most one emoji. If they are stuck, give one tiny concrete first step. Never lecture. Keep them working; do not start long conversations during focus time. Only describe what you can see if an image is attached.';
 }
@@ -2664,26 +2760,44 @@ async function clipURL(k){
   if(location.protocol==='https:'){for(const ext of ['mp4','webm','mov']){try{const r=await fetch('cats/'+k+'.'+ext,{method:'HEAD',cache:'no-store'});if(r.ok)return clipCache[k]='cats/'+k+'.'+ext;}catch(_){}}}
   return clipCache[k]=null;
 }
+const RC_NAMES=['Misty','Smokey','Sky','Pebble','Willow','Cloud'];
+function rcState(z){const r=z.real=defs(z.real,{name:'Misty',streak:0,best:0,last:'',seen:0});return r;}
+function rcMood(c){const h=new Date().getHours();
+  if(c.full<25)return ['🙀','Hungry','My tummy is rumbling. Feed me?'];
+  if(c.happy<30)return ['😿','Lonely','I missed you. Pet me?'];
+  if(h>=23||h<6)return ['😴','Sleepy','It\'s late. Nap time?'];
+  if(c.happy>=80&&c.full>=60)return ['😻','Blissful','Best day ever!'];
+  if(c.happy>=55)return ['😺','Content','Life is good.'];
+  return ['😼','Playful','Got any yarn?'];}
 async function bcRealCat(box,b){
-  const z=petS(),c=z.cat;
+  const z=petS(),c=z.cat,rc=rcState(z);
+  const away=rc.seen?Date.now()-rc.seen:0;rc.seen=Date.now();save();
   box.innerHTML='<div class="seg" id="cMode"><button data-m="anim" aria-pressed="false">🎨 Animated</button><button data-m="real" aria-pressed="true">🎥 Real cat</button></div>'
    +'<div class="pbub" id="catBub">Loading your cat…</div><div class="pstage rc" id="rcStage"><video id="rcV" playsinline muted loop autoplay preload="auto"></video><div class="rcnone" id="rcNone" hidden>🎥<br>Add a clip below to see a real cat here.</div></div>'
-   +'<input id="pCN" value="'+esc(c.name)+'" maxlength="16" aria-label="Cat name" class="pname">'
+   +'<input id="pCN" value="'+esc(rc.name)+'" maxlength="16" aria-label="Your real cat\'s name" class="pname">'
+   +'<div class="rcnames">'+RC_NAMES.map(n=>'<button class="sm ghost" data-rcn="'+n+'">'+n+'</button>').join('')+'</div>'
+   +'<p class="tiny muted rcbio">A fluffy Siamese-tabby with silvery-grey stripes, a white chest and ice-blue eyes. That\'s why the name Misty fits. Rename them anything you like.</p>'
+   +'<div class="rcmood" id="rcMood"></div>'
    +'<div class="meters"><div class="meter"><span>Happy</span><div class="prog"><span id="mHap" style="transition:width .4s"></span></div></div><div class="meter"><span>Full</span><div class="prog"><span id="mFul" style="transition:width .4s;background:var(--gold)"></span></div></div></div>'
    +'<div class="pact"><button id="rFeed">🐟 Feed · 5 🪙</button><button id="rPlay">🧶 Play</button><button id="rNap">💤 Nap</button><button id="rSound" aria-pressed="false">🔈 Video sound</button></div>'
-   +'<p class="tiny muted" style="margin:0">Stroke the video to pet '+esc(c.name)+' (purring and hearts). Tap for a meow.</p>'
-   +'<details class="stips" id="rcClips"><summary>🎬 My cat clips</summary><p class="tiny muted">Add short videos from this device: your own cat, or free clips from pexels.com or pixabay.com (search “cat sleeping”, “cat eating”…). They\'re saved on this device. To have them on every device, put them in a <b>cats</b> folder in your GitHub repo named idle.mp4, pet.mp4, eat.mp4, play.mp4 and sleep.mp4.</p><div class="blist" id="rcList"></div><p class="tiny muted">Built-in clips (from the cats folder) are free videos from Wikimedia Commons: relaxing by Nesnad, being petted by Brion Vibber, eating by Hedwig Storch, playing by NairobiPapel (Kamaa), sleeping by Fastily. Licensed CC BY-SA, trimmed and resized. Details in cats/CREDITS.txt.</p></details>';
+   +'<p class="tiny muted" style="margin:0">Stroke the video to pet '+esc(rc.name)+' (purring and hearts). Tap for a meow. Care for them every day to grow your streak.</p>'
+   +'<details class="stips" id="rcClips"><summary>🎬 My cat clips</summary><p class="tiny muted">Add short videos from this device: your own cat, or free clips from pexels.com or pixabay.com (search “cat sleeping”, “cat eating”…). They\'re saved on this device. To have them on every device, put them in a <b>cats</b> folder in your GitHub repo named idle.mp4, pet.mp4, eat.mp4, play.mp4 and sleep.mp4.</p><div class="blist" id="rcList"></div><p class="tiny muted">The built-in clips (in the cats folder) all show the same real cat, filmed by Fastily and shared free on Wikimedia Commons (CC BY-SA 4.0). They were trimmed and resized. Details are in cats/CREDITS.txt.</p></details>';
   const v=$('#rcV'),bub=$('#catBub');
   const say=t=>{bub.textContent=t;bub.classList.remove('show');void bub.offsetWidth;bub.classList.add('show');};
-  const meters=()=>{$('#mHap').style.width=c.happy+'%';$('#mFul').style.width=c.full+'%';};meters();
-  const happy=n=>{c.happy=clamp(c.happy+n,0,100);save();meters();};
+  const meters=()=>{$('#mHap').style.width=c.happy+'%';$('#mFul').style.width=c.full+'%';const m=rcMood(c);
+    $('#rcMood').innerHTML='<span class="rcm-e">'+m[0]+'</span><span><b>'+esc(rc.name)+' is '+m[1].toLowerCase()+'</b><br><span class="tiny muted">'+esc(m[2])+'</span></span><span class="rcstreak" title="Days in a row you cared for '+esc(rc.name)+'">🔥 '+rc.streak+'-day care streak'+(rc.best>rc.streak?'<br><span class="tiny muted">Best: '+rc.best+'</span>':'')+'</span>';};
+  const care=()=>{const t=dk();if(rc.last===t)return;const y=addDays(t,-1);rc.streak=rc.last===y?rc.streak+1:1;rc.last=t;rc.best=Math.max(rc.best,rc.streak);
+    const bonus={3:15,7:40,14:80,30:200}[rc.streak];if(bonus){award(bonus,bonus,0,$('#rcMood'));toast('🔥 '+rc.streak+'-day care streak with '+esc(rc.name)+'! +'+bonus+' 🪙','good');}
+    else if(rc.streak>1)toast('🔥 '+rc.streak+' days in a row caring for '+esc(rc.name)+'!','good');save();};
+  meters();
+  const happy=n=>{c.happy=clamp(c.happy+n,0,100);if(n>=3)care();save();meters();};
   const hearts=(e,x,y)=>{for(let i=0;i<3;i++){const h=document.createElement('div');h.className='heart';h.textContent=e;h.style.left=(x-13+(i-1)*24)+'px';h.style.top=(y-20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1300);}};
   let urls={},cur='',backT=0;
   const show=async(k,ms)=>{clearTimeout(backT);let u=urls[k]||urls.idle;if(!u){$('#rcNone').hidden=false;v.hidden=true;return;}$('#rcNone').hidden=true;v.hidden=false;
     if(cur!==u){cur=u;v.src=u;try{await v.play();}catch(_){}}if(ms)backT=setTimeout(()=>show('idle'),ms);};
   const load=async()=>{for(const [k] of CAT_CLIPS){delete clipCache[k];urls[k]=await clipURL(k);}
     $('#rcList').innerHTML=CAT_CLIPS.map(([k,e,n,d])=>'<div class="it"><span>'+e+' <b>'+n+'</b><br><span class="tiny muted">'+d+(urls[k]?' · ✅ added':'')+'</span></span><label class="rcadd">'+(urls[k]?'Replace':'Add clip')+'<input type="file" accept="video/*" data-k="'+k+'" hidden></label>'+(urls[k]&&!String(urls[k]).startsWith('cats/')?'<button class="icon" data-rm="'+k+'" aria-label="Remove clip"><i class="ti ti-trash"></i></button>':'')+'</div>').join('');
-    if(!urls.idle&&!Object.values(urls).some(Boolean)){$('#rcClips').open=true;say('No clips yet. Add one below 🎬');}else say(c.full<30?'I\'m hungry… 🐟':'Hi! I\'m '+c.name+' 🐾');
+    if(!urls.idle&&!Object.values(urls).some(Boolean)){$('#rcClips').open=true;say('No clips yet. Add one below 🎬');}else say(c.full<30?'I\'m hungry… 🐟':away>20*3600000?'You\'re back! I missed you, it\'s me, '+rc.name+' 💗':rc.last!==dk()?'Hi! I\'m '+rc.name+'. Pet me to keep our streak going 🐾':'Hi again! '+rc.name+' is happy to see you 🐾');
     cur='';show('idle');};
   $('#rcList').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>60*1024*1024){toast('That video is over 60 MB. Pick a shorter clip.','warn');return;}
     try{await clipPut(e.target.dataset.k,f);toast('Clip saved on this device 🎬','good');load();}catch(err){toast('Couldn\'t save the clip. The device may be out of space.','warn');}};
@@ -2699,7 +2813,9 @@ async function bcRealCat(box,b){
   $('#rPlay').onclick=()=>{show('play',9000);sfx('meow');say(pick(['Pounce! 😼','Gotcha! 🧶','Again, again!']));happy(8);c.full=clamp(c.full-2,0,100);save();};
   $('#rNap').onclick=()=>{show('sleep');say('Zzz… 💤 (tap to wake me)');happy(3);};
   $('#rSound').onclick=e=>{v.muted=!v.muted;e.currentTarget.setAttribute('aria-pressed',!v.muted);e.currentTarget.textContent=v.muted?'🔈 Video sound':'🔊 Video sound';if(!v.muted)v.play().catch(()=>{});};
-  $('#pCN').onchange=e=>{c.name=e.target.value.trim().slice(0,16)||'Mochi';save();};
+  const rename=n=>{rc.name=String(n||'').trim().slice(0,16)||'Misty';$('#pCN').value=rc.name;save();meters();say('Meow! I love my name: '+rc.name+' 😻');sfx('meow');};
+  $('#pCN').onchange=e=>rename(e.target.value);
+  box.querySelector('.rcnames').onclick=e=>{const n=e.target.closest('[data-rcn]');if(n)rename(n.dataset.rcn);};
   $('#cMode').onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;z.catMode=m.dataset.m;save();bcShow('pets');};
   load();
 }
@@ -3156,7 +3272,7 @@ const WTYPES=[['Walk','🚶',3.5],['Run','🏃',9.8],['Cycling','🚴',7.5],['St
 
 
 /* ================= update check: tells you when a newer version is on the website ================= */
-const APP_VER=74;
+const APP_VER=77;
 async function checkUpdate(){if(location.protocol!=='https:')return;
   try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VER=(\d+);/);
     if(m&&+m[1]>APP_VER)toast('✨ A new version of the app is ready.','good',[{label:'Update now',fn:async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const x of rs)await x.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);}catch(_){}location.reload();}}],15000);}catch(_){}}
@@ -3355,7 +3471,7 @@ function renderSpare(){
   const list=S.spare.filter(x=>(spF==='all'||x.tier===spF)&&(!spC||x.cat===spC))
     .sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:TORDER.indexOf(a.tier)-TORDER.indexOf(b.tier));
   $('#spList').innerHTML=list.length?list.map(t=>'<div class="sp '+t.tier+'" draggable="true" data-id="'+t.id+'">'
-    +'<div class="ttl">'+esc(t.title)+'</div>'
+    +'<div class="ttl">'+esc(t.title)+'</div>'+(t.desc?'<div class="tdesc sm">'+esc(t.desc)+'</div>':'')
     +'<div class="acts"><button class="sm totoday" data-sp="today" title="Move to today\'s board"><i class="ti ti-arrow-bar-right"></i>Today</button><button class="icon" data-sp="edit" aria-label="Edit"><i class="ti ti-pencil"></i></button><button class="icon" data-sp="del" aria-label="Delete"><i class="ti ti-trash"></i></button></div>'
     +'<div class="meta"><span class="tbadge '+t.tier+'">'+TIERS[t.tier].label+'</span>'+(t.trello?'<span class="tag" title="Linked to a Trello card"><i class="ti ti-brand-trello" aria-hidden="true"></i></span>':'')+(t.cat?'<span class="tag">#'+esc(t.cat)+'</span>':'')+dueBadge(t.due)+'</div></div>').join('')
     :'<div class="empty-note">'+(S.spare.length?'Nothing matches this filter.':'Your backlog is empty. Brain-dump future tasks here so they stop rattling around your head.')+'</div>';
@@ -3872,7 +3988,7 @@ function showView(v){
   S.view=v;save();
   $$('.view').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
-  if(v==='stats')renderStats();if(v==='gacha')renderGacha();if(v==='hq')renderHQ();if(v==='settings')renderSettings();
+  if(v==='stats')renderStats();if(v==='dump')renderDump();if(v==='gacha')renderGacha();if(v==='hq')renderHQ();if(v==='settings')renderSettings();
 }
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showView(b.dataset.view);});
 function renderHUD(){

@@ -52,6 +52,15 @@ The key is saved only in that browser on that device. It is not in your GitHub f
 
 **Even more private (optional):** if you don't want the key on your devices at all, add a secret named `GEMINI_KEY` with your key to the free relay below. Then paste the relay link into **Advanced › Relay URL** in the AI section too.
 
+### New in 7.6: one real cat that feels like yours
+The 5 real-cat clips now all show **the same cat**: a fluffy Siamese-tabby with silvery stripes and blue eyes, filmed by one person over several years (free on Wikimedia Commons). Its starting name is **Misty**. Tap a name idea or type your own. It has a mood (blissful, content, playful, hungry, lonely, sleepy) and a **care streak**: pet, feed or play with it every day. You get bonus coins at 3, 7, 14 and 30 days.
+To update, upload the whole **cats** folder again too (it has the new clips), plus index.html and sw.js.
+
+### New in 7.5
+- **💭 Ideas tab (brain dump):** type or paste anything. Each line becomes a to-do, idea or note. Pin, search, tick off, or press **→ Task** to send a to-do to Spare Tasks.
+- **Task details:** press **+ Add details** under any 1-3-5 task (or the ✏️ button) to write what you have to do. Your study buddy sees them too.
+- **Planner fixes:** busy times now have a **Which day** date (it picks the day you're planning). Plans update by themselves when you add tasks or busy times. Spare Tasks without a due date now fill leftover time (you can turn that off in ⚙️).
+
 ### Calendar sync: your shared calendars update by themselves (new in 7.4)
 The planner can read your iCloud, Google or Outlook calendars and plan your tasks around them. It refreshes them every time you open the app (at most every 3 hours, and every 20 minutes while it's open). Phones don't let web apps run while they're closed, so the refresh happens the next time you open the app.
 

@@ -1,16 +1,17 @@
 Cat clips for Gacha 1-3-5 (Pets > Real cat)
-All clips come from Wikimedia Commons. They were trimmed, resized and converted to MP4.
-Each one keeps its original licence (CC BY-SA), so these edited versions are shared under the same licence.
+All five clips show the same cat: a fluffy Siamese-tabby filmed by Fastily over several years.
+They come from Wikimedia Commons and were trimmed, resized and converted to MP4.
+The originals are licensed CC BY-SA 4.0, and these edited versions are shared under the same licence.
 
-idle.mp4  (Relaxing)      "Catblinking-tokyo-area-2018-4-9" by Nesnad, CC BY-SA 4.0
-          https://commons.wikimedia.org/wiki/File:Catblinking-tokyo-area-2018-4-9.webm
-pet.mp4   (Being petted)  "Orange tabby cat grooming and purring close-up" by Brion Vibber, CC BY-SA 3.0
-          https://commons.wikimedia.org/wiki/File:Orange_tabby_cat_grooming_and_purring_close-up.webm
-eat.mp4   (Eating)        "Katze2007-10-27" by Hedwig Storch, CC BY-SA 3.0
-          https://commons.wikimedia.org/wiki/File:Katze2007-10-27.ogv
-play.mp4  (Playing)       "Cat Play 03" by NairobiPapel (Kamaa), CC BY-SA 4.0
-          https://commons.wikimedia.org/wiki/File:Cat_Play_03.webm
+idle.mp4  (Relaxing)      "Siamese Maine Coon 2 2019-06-10" by Fastily, CC BY-SA 4.0
+          https://commons.wikimedia.org/wiki/File:Siamese_Maine_Coon_2_2019-06-10.webm
+pet.mp4   (Being petted)  "Siamese Tabby Cat 1 2016-10-11" by Fastily, CC BY-SA 4.0
+          https://commons.wikimedia.org/wiki/File:Siamese_Tabby_Cat_1_2016-10-11.webm
+eat.mp4   (Eating)        "One Year Old Siamese-Tabby Cat eating cat grass slow motion 1 2015-05-20" by Fastily, CC BY-SA 4.0
+          https://commons.wikimedia.org/wiki/File:One_Year_Old_Siamese-Tabby_Cat_eating_cat_grass_slow_motion_1_2015-05-20.ogv
+play.mp4  (Playing)       "One Year Old Siamese-Tabby Cat 16 2015-05-09" by Fastily, CC BY-SA 4.0
+          https://commons.wikimedia.org/wiki/File:One_Year_Old_Siamese-Tabby_Cat_16_2015-05-09.ogv
 sleep.mp4 (Sleeping)      "Siamese Maine Coon 1 2019-06-10" by Fastily, CC BY-SA 4.0
           https://commons.wikimedia.org/wiki/File:Siamese_Maine_Coon_1_2019-06-10.webm
 
-Licences: https://creativecommons.org/licenses/by-sa/4.0/  and  https://creativecommons.org/licenses/by-sa/3.0/
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
