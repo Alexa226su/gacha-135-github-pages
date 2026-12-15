@@ -26,6 +26,46 @@ Your tasks, coins, pets and Trello connection are kept: they live in each device
 
 The videos only show on the GitHub Pages link, not when you open the HTML file straight from your computer. Clips you add yourself in **🎬 My cat clips** still win over the built-in ones on that device.
 
+### Auto-plan my day (new in 7.2)
+On the Today page, press **Auto-plan** (or the button in the 🗓️ card). The app fits your unfinished tasks into today's free time:
+- Urgent deadlines and bigger tasks go first. Major tasks go in your best focus hours.
+- Breaks go in between, with a longer break after about 2 hours of work.
+- Add classes, work shifts and meals under **Busy times** so tasks go around them. You can also import them from an Apple or Google Calendar file.
+- When you finish, skip or run over a task, the rest of the day reshuffles by itself. Tasks that didn't fit get priority in tomorrow's plan.
+- **Send to Calendar** puts the plan in Apple Calendar (download) or Google Calendar (one link per block).
+- In the evening, **Plan tomorrow** sets up the next day. Change hours, task lengths and breaks with the ⚙️ button. To give one task its own length, edit it and fill in **Time needed**.
+
+### Study with a buddy (new in 7.3)
+On the Today page, press **Study with a buddy**. Pick Maya, Leo, Aiko or Sam, choose what you'll finish, and press **Start session together**.
+- Your buddy studies next to you, checks in at the minutes you pick (10 and 20 to start with), talks out loud (you can turn that off) and chats any time you write to them.
+- Stuck? Press **I'm stuck** for a 2-minute first step.
+- Show up on time (to your auto-plan time, or the time you booked with your buddy) to grow your on-time streak. Your buddy remembers your projects and what you said you'd do last time.
+- **Camera is optional and off.** Press **Camera on** to see yourself in the corner like a video call. It stays on your device and nothing is recorded or saved.
+- **Sounds** opens your Focus audio for rain, café-style noise and more.
+
+### Optional: real AI chat (free Google Gemini key)
+1. Open https://aistudio.google.com/apikey and sign in with your Google account.
+2. Press **Create API key** and copy it.
+3. In the app: **Study with a buddy** › **Smarter chat with free AI** › paste the key › **Save and test**. You should see a ✅.
+
+The key is saved only in that browser on that device. It is not in your GitHub files or your backups, so do this once on each device. With AI on, your chat messages go to Google to get replies, and if the camera is on you can press **Let (name) see my desk** to send one photo. Google's free tier has daily limits. When they run out, the buddy switches back to its built-in replies.
+
+**Even more private (optional relay):** if you don't want the key on your devices at all, make a free Cloudflare Worker (dash.cloudflare.com › Workers › Create), paste the code below, add a secret named `GEMINI_KEY` with your key, deploy, and paste the Worker's https link into **Advanced › Relay URL** in the app.
+
+```js
+const cors={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST,OPTIONS'};
+export default{async fetch(req,env){
+  if(req.method==='OPTIONS')return new Response(null,{headers:cors});
+  const j=await req.json();const base='https://generativelanguage.googleapis.com/v1beta/models';
+  const r=j.list?await fetch(base+'?pageSize=200&key='+env.GEMINI_KEY)
+    :await fetch(base+'/'+encodeURIComponent(j.model)+':generateContent?key='+env.GEMINI_KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(j.body)});
+  return new Response(await r.text(),{status:r.status,headers:{...cors,'content-type':'application/json'}});
+}};
+```
+
+### Critters (new in 7.3)
+The capsule prizes are now 12 original critters, each with 3 forms (36 in all). Your partner critter gets XP from every task (Major 50, Minor 25, Mini 10) and every focus minute, and evolves at 100 and 300 XP. Finishing a Major task brings a free wild catch. The things you collected before were turned into critters of the same rarity, so you don't lose anything.
+
 ## 2. Install it on each device
 - **iPhone / iPad:** open your link in **Safari** › Share button › **Add to Home Screen**.
 - **Android:** open it in **Chrome** › ⋮ menu › **Add to Home screen** (or **Install app**).
